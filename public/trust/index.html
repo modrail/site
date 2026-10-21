@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trust: runedeck</title>
+    <meta name="description" content="What rune writes, what it sends, who holds the keys, how a release is signed, and where the known gaps are. Every line links to the source that implements it.">
+    <link rel="canonical" href="https://runedeck.ai/trust/">
+    <meta name="theme-color" content="#0b0d10">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="runedeck">
+    <meta property="og:title" content="Trust: runedeck">
+    <meta property="og:description" content="What rune writes, what it sends, who holds the keys, how a release is signed, and where the known gaps are. Every line links to the source that implements it.">
+    <meta property="og:url" content="https://runedeck.ai/trust/">
+    <meta property="og:image" content="https://runedeck.ai/brand/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Three runes glow on dark stone: emerald Raidho, violet Perthro, amber Kenaz.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Trust: runedeck">
+    <meta name="twitter:description" content="What rune writes, what it sends, who holds the keys, how a release is signed, and where the known gaps are. Every line links to the source that implements it.">
+    <meta name="twitter:image" content="https://runedeck.ai/brand/og.png">
+    <meta name="twitter:image:alt" content="Three runes glow on dark stone: emerald Raidho, violet Perthro, amber Kenaz.">
+    <link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/brand/favicon-180.png">
+    <link rel="stylesheet" href="/shared/tokens.css">
+    <link rel="stylesheet" href="/shared/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+    <div class="wrap">
+        <a class="brand" href="/"><img src="/brand/runedeck-128.webp" width="28" height="28" alt="">runedeck</a>
+        <nav aria-label="Primary">
+            <ul>
+                <li><a href="/guide/">Docs</a></li>
+                <li><a href="/trust/" aria-current="page">Trust</a></li>
+                <li><a href="https://github.com/runedeck">GitHub</a></li>
+                <li><a class="button primary" href="/start/">Try rune</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+    <div class="hero">
+        <div class="wrap prose">
+            <p class="eyebrow">Trust</p>
+            <h1>What you give rune, and what it gives back</h1>
+            <p class="lead">This page says what rune and the two apps may do. Each statement links to the file that makes it true. The statements describe rune 0.5.0 and the seer workflows on their main branch.</p>
+            <ul>
+                <li><a href="#machine">On your machine</a></li>
+                <li><a href="#identities">Three identities</a></li>
+                <li><a href="#ceremony">How a release is signed</a></li>
+                <li><a href="#supply">Supply chain</a></li>
+                <li><a href="#gaps">Known gaps</a></li>
+                <li><a href="#report">Report a problem</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <section id="machine">
+        <div class="wrap">
+            <h2>On your machine</h2>
+            <p class="intro">The source links point at the <code>main</code> branch of <a href="https://github.com/runedeck/cli">runedeck/cli</a>.</p>
+            <div class="scroll" tabindex="0" role="region" aria-label="Table of file writes and network calls">
+                <table>
+                    <thead>
+                        <tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">Source</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="Question">What does it write in a project?</td>
+                            <td data-label="Answer"><code>rune init</code> writes a new project directory under the targets root, <code>~/Agents/</code> by default. <code>rune add</code> writes <code>.rune</code>. Assemble writes <code>build/</code>. Install writes <code>.claude/</code>, <code>.codex/</code>, <code>.gemini/</code>, <code>.opencode/</code>, and <code>.agents/</code> for Codex skills. Each provider directory holds a <code>.manifest</code> file and <code>.provenance/</code> sidecars, one per deployed file.</td>
+                            <td data-label="Source"><a href="https://github.com/runedeck/cli/blob/main/defaults.yaml">defaults.yaml</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/init/mod.rs">src/cli/init/mod.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/add/mod.rs">src/cli/add/mod.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/mod.rs">src/cli/mod.rs</a></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Question">What does it write in my home?</td>
+                            <td data-label="Answer"><code>rune setup</code> writes <code>~/.config/rune/config.yaml</code> and a <code>config.yaml</code> in the directory you run it from. It offers a shell completion and a harness skill and writes them only when you say yes. <code>rune target</code> writes <code>~/.config/rune/state.yaml</code>. <code>rune watch</code> writes <code>~/.config/rune/watchlist.yaml</code>. <code>rune init</code> unpacks the skeleton into <code>&lt;cache&gt;/rune/skeleton-*</code>. A git source clones into <code>&lt;cache&gt;/rune/git/&lt;host&gt;/&lt;owner&gt;/&lt;repo&gt;/&lt;commit&gt;/</code>. The cache is <code>~/Library/Caches</code> on macOS and <code>~/.cache</code> on Linux. <code>rune completion install</code> writes one file under the shell's completion directory. <code>rune skill install</code> writes <code>skills/rune/SKILL.md</code> under each enabled provider's home directory. A home-scope install edits <code>~/.config/opencode/opencode.json</code> for OpenCode.</td>
+                            <td data-label="Source"><a href="https://github.com/runedeck/cli/blob/main/src/cli/setup.rs">src/cli/setup.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/target/mod.rs">src/cli/target/mod.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/watchlist/mod.rs">src/cli/watchlist/mod.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/init/mod.rs">src/cli/init/mod.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/dotrune/git.rs">src/cli/dotrune/git.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/completion.rs">src/cli/completion.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/skill.rs">src/cli/skill.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/deploy/mod.rs">src/cli/deploy/mod.rs</a></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Question">Does it overwrite my edits?</td>
+                            <td data-label="Answer">No. Install and deploy skip a user-modified file unless you pass <code>--force</code>.</td>
+                            <td data-label="Source"><a href="https://github.com/runedeck/cli/blob/main/src/cli/mod.rs">src/cli/mod.rs</a></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Question">Does it delete anything?</td>
+                            <td data-label="Answer">Three commands delete. Assemble removes the previous <code>build/</code> before it writes. <code>rune completion install</code> for zsh removes <code>.zcompdump</code>, <code>.zcompdump.zwc</code>, and <code>.zcompdump-&lt;host&gt;-&lt;version&gt;</code> from your home so the shell rebuilds them. <code>rune draft --drop &lt;name&gt;</code> removes every copy of that draft. Everything else moves. Install prunes files that the source no longer has into <code>&lt;target&gt;/.trash/&lt;UTC timestamp&gt;/</code>. <code>--dry-run</code> prints the plan and <code>--no-prune</code> skips it. <code>rune doctor</code> is read-only. <code>rune repair</code> restores missing managed files and quarantines orphans to <code>.trash/</code>.</td>
+                            <td data-label="Source"><a href="https://github.com/runedeck/cli/blob/main/src/cli/assemble/output.rs">src/cli/assemble/output.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/completion.rs">src/cli/completion.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/draft/mod.rs">src/cli/draft/mod.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/mod.rs">src/cli/mod.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/repair.rs">src/cli/repair.rs</a></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Question">Does it send telemetry?</td>
+                            <td data-label="Answer">No. The source has no telemetry code and no analytics endpoint. Doctor, drift, and provenance make no network request. Assemble and install clone a git source the first time they see it and read the cache after that. Validate runs the checkers it finds on your PATH, such as <code>cargo clippy</code> and <code>npx tsc</code>, and those tools can fetch on their own. The install freshness check reads local git refs and never fetches.</td>
+                            <td data-label="Source"><a href="https://github.com/runedeck/cli/blob/main/src/cli/dotrune/resolve.rs">src/cli/dotrune/resolve.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/dotrune/git.rs">src/cli/dotrune/git.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/validate/tools.rs">src/cli/validate/tools.rs</a>, <a href="https://github.com/runedeck/cli">search the source for <code>telemetry</code></a></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Question">When does it reach the network?</td>
+                            <td data-label="Answer">A <code>.rune</code> source that names an HTTPS git repository pinned to a 40-character commit SHA, on first use. <code>rune update --check</code> reads the latest release from <code>api.github.com</code> with a ten second timeout, and <code>rune update</code> downloads the asset and <code>SHA256SUMS</code> from <code>github.com</code>. <code>rune discover</code> searches <code>api.github.com</code> for repositories with the <code>runedeck-deck</code> topic. <code>rune import</code> and <code>rune adopt start</code> with an HTTPS URL fetch that URL. <code>rune target --clone</code> runs <code>git clone</code>. <code>rune sign</code> pushes seals with <code>git push</code> and reads checks with <code>gh</code>. <code>rune launch --check</code> and <code>rune bench</code> call the model endpoints you configured.</td>
+                            <td data-label="Source"><a href="https://github.com/runedeck/cli/blob/main/src/cli/dotrune/git.rs">src/cli/dotrune/git.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/update_check.rs">src/cli/update_check.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/discover.rs">src/cli/discover.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/adopt/mod.rs">src/cli/adopt/mod.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/target/mod.rs">src/cli/target/mod.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/sign/mod.rs">src/cli/sign/mod.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/launch/check/mod.rs">src/cli/launch/check/mod.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/bench/runner.rs">src/cli/bench/runner.rs</a></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Question">Does it listen on a port?</td>
+                            <td data-label="Answer">Only <code>rune dashboard</code>, a read-only web view. It binds <code>127.0.0.1</code> and rejects any <code>Host</code> header other than <code>127.0.0.1</code>, <code>localhost</code>, <code>rune.localhost</code>, and <code>::1</code>, which blocks DNS rebinding.</td>
+                            <td data-label="Source"><a href="https://github.com/runedeck/cli/blob/main/src/cli/dashboard/server.rs">src/cli/dashboard/server.rs</a>, <a href="https://github.com/runedeck/cli/blob/main/src/cli/dashboard/routes/mod.rs">src/cli/dashboard/routes/mod.rs</a></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Question">Does it update itself?</td>
+                            <td data-label="Answer">No. A Homebrew install prints <code>brew upgrade rune</code>. A direct install replaces its binary after a checksum check, and only when you run <code>rune update</code>.</td>
+                            <td data-label="Source"><a href="https://github.com/runedeck/cli/blob/main/src/cli/update_check.rs">src/cli/update_check.rs</a></td>
+                        </tr>
+                        <tr>
+                            <td data-label="Question">How is it built?</td>
+                            <td data-label="Answer">The Homebrew formula depends on Rust at build time and compiles the crate on your machine. The cargo path does the same from a clone.</td>
+                            <td data-label="Source"><a href="https://github.com/runedeck/homebrew-tap">runedeck/homebrew-tap</a>, <a href="https://github.com/runedeck/cli/blob/main/INSTALL.md">INSTALL.md</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="identities">
+        <div class="wrap">
+            <h2>Three identities</h2>
+            <p class="intro">One person and two GitHub Apps touch a runedeck repository. The apps are installed on the organization with the permissions below. runewright writes and holds no approval role. runeseer approves, and its workflows carry no tool that can commit or push.</p>
+            <div class="scroll" tabindex="0" role="region" aria-label="Table of identities and permissions">
+                <table>
+                    <thead>
+                        <tr><th scope="col">Identity</th><th scope="col">Does</th><th scope="col">GitHub permissions</th><th scope="col">Never</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="Identity">The owner</td>
+                            <td data-label="Does">Opens, merges, and tags with a signing key. Fingerprint below.</td>
+                            <td data-label="GitHub permissions">Repository owner.</td>
+                            <td data-label="Never">Delegates the key to an app.</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Identity"><a href="/apps/runeseer/">runeseer</a></td>
+                            <td data-label="Does">Reviews. Records a verdict bound to the reviewed commit and the ledger generation. Approves the commit when the verdict is clean.</td>
+                            <td data-label="GitHub permissions">Contents read and write, pull requests and issues write, checks write.</td>
+                            <td data-label="Never">Commits or pushes. Its workflows carry no tool that can commit or push. The contents write bit exists because GitHub counts only write-access reviewers toward required approvals.</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Identity"><a href="/apps/runewright/">runewright</a></td>
+                            <td data-label="Does">Acts. Opens the draft, labels, comments, posts patches as suggestions.</td>
+                            <td data-label="GitHub permissions">Contents and workflows write, pull requests and issues write.</td>
+                            <td data-label="Never">Approves.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="caption">Source: <a href="https://github.com/runedeck/seer">runedeck/seer</a>, README and INSTALL.md.</p>
+        </div>
+    </section>
+
+    <section id="ceremony">
+        <div class="wrap prose">
+            <h2>How a release is signed</h2>
+            <p>The owner's key touches a change three times: open, merge, tag.</p>
+            <ul>
+                <li><strong>Open.</strong> A pull request opens as a draft under runewright. Only <code>rune sign open</code>, run by the owner, readies it. The open seal carries a nonce of 64 lowercase hex characters, 32 random bytes.</li>
+                <li><strong>Merge.</strong> When the verdict is clean, runeseer approves the reviewed commit. A later push dismisses that approval. The merge seal names the ledger's <code>reviewed_sha</code> as its parent and carries the same tree, so the merged tree is the reviewed tree.</li>
+                <li><strong>Tag.</strong> The owner signs an annotated tag with the subkey listed in the root <code>KEYS</code> file. A reader verifies it with <code>rune sign --verify &lt;tag&gt;</code>, or imports the key and runs <code>git verify-tag</code>.</li>
+            </ul>
+            <p>The specification lives in <a href="https://github.com/runedeck/skeleton">runedeck/skeleton</a> under <code>docs/specs/owner-release-ceremony/</code> and <code>docs/specs/sealed-review-ceremony/</code>.</p>
+        </div>
+    </section>
+
+    <section id="supply">
+        <div class="wrap prose">
+            <h2>Supply chain</h2>
+            <ul>
+                <li>The workflows pin third-party GitHub Actions to immutable refs and check a fetched script against its SHA-256 before they run it.</li>
+                <li>Every deployed file carries an in-toto statement with a SLSA provenance predicate, and <code>rune provenance</code> checks the hash again on demand.</li>
+                <li>The binary is built from source on your machine by Homebrew or cargo. No prebuilt binary is required.</li>
+            </ul>
+            <p>Source: the <a href="https://github.com/runedeck/.github/blob/main/SECURITY.md">security policy</a>.</p>
+        </div>
+    </section>
+
+    <section id="gaps">
+        <div class="wrap prose">
+            <h2>Known gaps</h2>
+            <p>The seer README keeps a list of <a href="https://github.com/runedeck/seer#known-gaps">known gaps</a>. Two of them matter to a reader of this page.</p>
+            <ul>
+                <li>A round-start marker is a runeseer comment. A user with write access can delete it, and the review budget then undercounts by that round.</li>
+                <li>A lane check that completes after the controller ran moves the ledger generation only on the next pull request event.</li>
+            </ul>
+            <p>The permission split between the two apps is enforced by a workflow tool allowlist, not by the GitHub permission bit. A change to that allowlist is a change to this promise, and it lives in the seer repository where you can watch it.</p>
+        </div>
+    </section>
+
+    <section id="report">
+        <div class="wrap prose">
+            <h2>Report a problem</h2>
+            <p>Email <a href="mailto:martin.zeman@pm.me?subject=%5Brunedeck%20security%5D">martin.zeman@pm.me</a> with <code>[runedeck security]</code> in the subject. Include the repository, the file, steps to reproduce, and the impact. Expect an acknowledgement within 72 hours.</p>
+            <p>Releases are signed with a subkey of this primary key:</p>
+            <pre tabindex="0" role="region" aria-label="Signing key fingerprint"><code>786F851F8AE345F5A98B822EC92F47D08BCD9F72</code></pre>
+            <p>The root <code>KEYS</code> file in the skeleton pins the signing subkey, <code>29DD2145CE7A818929459B2649F08103D3DA399E</code>, and names its primary key above. The public key is on <a href="https://keys.openpgp.org">keys.openpgp.org</a>. If a <code>KEYS</code> file ever disagrees with the fingerprint on the <a href="https://github.com/runedeck/.github/blob/main/SECURITY.md">security policy</a>, trust the policy and report it.</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <ul>
+            <li>runedeck · EUPL-1.2</li>
+            <li><a href="/guide/">Docs</a></li>
+            <li><a href="/trust/">Trust</a></li>
+            <li><a href="/apps/runeseer/">Runeseer</a></li>
+            <li><a href="/apps/runewright/">Runewright</a></li>
+            <li><a href="https://github.com/runedeck">GitHub</a></li>
+            <li><a href="/designs/">Design archive</a></li>
+        </ul>
+    </div>
+</footer>
+</body>
+</html>

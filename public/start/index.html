@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Try rune: runedeck</title>
+    <meta name="description" content="Install rune, deploy one deck into a scratch project, and read the provenance record it writes. Five minutes after installation.">
+    <link rel="canonical" href="https://runedeck.ai/start/">
+    <meta name="theme-color" content="#0b0d10">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="runedeck">
+    <meta property="og:title" content="Try rune: runedeck">
+    <meta property="og:description" content="Install rune, deploy one deck into a scratch project, and read the provenance record it writes. Five minutes after installation.">
+    <meta property="og:url" content="https://runedeck.ai/start/">
+    <meta property="og:image" content="https://runedeck.ai/brand/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Three runes glow on dark stone: emerald Raidho, violet Perthro, amber Kenaz.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Try rune: runedeck">
+    <meta name="twitter:description" content="Install rune, deploy one deck into a scratch project, and read the provenance record it writes. Five minutes after installation.">
+    <meta name="twitter:image" content="https://runedeck.ai/brand/og.png">
+    <meta name="twitter:image:alt" content="Three runes glow on dark stone: emerald Raidho, violet Perthro, amber Kenaz.">
+    <link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/brand/favicon-180.png">
+    <link rel="stylesheet" href="/shared/tokens.css">
+    <link rel="stylesheet" href="/shared/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+    <div class="wrap">
+        <a class="brand" href="/"><img src="/brand/runedeck-128.webp" width="28" height="28" alt="">runedeck</a>
+        <nav aria-label="Primary">
+            <ul>
+                <li><a href="/guide/">Docs</a></li>
+                <li><a href="/trust/">Trust</a></li>
+                <li><a href="https://github.com/runedeck">GitHub</a></li>
+                <li><a class="button primary" href="/start/" aria-current="page">Try rune</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+    <div class="hero">
+        <div class="wrap prose">
+            <p class="eyebrow">Five minutes after installation</p>
+            <h1>Try rune</h1>
+            <p class="lead">Install the command, deploy one deck into a scratch project, and read the record it writes. Nothing here touches a project you care about.</p>
+            <div class="note">
+                <p>The Homebrew formula builds from source and needs Rust, so the install step takes longer than the rest. The five minutes start after it finishes. Read <a href="/trust/">what rune does to your machine</a> first if you want to.</p>
+            </div>
+        </div>
+    </div>
+
+    <section>
+        <div class="wrap prose">
+            <ol class="steps">
+                <li>
+                    <h2>Install</h2>
+                    <p>With Homebrew:</p>
+                    <pre tabindex="0" role="region" aria-label="Homebrew install command"><code>brew install runedeck/tap/rune
+rune --version</code></pre>
+                    <p>Or with cargo, from the source repository:</p>
+                    <pre tabindex="0" role="region" aria-label="Cargo install command"><code>git clone https://github.com/runedeck/cli.git
+cargo install --path cli</code></pre>
+                </li>
+                <li>
+                    <h2>Point rune at a deck</h2>
+                    <p>Clone the core deck from <a href="https://github.com/runedeck/deck">github.com/runedeck/deck</a> if you have no deck. Setup is a guided prompt. It scans two levels under <code>~/Developer</code> for decks and writes your choice to <code>~/.config/rune/config.yaml</code>. It also writes a <code>config.yaml</code> in the directory you run it from, so run it inside the clone. If the deck lives elsewhere, point rune at it with <code>rune config set deck</code>.</p>
+                    <pre tabindex="0" role="region" aria-label="Setup commands"><code>git clone https://github.com/runedeck/deck.git ~/Developer/deck
+cd ~/Developer/deck
+rune setup
+rune config set deck ~/Developer/deck   <span class="c"># only if setup did not find it</span>
+rune config</code></pre>
+                </li>
+                <li>
+                    <h2>Make a scratch project</h2>
+                    <p>The first command writes a project from the skeleton archetypes into <code>~/Agents/&lt;name&gt;</code>. The second binds <code>rune add</code> to it. The other commands act on the current directory, so the third moves you into the project.</p>
+                    <pre tabindex="0" role="region" aria-label="Init and target commands"><code>rune init &lt;owner&gt;/&lt;name&gt; --brief "Scratch run"
+rune target &lt;owner&gt;/&lt;name&gt;
+cd ~/Agents/&lt;name&gt;</code></pre>
+                </li>
+                <li>
+                    <h2>Stage a cast and look around</h2>
+                    <p>A cast is a named set of runes in the deck. The core deck ships <code>core</code>, <code>authoring</code>, <code>delivery</code>, <code>prose</code>, <code>scanners</code>, and <code>all</code>. Staging writes the selection to the project's <code>.rune</code> file. <code>rune context</code> prints where you are, what is staged, and what comes next.</p>
+                    <pre tabindex="0" role="region" aria-label="Add and context commands"><code>rune add --cast core
+rune context</code></pre>
+                </li>
+                <li>
+                    <h2>Install into the harness directories</h2>
+                    <p>One command assembles and deploys to every enabled provider: <code>.claude/</code>, <code>.codex/</code>, <code>.gemini/</code>, and <code>.opencode/</code> under the project. Pass <code>--provider claude</code> to limit it to one.</p>
+                    <pre tabindex="0" role="region" aria-label="Install command"><code>rune install</code></pre>
+                </li>
+                <li>
+                    <h2>Verify</h2>
+                    <p>Drift compares the deployed files with the source. Doctor reports each managed file as ok, modified, missing, or orphan, and writes nothing. Provenance prints the record for a file or a whole provider directory.</p>
+                    <pre tabindex="0" role="region" aria-label="Verification commands"><code>rune drift --target .
+rune doctor --target .
+rune provenance --target .claude</code></pre>
+                    <p>Then open any file under a <code>.provenance/</code> directory. It is YAML: an in-toto statement with a SLSA provenance predicate, the source URI, the builder, and the SHA-256 of the deployed file.</p>
+                </li>
+                <li>
+                    <h2>Undo</h2>
+                    <p>Delete <code>~/Agents/&lt;name&gt;</code>. Outside it, this walkthrough left these files behind:</p>
+                    <ul>
+                        <li><code>~/.config/rune/</code>: <code>config.yaml</code> from setup and <code>state.yaml</code> from <code>rune target</code>.</li>
+                        <li><code>~/Library/Caches/rune/</code> on macOS, <code>~/.cache/rune/</code> on Linux: the unpacked skeleton from <code>rune init</code>, and <code>git/</code> if you used a git source.</li>
+                        <li><code>config.yaml</code> in the deck clone, written by setup.</li>
+                        <li>A completion file and a <code>skills/rune/SKILL.md</code> per harness, only if you said yes to them during setup. <code>rune completion install</code> prints the completion path.</li>
+                    </ul>
+                    <p>Remove those, then <code>brew uninstall rune</code>.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section>
+        <div class="wrap prose">
+            <h2>After the five minutes</h2>
+            <ul>
+                <li><a href="/guide/">The field guide</a> covers decks, casts, variants per model, specs, and the review ceremony.</li>
+                <li><a href="/trust/">The trust page</a> lists every write, every network call, and who holds which key.</li>
+                <li><a href="https://github.com/runedeck/cli">The source</a> is EUPL-1.2. Read it before you deploy into a real project.</li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <ul>
+            <li>runedeck · EUPL-1.2</li>
+            <li><a href="/guide/">Docs</a></li>
+            <li><a href="/trust/">Trust</a></li>
+            <li><a href="/apps/runeseer/">Runeseer</a></li>
+            <li><a href="/apps/runewright/">Runewright</a></li>
+            <li><a href="https://github.com/runedeck">GitHub</a></li>
+            <li><a href="/designs/">Design archive</a></li>
+        </ul>
+    </div>
+</footer>
+</body>
+</html>

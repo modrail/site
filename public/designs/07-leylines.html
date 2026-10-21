@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>rune · ley lines</title>
+<link rel="canonical" href="https://runedeck.ai/designs/07-leylines.html">
+<link rel="stylesheet" href="tokens.css">
+<style>
+    * { box-sizing: border-box; margin: 0; }
+    body { background: #070b13; color: var(--text); font: 15px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: var(--cyan); text-decoration: none; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+    nav { border-bottom: 1px solid rgba(42,58,86,0.5); }
+    .nav-inner { display: flex; align-items: center; gap: 20px; padding: 15px 0; }
+    .brand { font-weight: 700; font-size: 16px; }
+    .brand .glyphs { color: var(--cyan); margin-right: 8px; }
+    .nav-links { margin-left: auto; display: flex; gap: 18px; font-size: 13.5px; color: var(--text-dim); }
+    .nav-links a { color: var(--text-dim); } .nav-links a:hover { color: var(--cyan); }
+
+    .hero { padding: 76px 0 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    h1 { font-size: 42px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.14; }
+    .sub { margin: 16px 0 26px; font-size: 16.5px; color: var(--text-dim); }
+    .install { display: inline-block; background: var(--surface); border: 1px solid var(--border);
+               border-radius: var(--radius); padding: 12px 16px; font: 14px var(--mono); }
+    .install b { color: var(--cyan); font-weight: 400; }
+
+    svg.net { width: 100%; height: auto; }
+    .edge { stroke: rgba(125,207,255,0.28); stroke-width: 1.2; stroke-dasharray: 5 7;
+            animation: flow 2.6s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -12; } }
+    @media (prefers-reduced-motion: reduce) { .edge { animation: none; } }
+    .node { fill: #0d1524; stroke: var(--border-strong); }
+    .node-label { font: 600 11px var(--mono); fill: var(--text-dim); }
+    .deck-glyph { font: 700 20px var(--sans); fill: var(--cyan); }
+    .halo { fill: none; stroke: rgba(125,207,255,0.14); }
+
+    pre.shell { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+                padding: 18px 20px; margin: 26px 0 44px; font: 13.5px/1.7 var(--mono); overflow-x: auto; color: var(--text-dim); }
+    .p { color: var(--cyan); } .ok { color: var(--green); } .d { color: var(--muted); }
+
+    .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 34px; padding: 8px 0 54px; }
+    .col h3 { font-size: 15.5px; font-weight: 620; margin-bottom: 8px; }
+    .col h3::before { content: "◇ "; color: var(--cyan); }
+    .col p { font-size: 13.5px; color: var(--text-dim); }
+
+    footer { border-top: 1px solid rgba(42,58,86,0.5); padding: 20px 0 34px; font: 12.5px var(--mono); color: var(--muted); display: flex; gap: 18px; }
+    footer a { color: var(--dim); }
+</style>
+</head>
+<body>
+<nav><div class="wrap nav-inner">
+    <span class="brand"><span class="glyphs">ᚱᚢᚾᛖ</span>rune</span>
+    <div class="nav-links"><a href="index.html">designs</a><a href="/start/">first contact</a><a href="https://github.com/runedeck">github</a></div>
+</div></nav>
+
+<header class="hero wrap">
+    <div>
+        <h1>Your runes, deployed.</h1>
+        <p class="sub">One canonical deck of skills, agents, and rules, compiled for every AI harness.
+           One source of truth, four native dialects.</p>
+        <div class="install">$ <b>brew install runedeck/tap/rune</b></div>
+    </div>
+    <svg class="net" viewBox="0 0 460 320" role="img" aria-label="deck assembled and deployed to four harnesses">
+        <circle class="halo" cx="80" cy="160" r="34"/>
+        <circle class="halo" cx="80" cy="160" r="46"/>
+        <line class="edge" x1="108" y1="160" x2="212" y2="160"/>
+        <line class="edge" x1="258" y1="148" x2="352" y2="52"/>
+        <line class="edge" x1="262" y1="156" x2="352" y2="124"/>
+        <line class="edge" x1="262" y1="164" x2="352" y2="196"/>
+        <line class="edge" x1="258" y1="172" x2="352" y2="268"/>
+        <circle class="node" cx="80" cy="160" r="28"/>
+        <text class="deck-glyph" x="80" y="167" text-anchor="middle">ᚱ</text>
+        <text class="node-label" x="80" y="207" text-anchor="middle">deck</text>
+        <rect class="node" x="212" y="142" width="50" height="36" rx="6"/>
+        <text class="node-label" x="237" y="164" text-anchor="middle">rune</text>
+        <text class="node-label" x="237" y="197" text-anchor="middle" opacity="0.6">assemble</text>
+        <g>
+            <rect class="node" x="352" y="34" width="86" height="30" rx="6" style="stroke:#d08770"/>
+            <text class="node-label" x="395" y="53" text-anchor="middle" style="fill:#d08770">.claude</text>
+            <rect class="node" x="352" y="106" width="86" height="30" rx="6" style="stroke:#44b77a"/>
+            <text class="node-label" x="395" y="125" text-anchor="middle" style="fill:#44b77a">.codex</text>
+            <rect class="node" x="352" y="178" width="86" height="30" rx="6" style="stroke:#5b8def"/>
+            <text class="node-label" x="395" y="197" text-anchor="middle" style="fill:#5b8def">.gemini</text>
+            <rect class="node" x="352" y="250" width="86" height="30" rx="6" style="stroke:#b48ead"/>
+            <text class="node-label" x="395" y="269" text-anchor="middle" style="fill:#b48ead">.opencode</text>
+        </g>
+    </svg>
+</header>
+
+<div class="wrap">
+    <pre class="shell"><span class="p">$</span> rune add core --source ~/decks/runedeck
+<span class="d">staged rune selection 'core' → .rune</span>
+<span class="p">$</span> rune install
+ <span class="ok">●</span> 137 deployed
+<span class="p">$</span> rune doctor --target .
+ ./.claude/skills/rune <span class="d">(claude)</span>
+   <span class="ok">ok 31</span> · modified 0 · missing 0 · orphan 0</pre>
+</div>
+
+<section class="wrap cols">
+    <div class="col"><h3>One source, every harness</h3>
+        <p>Canonical markdown with Agent Skills frontmatter. Provider variants merge at assembly:
+           argument hints for Claude, TOML agents for Codex, remapped tools for Gemini.
+           Your instructions become a build artifact.</p></div>
+    <div class="col"><h3>Trust you can audit</h3>
+        <p>Every deployed file carries SLSA provenance back to its source line. doctor never
+           overwrites your edits, drift shows exactly what moved, and validation names
+           what it could not check.</p></div>
+    <div class="col"><h3>Adoption with a ceremony</h3>
+        <p>Third-party skills enter through block-by-block review with injection linting.
+           Every block gets a verdict: keep, adapt, or cut. Nothing lands unverdicted.</p></div>
+</section>
+
+<footer><div class="wrap" style="display:flex;gap:18px;">
+    <span>rune · EUPL-1.2</span>
+    <a href="https://github.com/runedeck">github</a>
+    <a href="/start/">first contact</a>
+</div></footer>
+</body>
+</html>

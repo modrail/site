@@ -1,8 +1,15 @@
+# wrangler reads this file from the assets directory (public/). It is kept at
+# the repository root as well so a stale directory setting still excludes
+# repository files. public/.assetsignore is the copy that applies.
 .git
 .gitattributes
 .gitignore
 .assetsignore
 wrangler.jsonc
 README.md
-first-contact/README.md
 LICENSE
+AGENTS.md
+Makefile
+scripts
+assets
+first-contact/README.md

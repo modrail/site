@@ -4,17 +4,25 @@ The runedeck website. Static HTML, no build system, no external requests: every 
 
 ## Layout
 
-- `designs/`: ten candidate landing designs plus the picker at `designs/index.html`. The winning design gets promoted to `index.html`. The rest stay as the decision record.
-- `shared/tokens.css`: the rune dashboard palette as CSS custom properties, the single source of design tokens.
-- `first-contact/`: the guided first-run walkthrough, built in the winning design's language.
-- `index.html`: the site. The bindrune emblem composition from design 10 carried on design 1's dashboard token system. Chosen from the gallery.
+- `public/`: everything the edge serves. `wrangler.jsonc` points `assets.directory` here, so repository files outside it never reach a browser.
+    - `index.html`, `start/`, `trust/`, `apps/runeseer/`, `apps/runewright/`, `404.html`: the site.
+    - `guide/`: the field guide, with its own `guide.css` and `rail.js`.
+    - `designs/`: the archived design explorations, kept with the old palette in `designs/tokens.css` and marked `noindex`.
+    - `shared/tokens.css`, `shared/site.css`, `shared/favicon.svg`: the palette and the layout for every page outside the guide and the archive.
+    - `brand/`: generated images. Run the script below to produce them.
+    - `_headers`, `_redirects`: security headers, the www to apex redirect, and the `first-contact` to `start` redirect.
+- `assets/brand/`: the brand originals. Not served.
+- `scripts/brand-images.py`: writes the WebP icons, the hero sizes, the favicons, and `og.png` into `public/brand/`. Needs Pillow.
 
 ## Preview
 
 ```sh
-python3 -m http.server 8118
-open http://127.0.0.1:8118/designs/
+python3 -I scripts/brand-images.py
+python3 -m http.server 8118 --directory public
+open http://127.0.0.1:8118/
 ```
+
+`_headers` and `_redirects` apply only at the edge. Use `wrangler dev` to check them.
 
 ## License
 

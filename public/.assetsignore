@@ -1,0 +1,3 @@
+# Files under public/ that must not be served.
+.assetsignore
+.DS_Store

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>runedeck: agent instructions, treated as code</title>
+    <meta name="description" content="rune checks markdown skills, agents, and rules against schemas, assembles one form per harness with a provenance record for each file, and the owner signs each release.">
+    <link rel="canonical" href="https://runedeck.ai/">
+    <meta name="theme-color" content="#0b0d10">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="runedeck">
+    <meta property="og:title" content="runedeck: agent instructions, treated as code">
+    <meta property="og:description" content="rune checks markdown skills, agents, and rules against schemas, assembles one form per harness with a provenance record for each file, and the owner signs each release.">
+    <meta property="og:url" content="https://runedeck.ai/">
+    <meta property="og:image" content="https://runedeck.ai/brand/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Three runes glow on dark stone: emerald Raidho, violet Perthro, amber Kenaz.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="runedeck: agent instructions, treated as code">
+    <meta name="twitter:description" content="rune checks markdown skills, agents, and rules against schemas, assembles one form per harness with a provenance record for each file, and the owner signs each release.">
+    <meta name="twitter:image" content="https://runedeck.ai/brand/og.png">
+    <meta name="twitter:image:alt" content="Three runes glow on dark stone: emerald Raidho, violet Perthro, amber Kenaz.">
+    <link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/brand/favicon-180.png">
+    <link rel="stylesheet" href="/shared/tokens.css">
+    <link rel="stylesheet" href="/shared/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+    <div class="wrap">
+        <a class="brand" href="/"><img src="/brand/runedeck-128.webp" width="28" height="28" alt="">runedeck</a>
+        <nav aria-label="Primary">
+            <ul>
+                <li><a href="/guide/">Docs</a></li>
+                <li><a href="/trust/">Trust</a></li>
+                <li><a href="https://github.com/runedeck">GitHub</a></li>
+                <li><a class="button primary" href="/start/">Try rune</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+    <div class="hero">
+        <div class="wrap hero-grid">
+            <div>
+                <h1>Agent instructions, treated as code.</h1>
+                <p class="lead">rune checks your markdown against schemas and writes the files each harness reads. Each file gets a record of where it came from. The owner signs each release.</p>
+                <p class="cta">
+                    <a class="button primary" href="/start/">Try rune</a>
+                    <a class="button" href="/trust/">Evaluate trust</a>
+                </p>
+                <p><code class="install"><span class="c">$</span>brew install runedeck/tap/rune</code></p>
+            </div>
+            <img src="/brand/hero-1920.webp" srcset="/brand/hero-960.webp 960w, /brand/hero-1920.webp 1920w" sizes="(min-width: 700px) 460px, 100vw" width="1920" height="1080" alt="Three runes carved into a dark stone wall glow emerald, violet, and amber." fetchpriority="high">
+        </div>
+    </div>
+
+    <section id="result">
+        <div class="wrap">
+            <h2>One rule, from source to record</h2>
+            <p class="intro">A rule is a markdown file in a deck. rune deploys it into a harness directory and writes a record beside it. The record names the source, the builder, and the hash of the deployed file.</p>
+            <div class="cols">
+                <div class="panel">
+                    <p class="label">Source in the deck</p>
+                    <pre tabindex="0" role="region" aria-label="Source file deck/runes/core/rules/NoEmDash.md"><code><span class="c"># deck/runes/core/rules/NoEmDash.md</span>
+Write prose without em-dashes. Use a comma,
+a colon, parentheses, or two sentences
+instead. An em-dash reads as machine
+writing and breaks trust with human
+readers.</code></pre>
+                </div>
+                <div class="panel">
+                    <p class="label">Record beside the deployed file</p>
+                    <pre tabindex="0" role="region" aria-label="Provenance sidecar .agents/rules/.provenance/NoEmDash.md.yaml"><code><span class="c"># .agents/rules/.provenance/NoEmDash.md.yaml</span>
+provenance:
+  _type: https://in-toto.io/Statement/v1
+  predicateType: https://slsa.dev/provenance/v1
+  subject:
+  - name: agentskills/rules/NoEmDash.md
+    digest:
+      sha256: f1cab17d040c0683…
+  predicate:
+    buildDefinition:
+      buildType: https://github.com/runedeck/cli/assemble/v1
+      externalParameters:
+        source: core
+      resolvedDependencies:
+      - uri: rules/NoEmDash.md
+        digest:
+          sha256: f1cab17d040c0683…
+    runDetails:
+      builder:
+        id: https://github.com/runedeck/cli
+        version:
+          rune: 0.5.0
+      metadata:
+        startedOn: 2026-09-01T22:48:51.366939+00:00</code></pre>
+                </div>
+                <div class="panel">
+                    <p class="label">Check at any time</p>
+                    <pre tabindex="0" role="region" aria-label="Output of rune provenance"><code><span class="c">$</span> rune provenance --target .agents/rules/NoEmDash.md
+
+ ┌ .agents/rules/NoEmDash.md
+ │
+ │  source   core
+ │  built    2026-09-01T22:48:51.366939+00:00
+ │  builder  https://github.com/runedeck/cli 0.5.0
+ │
+ │  input rules/NoEmDash.md sha256:f1cab17d040c0683
+ │  output sha256:f1cab17d040c0683
+ │
+ │  <span class="ok">✓ hash verified</span>
+ └</code></pre>
+                </div>
+            </div>
+            <p class="caption">The record and the output above come from a real deployment. Digests are shortened for display. The input and output digests match because a rule deploys unchanged. <code>rune provenance</code> hashes the deployed file again and compares it with the record. If you edit the file, the check reports a mismatch.</p>
+        </div>
+    </section>
+
+    <section id="pipeline">
+        <div class="wrap">
+            <h2>Author, validate, assemble, deploy, verify</h2>
+            <p class="intro">Each step is one command. Each command writes into a named directory and nowhere else.</p>
+            <ol class="pipeline">
+                <li>
+                    <h3>Author</h3>
+                    <p>Write skills, agents, and rules as markdown in a deck. A deck is a git repository.</p>
+                </li>
+                <li>
+                    <h3>Validate</h3>
+                    <p>Check the source files against schemas.</p>
+                    <p><code>rune validate</code></p>
+                </li>
+                <li>
+                    <h3>Assemble</h3>
+                    <p>Write one form per harness into <code>build/</code>. Codex gets agents as TOML. Gemini gets remapped tools.</p>
+                    <p><code>rune assemble</code></p>
+                </li>
+                <li>
+                    <h3>Deploy</h3>
+                    <p>Copy <code>build/</code> into each harness directory with a manifest and a record per file.</p>
+                    <p><code>rune install</code></p>
+                </li>
+                <li>
+                    <h3>Verify</h3>
+                    <p>Read-only checks of the manifest, the hashes, and drift from the source.</p>
+                    <p><code>rune doctor --target .</code></p>
+                    <p><code>rune drift --target .</code></p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section id="harnesses">
+        <div class="wrap">
+            <h2>Harness support</h2>
+            <p class="intro">One source. The assembler writes the layout each harness reads. The table lists the defaults in rune 0.5.0.</p>
+            <div class="scroll" tabindex="0" role="region" aria-label="Harness support table">
+                <table>
+                    <thead>
+                        <tr><th scope="col">Harness</th><th scope="col">Provider name</th><th scope="col">Writes into</th><th scope="col">Assembly steps</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td data-label="Harness">Claude Code</td><td data-label="Provider name"><code>claude</code></td><td data-label="Writes into"><code>.claude/</code></td><td data-label="Assembly steps">Skills deploy flat as <code>.claude/skills/&lt;name&gt;/SKILL.md</code>.</td></tr>
+                        <tr><td data-label="Harness">Codex CLI</td><td data-label="Provider name"><code>codex</code></td><td data-label="Writes into"><code>.codex/</code>, skills in <code>.agents/</code></td><td data-label="Assembly steps">Agents become TOML. Links are stripped.</td></tr>
+                        <tr><td data-label="Harness">Gemini CLI</td><td data-label="Provider name"><code>gemini</code></td><td data-label="Writes into"><code>.gemini/</code></td><td data-label="Assembly steps">Agent names in kebab case. Tools remapped. Links stripped.</td></tr>
+                        <tr><td data-label="Harness">OpenCode</td><td data-label="Provider name"><code>opencode</code></td><td data-label="Writes into"><code>.opencode/</code></td><td data-label="Assembly steps">Agent names in kebab case. Links stripped.</td></tr>
+                        <tr><td data-label="Harness">Agent Skills</td><td data-label="Provider name"><code>agentskills</code></td><td data-label="Writes into"><code>.agents/</code></td><td data-label="Assembly steps">Off by default. Skill names in kebab case, as the specification requires.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="caption">Each harness has a default model, and a rune can carry a variant for one exact model. Read the <a href="/guide/#providers">provider section of the field guide</a> for the full layout.</p>
+        </div>
+    </section>
+
+    <section id="authority">
+        <div class="wrap">
+            <h2>Who holds authority</h2>
+            <p class="intro">Three identities touch a runedeck repository. Only one of them can merge or tag. The names below are the names you see in a pull request.</p>
+            <div class="runes">
+                <div class="rune emerald">
+                    <img src="/brand/runedeck-256.webp" width="72" height="72" alt="">
+                    <h3><span class="glyph" aria-hidden="true">ᚱ</span>The owner</h3>
+                    <p>A person with a signing key. The key touches a change three times: open, merge, tag. The owner signs each tag, and a reader checks the signature against the root <code>KEYS</code> file. No app holds this key.</p>
+                </div>
+                <div class="rune violet">
+                    <img src="/brand/runeseer-256.webp" width="72" height="72" alt="">
+                    <h3><span class="glyph" aria-hidden="true">ᛈ</span>Runeseer reviews</h3>
+                    <p>A GitHub App that reads a pull request and posts a verdict. When the verdict is clean, runeseer approves the commit it reviewed. A later push dismisses that approval. <a href="/apps/runeseer/">What runeseer may do</a></p>
+                </div>
+                <div class="rune amber">
+                    <img src="/brand/runewright-256.webp" width="72" height="72" alt="">
+                    <h3><span class="glyph" aria-hidden="true">ᚲ</span>Runewright acts</h3>
+                    <p>A GitHub App that opens drafts, labels, comments, and posts patches as suggestions. It never pushes and never approves. The owner's key and runeseer's approval stay out of its hands by design. <a href="/apps/runewright/">What runewright may do</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="machine">
+        <div class="wrap">
+            <h2>What rune does to your machine</h2>
+            <p class="intro">Every path and every network call below comes from the rune source. The <a href="/trust/">trust page</a> links each line to the file that implements it.</p>
+            <dl class="machine">
+                <dt>Writes in a project</dt>
+                <dd><code>rune init</code> writes a new project under <code>~/Agents/</code>. <code>rune add</code> writes <code>.rune</code>. Assemble writes <code>build/</code>. Install writes <code>.claude/</code>, <code>.codex/</code>, <code>.gemini/</code>, <code>.opencode/</code>, plus <code>.agents/</code> for Codex skills. Each provider directory gets a <code>.manifest</code> file and <code>.provenance/</code> sidecars.</dd>
+                <dt>Writes in your home</dt>
+                <dd><code>rune setup</code> writes <code>~/.config/rune/config.yaml</code> and a <code>config.yaml</code> in the directory you run it from. It offers a shell completion and a harness skill, and writes them only when you say yes. <code>rune target</code> writes <code>~/.config/rune/state.yaml</code>. <code>rune watch</code> writes <code>watchlist.yaml</code> beside it. <code>rune init</code> unpacks the skeleton into the user cache, <code>~/Library/Caches/rune/</code> on macOS and <code>~/.cache/rune/</code> on Linux. Git sources clone into <code>git/</code> under the same cache. A home-scope install also edits <code>~/.config/opencode/opencode.json</code>.</dd>
+                <dt>Overwrites</dt>
+                <dd>Install skips a file you modified unless you pass <code>--force</code>.</dd>
+                <dt>Deletes</dt>
+                <dd>Assemble removes the previous <code>build/</code> before it writes. <code>rune completion install</code> for zsh removes <code>.zcompdump</code> files from your home so the shell rebuilds them. <code>rune draft --drop</code> removes the named draft files. Install moves stale files to <code>&lt;target&gt;/.trash/&lt;UTC timestamp&gt;/</code>, and you can move them back. <code>--dry-run</code> shows the plan. <code>--no-prune</code> skips it. <code>rune doctor</code> is read-only. <code>rune repair</code> restores missing managed files and quarantines orphans to the same <code>.trash/</code>.</dd>
+                <dt>Sends</dt>
+                <dd>No telemetry. Doctor, drift, and provenance make no network request. Assemble and install clone a git source the first time they see it, and read the cache after that. Validate runs the checkers it finds on your PATH, such as <code>cargo clippy</code> and <code>npx tsc</code>, and those tools can fetch on their own. The install freshness check reads local git refs and never fetches.</dd>
+                <dt>Fetches, when you ask</dt>
+                <dd>A <code>.rune</code> source that names an HTTPS git repository pinned to a 40-character commit, cloned into the cache. <code>rune update --check</code> reads the latest release from <code>api.github.com</code>, and <code>rune update</code> downloads it from <code>github.com</code>. <code>rune discover</code> searches <code>api.github.com</code> for the <code>runedeck-deck</code> topic. <code>rune import</code> and <code>rune adopt start</code> with an HTTPS URL fetch that URL. <code>rune target --clone</code> runs <code>git clone</code>. <code>rune sign</code> pushes seals and reads checks through <code>git</code> and <code>gh</code>. <code>rune launch --check</code> and <code>rune bench</code> call the model endpoints you configured.</dd>
+                <dt>Listens</dt>
+                <dd><code>rune dashboard</code> binds <code>127.0.0.1</code> only and answers only for the hosts <code>127.0.0.1</code>, <code>localhost</code>, <code>rune.localhost</code>, and <code>::1</code>.</dd>
+                <dt>Updates itself</dt>
+                <dd>Never on its own. A Homebrew install prints <code>brew upgrade rune</code>. A direct install replaces the binary after a checksum check, and only when you run <code>rune update</code>.</dd>
+            </dl>
+        </div>
+    </section>
+
+    <section id="evidence">
+        <div class="wrap">
+            <h2>Evidence</h2>
+            <p class="intro">Read the source before you install it. Everything on this page points at a public repository.</p>
+            <ul>
+                <li><a href="https://github.com/runedeck/cli">runedeck/cli</a>: the <code>rune</code> command, Rust, EUPL-1.2, version 0.5.0.</li>
+                <li><a href="https://github.com/runedeck/deck">runedeck/deck</a>: the core deck of skills, agents, and rules, including the rule shown above.</li>
+                <li><a href="https://github.com/runedeck/seer">runedeck/seer</a>: the runeseer and runewright apps, their permissions, and their known gaps.</li>
+                <li><a href="https://github.com/runedeck/skeleton">runedeck/skeleton</a>: the repository template, the release ceremony, and the root <code>KEYS</code> file.</li>
+                <li><a href="https://github.com/runedeck/homebrew-tap">runedeck/homebrew-tap</a>: the formula. It builds from source and needs Rust.</li>
+                <li><a href="https://github.com/runedeck/.github">runedeck/.github</a>: the security policy, the signing key fingerprint, and the report address.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="next">
+        <div class="wrap">
+            <h2>Next step</h2>
+            <p class="intro">Install rune, deploy one deck into a scratch project, and read the record it writes. Then read the trust page and decide.</p>
+            <p class="cta">
+                <a class="button primary" href="/start/">Try rune</a>
+                <a class="button" href="/trust/">Evaluate trust</a>
+                <a class="button" href="/guide/">Read the field guide</a>
+            </p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <ul>
+            <li>runedeck · EUPL-1.2</li>
+            <li><a href="/guide/">Docs</a></li>
+            <li><a href="/trust/">Trust</a></li>
+            <li><a href="/apps/runeseer/">Runeseer</a></li>
+            <li><a href="/apps/runewright/">Runewright</a></li>
+            <li><a href="https://github.com/runedeck">GitHub</a></li>
+            <li><a href="/designs/">Design archive</a></li>
+        </ul>
+    </div>
+</footer>
+</body>
+</html>

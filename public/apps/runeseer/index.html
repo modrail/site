@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Runeseer: the reviewing app</title>
+    <meta name="description" content="Runeseer is the GitHub App that reviews a runedeck pull request, records a verdict bound to the commit, and approves when the verdict is clean. Its workflows carry no tool that can commit or push.">
+    <link rel="canonical" href="https://runedeck.ai/apps/runeseer/">
+    <meta name="theme-color" content="#0b0d10">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="runedeck">
+    <meta property="og:title" content="Runeseer: the reviewing app">
+    <meta property="og:description" content="Runeseer is the GitHub App that reviews a runedeck pull request, records a verdict bound to the commit, and approves when the verdict is clean. Its workflows carry no tool that can commit or push.">
+    <meta property="og:url" content="https://runedeck.ai/apps/runeseer/">
+    <meta property="og:image" content="https://runedeck.ai/brand/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Three runes glow on dark stone: emerald Raidho, violet Perthro, amber Kenaz.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Runeseer: the reviewing app">
+    <meta name="twitter:description" content="Runeseer is the GitHub App that reviews a runedeck pull request, records a verdict bound to the commit, and approves when the verdict is clean. Its workflows carry no tool that can commit or push.">
+    <meta name="twitter:image" content="https://runedeck.ai/brand/og.png">
+    <meta name="twitter:image:alt" content="Three runes glow on dark stone: emerald Raidho, violet Perthro, amber Kenaz.">
+    <link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/brand/favicon-180.png">
+    <link rel="stylesheet" href="/shared/tokens.css">
+    <link rel="stylesheet" href="/shared/site.css">
+</head>
+<body class="app-runeseer">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+    <div class="wrap">
+        <a class="brand" href="/"><img src="/brand/runedeck-128.webp" width="28" height="28" alt="">runedeck</a>
+        <nav aria-label="Primary">
+            <ul>
+                <li><a href="/guide/">Docs</a></li>
+                <li><a href="/trust/">Trust</a></li>
+                <li><a href="https://github.com/runedeck">GitHub</a></li>
+                <li><a class="button primary" href="/start/">Try rune</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+    <div class="hero">
+        <div class="wrap hero-grid">
+            <div class="prose">
+                <p class="eyebrow"><span class="k" aria-hidden="true">ᛈ</span> Perthro · the reviewing identity</p>
+                <h1>Runeseer</h1>
+                <p class="lead">A GitHub App that reads a pull request, records a verdict, and approves when the verdict is clean. Its workflows carry no tool that can commit or push.</p>
+            </div>
+            <img src="/brand/runeseer-512.webp" width="512" height="512" alt="Violet Perthro rune on dark stone, the runeseer mark." class="portrait">
+        </div>
+    </div>
+
+    <section>
+        <div class="wrap prose">
+            <h2>What it does</h2>
+            <p>Runeseer is the controller lane in <a href="https://github.com/runedeck/seer">runedeck/seer</a>. It runs on every push to a same-repository pull request, on reopen, on a body edit, and on the <code>review:runeseer</code> label. On each run it:</p>
+            <ul>
+                <li>builds the review ledger from the API, by lane login,</li>
+                <li>triages the head and adjudicates the findings of the free lanes,</li>
+                <li>records a verdict bound to the head commit and the ledger generation,</li>
+                <li>resolves the threads the verdict disposed as fixed,</li>
+                <li>approves the commit when the verdict is clean and every thread is disposed,</li>
+                <li>consumes the review labels.</li>
+            </ul>
+            <p>A later push makes the recorded approval stale, and the next run dismisses it. The approval always names the commit it reviewed.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="wrap prose">
+            <h2>What it may do on GitHub</h2>
+            <ul>
+                <li><strong>Contents: read and write.</strong> GitHub counts only write-access reviewers toward required approvals, so the bit must be set for the approval to count. The separation from content writing is enforced by the tool allowlist of its workflows, not by this bit.</li>
+                <li><strong>Pull requests and issues: write.</strong> Verdict comments, the approving review, label consumption.</li>
+                <li><strong>Checks: write.</strong> It publishes one check run named <code>ledger</code> on the reviewed commit. The owner's seal and <code>rune sign</code> read that line.</li>
+            </ul>
+            <h2>What it never does</h2>
+            <ul>
+                <li>It never pushes a commit, a patch, or a file.</li>
+                <li>It never merges. The owner's key merges.</li>
+                <li>It never readies a draft. <code>rune sign open</code>, run by the owner, readies it.</li>
+            </ul>
+            <p>The <a href="https://github.com/runedeck/seer#known-gaps">known gaps</a> list in the seer README is the honest counterpart to this page. The <a href="/trust/">trust page</a> puts this app next to the owner and runewright.</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <ul>
+            <li>runedeck · EUPL-1.2</li>
+            <li><a href="/guide/">Docs</a></li>
+            <li><a href="/trust/">Trust</a></li>
+            <li><a href="/apps/runeseer/">Runeseer</a></li>
+            <li><a href="/apps/runewright/">Runewright</a></li>
+            <li><a href="https://github.com/runedeck">GitHub</a></li>
+            <li><a href="/designs/">Design archive</a></li>
+        </ul>
+    </div>
+</footer>
+</body>
+</html>

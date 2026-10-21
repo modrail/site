@@ -1,0 +1,44 @@
+/* runedeck design tokens, derived from the brand art in assets/brand/:
+   three runes on near-black stone. Emerald is runedeck and the rune CLI,
+   violet is runeseer, amber is runewright. Every text and control pair
+   below meets WCAG 2.2 AA (4.5:1) on --bg and on --surface. Colour never
+   carries meaning alone: each use sits next to a word or an icon. */
+:root {
+    color-scheme: dark;
+
+    /* stone */
+    --bg: #0b0d10;
+    --surface: #14171c;
+    --surface2: #1b1f26;
+    --border: #2a2f38;
+    --border-strong: #3d4450;
+
+    /* text ramp: 16.4:1, 9.1:1, 5.9:1 on --bg */
+    --text: #e8e6e1;
+    --text-dim: #b3b1ab;
+    --muted: #8e8d88;
+
+    /* the three runes */
+    --emerald: #4fd38a;
+    --emerald-soft: #0f2b1d;
+    --violet: #b48cf2;
+    --violet-soft: #241a3a;
+    --amber: #f0a84a;
+    --amber-soft: #2e2010;
+    --red: #f07a7a;
+
+    --accent: var(--emerald);
+    --accent-soft: var(--emerald-soft);
+    /* the focus ring is neutral so amber stays runewright's colour */
+    --focus: var(--text);
+
+    /* shape and type: system fonts only, no font files are served */
+    --radius: 6px;
+    --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* each app page takes its own rune colour as the accent: violet 7.4:1 and
+   amber 9.6:1 on --bg, computed with the WCAG 2.x relative luminance formula */
+body.app-runeseer { --accent: var(--violet); --accent-soft: var(--violet-soft); }
+body.app-runewright { --accent: var(--amber); --accent-soft: var(--amber-soft); }

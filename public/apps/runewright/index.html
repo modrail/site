@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Runewright: the acting app</title>
+    <meta name="description" content="Runewright is the GitHub App that opens drafts, labels, comments, and posts patches as suggestions on a runedeck repository. It never pushes and never approves.">
+    <link rel="canonical" href="https://runedeck.ai/apps/runewright/">
+    <meta name="theme-color" content="#0b0d10">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="runedeck">
+    <meta property="og:title" content="Runewright: the acting app">
+    <meta property="og:description" content="Runewright is the GitHub App that opens drafts, labels, comments, and posts patches as suggestions on a runedeck repository. It never pushes and never approves.">
+    <meta property="og:url" content="https://runedeck.ai/apps/runewright/">
+    <meta property="og:image" content="https://runedeck.ai/brand/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Three runes glow on dark stone: emerald Raidho, violet Perthro, amber Kenaz.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Runewright: the acting app">
+    <meta name="twitter:description" content="Runewright is the GitHub App that opens drafts, labels, comments, and posts patches as suggestions on a runedeck repository. It never pushes and never approves.">
+    <meta name="twitter:image" content="https://runedeck.ai/brand/og.png">
+    <meta name="twitter:image:alt" content="Three runes glow on dark stone: emerald Raidho, violet Perthro, amber Kenaz.">
+    <link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/brand/favicon-180.png">
+    <link rel="stylesheet" href="/shared/tokens.css">
+    <link rel="stylesheet" href="/shared/site.css">
+</head>
+<body class="app-runewright">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+    <div class="wrap">
+        <a class="brand" href="/"><img src="/brand/runedeck-128.webp" width="28" height="28" alt="">runedeck</a>
+        <nav aria-label="Primary">
+            <ul>
+                <li><a href="/guide/">Docs</a></li>
+                <li><a href="/trust/">Trust</a></li>
+                <li><a href="https://github.com/runedeck">GitHub</a></li>
+                <li><a class="button primary" href="/start/">Try rune</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+    <div class="hero">
+        <div class="wrap hero-grid">
+            <div class="prose">
+                <p class="eyebrow"><span class="a" aria-hidden="true">ᚲ</span> Kenaz · the acting identity</p>
+                <h1>Runewright</h1>
+                <p class="lead">A GitHub App that opens drafts, labels, comments, and posts patches as suggestions. It never pushes and never approves, so nothing it writes can merge itself.</p>
+            </div>
+            <img src="/brand/runewright-512.webp" width="512" height="512" alt="Amber Kenaz rune on dark stone, the runewright mark." class="portrait">
+        </div>
+    </div>
+
+    <section>
+        <div class="wrap prose">
+            <h2>What it does</h2>
+            <p>Every lane in <a href="https://github.com/runedeck/seer">runedeck/seer</a> that mints a runewright token acts on the repository:</p>
+            <ul>
+                <li>opens a pull request as a draft, which stays a draft until the owner runs <code>rune sign open</code>,</li>
+                <li>applies and removes the stage labels that route a review,</li>
+                <li>posts the patch that the autofix lane produced as a suggestion, bound to the run that produced it,</li>
+                <li>greets a contributor's first merged pull request.</li>
+            </ul>
+            <p>The autofix lane runs in two halves. The untrusted half runs the fixers with no secrets and uploads a patch. The trusted half checks that the artifact belongs to that run and then comments. A fixer never holds a token.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="wrap prose">
+            <h2>What it may do on GitHub</h2>
+            <ul>
+                <li><strong>Contents and workflows: write.</strong> The app holds the bit, and no workflow uses it to push. The draft opens with a read-only contents token, and patches arrive as suggestion comments.</li>
+                <li><strong>Pull requests and issues: write.</strong> Labels, comments, the draft itself.</li>
+            </ul>
+            <h2>What it never does</h2>
+            <ul>
+                <li>It never submits an approving review. Approval belongs to <a href="/apps/runeseer/">runeseer</a>, and only on a clean verdict.</li>
+                <li>It never merges or tags. The owner's key does both.</li>
+                <li>It never readies a draft. That is the owner's first key touch.</li>
+                <li>It never pushes a branch or a commit.</li>
+            </ul>
+            <p>The split is by design: runewright can write content and holds no approval role. The <a href="/trust/">trust page</a> shows the three identities side by side.</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <ul>
+            <li>runedeck · EUPL-1.2</li>
+            <li><a href="/guide/">Docs</a></li>
+            <li><a href="/trust/">Trust</a></li>
+            <li><a href="/apps/runeseer/">Runeseer</a></li>
+            <li><a href="/apps/runewright/">Runewright</a></li>
+            <li><a href="https://github.com/runedeck">GitHub</a></li>
+            <li><a href="/designs/">Design archive</a></li>
+        </ul>
+    </div>
+</footer>
+</body>
+</html>

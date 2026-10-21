@@ -1,0 +1,7 @@
+# Hostname decision: the apex https://runedeck.ai is canonical. Every page
+# carries a canonical link to the apex, and www redirects here with a 301.
+https://www.runedeck.ai/* https://runedeck.ai/:splat 301
+
+# The first-contact placeholder moved to /start/.
+/first-contact/ /start/ 301
+/first-contact /start/ 301
