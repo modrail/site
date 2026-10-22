@@ -11,13 +11,12 @@ The runedeck website. Static HTML, no build system, no external requests: every 
     - `shared/tokens.css`, `shared/site.css`, `shared/favicon.svg`: the palette and the layout for every page outside the guide and the archive.
     - `brand/`: generated images. Run the script below to produce them.
     - `_headers`, `_redirects`: security headers, the www to apex redirect, and the `first-contact` to `start` redirect.
-- `assets/brand/`: the brand originals. `rune/` holds the ᚱᚢᚾᛖ slabs, the rune row, and the favicons; `agents/` holds the runeseer and runewright slabs. Not served.
-- `scripts/brand-images.py`: writes the rune row, the slab WebPs, the header mark, the favicons, and `og.png` into `public/brand/`. Needs Pillow.
+- `scripts/brand-images.py`: writes the rune row, the slab WebPs, the header mark, the favicons, and `og.png` into `public/brand/`. It reads the originals from a checkout of the private `runedeck/brand` repository, a `brand/` directory beside this one by default. Needs Pillow.
 
 ## Preview
 
 ```sh
-uv run --with pillow python -I scripts/brand-images.py
+uv run --with pillow python -I scripts/brand-images.py ../brand
 python3 -m http.server 8118 --directory public
 open http://127.0.0.1:8118/
 ```

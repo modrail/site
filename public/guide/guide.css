@@ -3,7 +3,7 @@
 
 /* The guide shares the site's dark stone palette by default. The light
    values stay available under [data-theme="light"] below.
-   Dark: --accent (ice, from the glow in assets/brand/rune/rune-row.png)
+   Dark: --accent (ice, from the glow of the rune row in runedeck/brand)
    is 12.6:1 on --ground and 11.6:1 on --surface; --ground on --accent
    (button text) 12.6:1; --sigil (amber) 9.6:1 on --ground.
    Light: --accent is the same hue darkened to 6.3:1 on --ground and

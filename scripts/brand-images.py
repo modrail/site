@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Render the published brand images from the originals in assets/brand/.
+"""Render the published brand images from the originals in runedeck/brand.
 
-Sources. assets/brand/rune/ holds the four ᚱᚢᚾᛖ slabs (raidho, uruz, naudiz,
-ehwaz), the rune row with the four side by side, and the PNG favicons cut
-from a tight crop of the ᚱ slab. assets/brand/agents/ holds the runeseer
-(ᛈ, violet) and runewright (ᚲ, amber) slabs.
+Sources, in a checkout of the private runedeck/brand repository.
+marks/rune/final/ holds the four ᚱᚢᚾᛖ slabs (raidho, uruz, naudiz, ehwaz)
+and the rune row with the four side by side. marks/rune/final/web/ holds the
+PNG favicons cut from a tight crop of the ᚱ slab. marks/agents/ holds the
+runeseer (ᛈ, violet) and runewright (ᚲ, amber) slabs.
 
 Output, all into public/brand/:
 
@@ -18,11 +19,12 @@ Output, all into public/brand/:
 Every image is flattened onto the site background #0b0d10, so the black
 around a slab never shows as a darker square on the page. Files already in
 public/brand/ that this run did not write are removed. Run from the
-repository root:
+repository root, with the path to the brand checkout. It defaults to a
+brand/ directory beside this repository:
 
-    uv run --with pillow python -I scripts/brand-images.py
+    uv run --with pillow python -I scripts/brand-images.py [path/to/brand]
 
-The originals never enter the published directory.
+The originals stay in the brand repository and never enter this one.
 """
 
 from __future__ import annotations
@@ -38,7 +40,8 @@ except ImportError:  # pragma: no cover
     sys.exit(2)
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "assets" / "brand"
+BRAND = Path(sys.argv[1]).expanduser().resolve() if len(sys.argv) > 1 else ROOT.parent / "brand"
+SOURCE = BRAND / "marks"
 OUT = ROOT / "public" / "brand"
 
 # --bg in public/shared/tokens.css
@@ -86,7 +89,7 @@ def write_webp(image: Image.Image, path: Path) -> None:
 
 def slabs() -> dict[str, Image.Image]:
     images = {}
-    for folder, names in (("rune", RUNES), ("agents", AGENTS)):
+    for folder, names in (("rune/final", RUNES), ("agents", AGENTS)):
         for name in names:
             image = load(f"{folder}/{name}.png")
             images[name] = image
@@ -97,7 +100,7 @@ def slabs() -> dict[str, Image.Image]:
 
 def rune_row() -> Image.Image:
     """Crop the row to the slabs plus a margin, then write the hero widths."""
-    source = load("rune/rune-row.png")
+    source = load("rune/final/rune-row.png")
     gray = source.convert("L")
     bbox = gray.point(lambda v: 255 if v > 40 else 0).getbbox()
     left, top, right, bottom = bbox
@@ -117,9 +120,9 @@ def rune_row() -> Image.Image:
 def favicons() -> None:
     for size in (32, 180):
         path = OUT / f"favicon-{size}.png"
-        shutil.copyfile(SOURCE / "rune" / f"favicon-{size}.png", path)
+        shutil.copyfile(SOURCE / "rune" / "final" / "web" / f"favicon-{size}.png", path)
         report(path)
-    mark = load("rune/favicon-180.png")
+    mark = load("rune/final/web/favicon-180.png")
     write_webp(mark.resize((128, 128), LANCZOS), OUT / "mark-128.webp")
 
 
@@ -155,6 +158,9 @@ def prune() -> None:
 
 
 def main() -> int:
+    if not SOURCE.is_dir():
+        print(f"no brand checkout at {BRAND}: pass the path to runedeck/brand", file=sys.stderr)
+        return 2
     OUT.mkdir(parents=True, exist_ok=True)
     images = slabs()
     row = rune_row()
