@@ -115,14 +115,14 @@ provenance:
  └</code></pre>
                 </div>
             </div>
-            <p class="caption">The record and the output above come from a real deployment. Digests are shortened for display. The input and output digests match because a rule deploys unchanged. <code>rune provenance</code> hashes the deployed file again and compares it with the record. If you edit the file, the check reports a mismatch.</p>
+            <p class="caption">The record and the output above come from a real deployment by rune 0.5.0. Version 0.6.0 writes the same fields for a deployed rule. Digests are shortened for display. The input and output digests match because a rule deploys unchanged. <code>rune provenance</code> hashes the deployed file again and compares it with the record. If you edit the file, the check reports a mismatch.</p>
         </div>
     </section>
 
     <section id="pipeline">
         <div class="wrap">
             <h2>Author, validate, assemble, deploy, verify</h2>
-            <p class="intro">Each step is one command. Each command writes into a named directory and nowhere else.</p>
+            <p class="intro">Each step is one command. The <a href="#machine">machine section</a> below lists every path the commands write.</p>
             <ol class="pipeline">
                 <li>
                     <h3>Author</h3>
@@ -156,7 +156,7 @@ provenance:
     <section id="harnesses">
         <div class="wrap">
             <h2>Harness support</h2>
-            <p class="intro">One source. The assembler writes the layout each harness reads. The table lists the defaults in rune 0.5.0.</p>
+            <p class="intro">One source. The assembler writes the layout each harness reads. The table lists the defaults in rune 0.6.0.</p>
             <div class="scroll" tabindex="0" role="region" aria-label="Harness support table">
                 <table>
                     <thead>
@@ -205,19 +205,21 @@ provenance:
             <p class="intro">Every path and every network call below comes from the rune source. The <a href="/trust/">trust page</a> links each line to the file that implements it.</p>
             <dl class="machine">
                 <dt>Writes in a project</dt>
-                <dd><code>rune init</code> writes a new project under <code>~/Agents/</code>. <code>rune add</code> writes <code>.rune</code>. Assemble writes <code>build/</code>. Install writes <code>.claude/</code>, <code>.codex/</code>, <code>.gemini/</code>, <code>.opencode/</code>, plus <code>.agents/</code> for Codex skills. Each provider directory gets a <code>.manifest</code> file and <code>.provenance/</code> sidecars.</dd>
+                <dd><code>rune init</code> writes a new project under <code>~/Agents/</code>. <code>rune add</code> writes <code>.rune</code>. Assemble writes <code>build/</code>. Install writes <code>.claude/</code>, <code>.codex/</code>, <code>.gemini/</code>, <code>.opencode/</code>, plus <code>.agents/</code> for Codex skills. Each provider directory gets a <code>.manifest</code> file and <code>.provenance/</code> sidecars. When <code>.rune</code> names an ontology source, install also writes <code>ontology/</code>. <code>rune proof run</code> writes its transcript under <code>docs/proofs/</code>.</dd>
                 <dt>Writes in your home</dt>
-                <dd><code>rune setup</code> writes <code>~/.config/rune/config.yaml</code> and a <code>config.yaml</code> in the directory you run it from. It offers a shell completion and a harness skill, and writes them only when you say yes. <code>rune target</code> writes <code>~/.config/rune/state.yaml</code>. <code>rune watch</code> writes <code>watchlist.yaml</code> beside it. <code>rune init</code> unpacks the skeleton into the user cache, <code>~/Library/Caches/rune/</code> on macOS and <code>~/.cache/rune/</code> on Linux. Git sources clone into <code>git/</code> under the same cache. A home-scope install also edits <code>~/.config/opencode/opencode.json</code>.</dd>
+                <dd><code>rune setup</code> writes <code>~/.config/rune/config.yaml</code> and a <code>config.yaml</code> in the directory you run it from. It offers a shell completion and a harness skill, and writes them only when you say yes. <code>rune target</code> writes <code>~/.config/rune/state.yaml</code>. <code>rune watch</code> writes <code>watchlist.yaml</code> beside it. <code>rune init</code> unpacks the skeleton into the user cache, <code>~/Library/Caches/rune/</code> on macOS and <code>~/.cache/rune/</code> on Linux. Git sources clone into <code>git/</code> under the same cache. A home-scope install also edits <code>~/.config/opencode/opencode.json</code>. <code>rune sign</code> keeps its queue in <code>~/.local/state/rune/</code> and writes <code>icon.png</code> into the cache. A clean <code>rune run</code> of agy copies its output files to <code>~/.local/state/rune/artifacts/</code>.</dd>
+                <dt>Writes in the temp directory</dt>
+                <dd><code>rune run --clean</code> copies your harness login file into a <code>rune-clean-*</code> directory and deletes that directory when the run ends. Validate leaves a <code>rune-schema-*</code> directory behind.</dd>
                 <dt>Overwrites</dt>
                 <dd>Install skips a file you modified unless you pass <code>--force</code>.</dd>
                 <dt>Deletes</dt>
-                <dd>Assemble removes the previous <code>build/</code> before it writes. <code>rune completion install</code> for zsh removes <code>.zcompdump</code> files from your home so the shell rebuilds them. <code>rune draft --drop</code> removes the named draft files. Install moves stale files to <code>&lt;target&gt;/.trash/&lt;UTC timestamp&gt;/</code>, and you can move them back. <code>--dry-run</code> shows the plan. <code>--no-prune</code> skips it. <code>rune doctor</code> is read-only. <code>rune repair</code> restores missing managed files and quarantines orphans to the same <code>.trash/</code>.</dd>
+                <dd>Assemble removes the previous <code>build/</code> before it writes. <code>rune completion install</code> for zsh removes <code>.zcompdump</code> files from your home so the shell rebuilds them. <code>rune draft --drop</code> removes the named draft files. <code>rune spec glossary --write</code> removes the pages of terms that the ontology no longer defines. <code>rune run</code> and <code>rune proof run</code> remove only the temp directories they made. Install moves stale files to <code>&lt;target&gt;/.trash/&lt;UTC timestamp&gt;/</code>, and you can move them back. <code>--dry-run</code> shows the plan. <code>--no-prune</code> skips it. <code>rune doctor</code> is read-only. <code>rune repair</code> restores missing managed files and quarantines orphans to the same <code>.trash/</code>.</dd>
                 <dt>Sends</dt>
-                <dd>No telemetry. Doctor, drift, and provenance make no network request. Assemble and install clone a git source the first time they see it, and read the cache after that. Validate runs the checkers it finds on your PATH, such as <code>cargo clippy</code> and <code>npx tsc</code>, and those tools can fetch on their own. The install freshness check reads local git refs and never fetches.</dd>
+                <dd>No telemetry. Doctor and provenance make no network request. Add, drift, assemble, and install clone a git source the first time they see it, and read the cache after that. Validate runs the checkers it finds on your PATH, such as <code>cargo clippy</code> and <code>npx tsc</code>, and those tools can fetch on their own. The install freshness check reads local git refs and never fetches.</dd>
                 <dt>Fetches, when you ask</dt>
-                <dd>A <code>.rune</code> source that names an HTTPS git repository pinned to a 40-character commit, cloned into the cache. <code>rune update --check</code> reads the latest release from <code>api.github.com</code>, and <code>rune update</code> downloads it from <code>github.com</code>. <code>rune discover</code> searches <code>api.github.com</code> for the <code>runedeck-deck</code> topic. <code>rune import</code> and <code>rune adopt start</code> with an HTTPS URL fetch that URL. <code>rune target --clone</code> runs <code>git clone</code>. <code>rune sign</code> pushes seals and reads checks through <code>git</code> and <code>gh</code>. <code>rune launch --check</code> and <code>rune bench</code> call the model endpoints you configured.</dd>
+                <dd>A <code>.rune</code> source that names an HTTPS git repository pinned to a 40-character commit, cloned into the cache. <code>rune update --check</code> reads the latest release from <code>api.github.com</code>, and <code>rune update</code> downloads it from <code>github.com</code>. <code>rune discover</code> searches <code>api.github.com</code> for the <code>runedeck-deck</code> topic. <code>rune import</code> and <code>rune adopt start</code> with an HTTPS URL fetch that URL. <code>rune target --clone</code> runs <code>git clone</code>. <code>rune sign</code> pushes seals and reads checks through <code>git</code> and <code>gh</code>. <code>rune run</code> starts the coding tool you name, and that tool sends your prompt to its model endpoint. <code>rune run --check</code>, <code>rune launch --check</code>, and <code>rune bench</code> call the model endpoints you configured. <code>rune proof run</code> runs the commands that a proof file contains.</dd>
                 <dt>Listens</dt>
-                <dd><code>rune dashboard</code> binds <code>127.0.0.1</code> only and answers only for the hosts <code>127.0.0.1</code>, <code>localhost</code>, <code>rune.localhost</code>, and <code>::1</code>.</dd>
+                <dd><code>rune dashboard</code> binds <code>127.0.0.1</code> only and answers only for the hosts <code>127.0.0.1</code>, <code>localhost</code>, <code>rune.localhost</code>, and <code>::1</code>. <code>rune run</code> and <code>rune launch</code> can start a proxy that your profile names, such as pxpipe on <code>127.0.0.1:47821</code>.</dd>
                 <dt>Updates itself</dt>
                 <dd>Never on its own. A Homebrew install prints <code>brew upgrade rune</code>. A direct install replaces the binary after a checksum check, and only when you run <code>rune update</code>.</dd>
             </dl>
@@ -229,7 +231,7 @@ provenance:
             <h2>Evidence</h2>
             <p class="intro">Read the source before you install it. Everything on this page points at a public repository.</p>
             <ul>
-                <li><a href="https://github.com/runedeck/cli">runedeck/cli</a>: the <code>rune</code> command, Rust, EUPL-1.2, version 0.5.0.</li>
+                <li><a href="https://github.com/runedeck/cli">runedeck/cli</a>: the <code>rune</code> command, Rust, EUPL-1.2, version 0.6.0.</li>
                 <li><a href="https://github.com/runedeck/deck">runedeck/deck</a>: the core deck of skills, agents, and rules, including the rule shown above.</li>
                 <li><a href="https://github.com/runedeck/seer">runedeck/seer</a>: the runeseer and runewright apps, their permissions, and their known gaps.</li>
                 <li><a href="https://github.com/runedeck/skeleton">runedeck/skeleton</a>: the repository template, the release ceremony, and the root <code>KEYS</code> file.</li>
