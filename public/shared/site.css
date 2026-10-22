@@ -23,7 +23,7 @@ pre { margin: 0; background: var(--surface); border: 1px solid var(--border); bo
 pre code { background: none; border: 0; padding: 0; font-size: inherit; }
 pre:focus-visible { outline-offset: 0; }
 .c { color: var(--muted); }
-.ok { color: var(--emerald); }
+.ok { color: var(--ice); }
 .k { color: var(--violet); }
 .a { color: var(--amber); }
 
@@ -39,11 +39,11 @@ pre:focus-visible { outline-offset: 0; }
 .top nav a.button:hover { text-decoration: none; }
 .top nav a[aria-current="page"] { color: var(--text); text-decoration: underline; text-underline-offset: 0.35em; }
 
-/* buttons: the text colour on emerald is --bg, 10.2:1 */
+/* buttons: the text colour on ice is --bg, 12.6:1, and 14.8:1 on hover */
 .button { display: inline-block; padding: 9px 16px; border-radius: var(--radius); border: 1px solid var(--border-strong); color: var(--text); text-decoration: none; font-weight: 600; }
 .button:hover { border-color: var(--text-dim); color: var(--text); }
-.button.primary { background: var(--emerald); border-color: var(--emerald); color: var(--bg); }
-.button.primary:hover { background: #7ae2a6; border-color: #7ae2a6; color: var(--bg); }
+.button.primary { background: var(--ice); border-color: var(--ice); color: var(--bg); }
+.button.primary:hover { background: var(--ice-bright); border-color: var(--ice-bright); color: var(--bg); }
 .top nav a.button { padding: 6px 12px; }
 .top nav a.button.primary { color: var(--bg); }
 
@@ -57,6 +57,8 @@ h1 { font-size: clamp(30px, 5vw, 44px); letter-spacing: -0.015em; margin: 0 0 14
 .install { display: inline-block; font: 14px var(--mono); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 10px 14px; }
 .install .c { margin-right: 6px; }
 .hero img.portrait { aspect-ratio: 1 / 1; max-width: 320px; justify-self: center; border-radius: 24px; }
+/* the rune row sits on the page background, so it carries no frame */
+.hero img.row { aspect-ratio: auto; border: 0; border-radius: 0; margin-top: 28px; }
 .moved { padding-top: 40px; }
 
 /* sections */
@@ -87,7 +89,7 @@ h3 { font-size: 17px; margin: 0 0 6px; }
 .rune { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; min-width: 0; }
 .rune img { width: 72px; height: 72px; border-radius: 14px; display: block; margin-bottom: 12px; }
 .rune .glyph { font-family: var(--mono); font-weight: 400; margin-right: 6px; }
-.rune.emerald .glyph { color: var(--emerald); }
+.rune.ice .glyph { color: var(--ice); }
 .rune.violet .glyph { color: var(--violet); }
 .rune.amber .glyph { color: var(--amber); }
 .rune p { font-size: 15px; color: var(--text-dim); }

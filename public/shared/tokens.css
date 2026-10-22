@@ -1,7 +1,8 @@
 /* runedeck design tokens, derived from the brand art in assets/brand/:
-   three runes on near-black stone. Emerald is runedeck and the rune CLI,
-   violet is runeseer, amber is runewright. Every text and control pair
-   below meets WCAG 2.2 AA (4.5:1) on --bg and on --surface. Colour never
+   ᚱᚢᚾᛖ on cracked dark stone, each rune glowing ice blue. Ice is runedeck
+   and the rune CLI, violet is runeseer, amber is runewright. Every text and
+   control pair below meets WCAG 2.2 AA (4.5:1) on --bg and on --surface,
+   computed with the WCAG 2.x relative luminance formula. Colour never
    carries meaning alone: each use sits next to a word or an icon. */
 :root {
     color-scheme: dark;
@@ -13,22 +14,32 @@
     --border: #2a2f38;
     --border-strong: #3d4450;
 
-    /* text ramp: 16.4:1, 9.1:1, 5.9:1 on --bg */
+    /* text ramp: 15.6:1, 9.1:1, 5.9:1 on --bg; 14.4:1, 8.4:1, 5.4:1 on --surface */
     --text: #e8e6e1;
     --text-dim: #b3b1ab;
     --muted: #8e8d88;
 
-    /* the three runes */
-    --emerald: #4fd38a;
-    --emerald-soft: #0f2b1d;
+    /* the three runes. --ice is the mean of the brightest glow pixels in
+       rune-row.png (hue 199). --ice-bright is the same hue, lighter, for
+       hover. --ice-soft is the same hue at panel darkness.
+       ice: 12.6:1 on --bg, 11.6:1 on --surface, 10.7:1 on --surface2
+       --bg on ice (button text): 12.6:1; --bg on ice-bright: 14.8:1
+       on --ice-soft: --text 12.4:1, --text-dim 7.2:1, --ice 10.0:1
+       violet: 7.4:1 on --bg, 6.8:1 on --surface; --bg on violet 7.4:1
+       amber: 9.6:1 on --bg, 8.9:1 on --surface; --bg on amber 9.6:1
+       red: 7.2:1 on --bg */
+    --ice: #8bdafe;
+    --ice-bright: #b5e8ff;
+    --ice-soft: #0e2732;
     --violet: #b48cf2;
     --violet-soft: #241a3a;
     --amber: #f0a84a;
     --amber-soft: #2e2010;
     --red: #f07a7a;
 
-    --accent: var(--emerald);
-    --accent-soft: var(--emerald-soft);
+    --accent: var(--ice);
+    --accent-bright: var(--ice-bright);
+    --accent-soft: var(--ice-soft);
     /* the focus ring is neutral so amber stays runewright's colour */
     --focus: var(--text);
 
@@ -38,7 +49,6 @@
     --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
-/* each app page takes its own rune colour as the accent: violet 7.4:1 and
-   amber 9.6:1 on --bg, computed with the WCAG 2.x relative luminance formula */
+/* each app page takes its own rune colour as the accent; ratios above */
 body.app-runeseer { --accent: var(--violet); --accent-soft: var(--violet-soft); }
 body.app-runewright { --accent: var(--amber); --accent-soft: var(--amber-soft); }

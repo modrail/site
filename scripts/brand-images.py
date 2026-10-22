@@ -1,38 +1,82 @@
 #!/usr/bin/env python3
 """Render the published brand images from the originals in assets/brand/.
 
-Reads the three 1024x1024 icons and the hero still, writes WebP icons at
-512, 256, and 128, the hero at 1920 and 960, the PNG favicons at 32 and
-180, and the 1200x630 social card. Run from the repository root:
+Sources. assets/brand/rune/ holds the four ᚱᚢᚾᛖ slabs (raidho, uruz, naudiz,
+ehwaz), the rune row with the four side by side, and the PNG favicons cut
+from a tight crop of the ᚱ slab. assets/brand/agents/ holds the runeseer
+(ᛈ, violet) and runewright (ᚲ, amber) slabs.
 
-    python3 -I scripts/brand-images.py
+Output, all into public/brand/:
+
+- rune-row-{1600,800,400}.webp: the homepage hero, cropped to the slabs.
+- {raidho,uruz,naudiz,ehwaz}-{512,256,128}.webp: one slab each.
+- {runeseer,runewright}-{512,256,128}.webp: the agent slabs.
+- mark-128.webp: the header mark, the ᚱ favicon slab as WebP.
+- favicon-32.png and favicon-180.png: copied as given.
+- og.png: the 1200x630 social card, the row above the two agent slabs.
+
+Every image is flattened onto the site background #0b0d10, so the black
+around a slab never shows as a darker square on the page. Files already in
+public/brand/ that this run did not write are removed. Run from the
+repository root:
+
+    uv run --with pillow python -I scripts/brand-images.py
 
 The originals never enter the published directory.
 """
 
 from __future__ import annotations
 
+import shutil
 import sys
 from pathlib import Path
 
 try:
-    from PIL import Image, ImageDraw
+    from PIL import Image, ImageChops
 except ImportError:  # pragma: no cover
-    print("Pillow is not installed: python3 -m pip install pillow", file=sys.stderr)
+    print("Pillow is not installed: uv run --with pillow python -I scripts/brand-images.py", file=sys.stderr)
     sys.exit(2)
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "assets" / "brand"
 OUT = ROOT / "public" / "brand"
 
-ICONS = ("runedeck", "runeseer", "runewright")
-ICON_SIZES = (512, 256, 128)
-HERO_WIDTHS = (1920, 960)
+# --bg in public/shared/tokens.css
+STONE = (11, 13, 16)
+RUNES = ("raidho", "uruz", "naudiz", "ehwaz")
+AGENTS = ("runeseer", "runewright")
+SLAB_SIZES = (512, 256, 128)
+ROW_WIDTHS = (1600, 800, 400)
+ROW_MARGIN = 32
 WEBP_QUALITY = 82
+OG_LIMIT = 250 * 1024
+LANCZOS = Image.Resampling.LANCZOS
+
+written: set[Path] = set()
 
 
 def report(path: Path) -> None:
+    written.add(path)
     print(f"{path.relative_to(ROOT)}  {path.stat().st_size / 1024:.1f}K")
+
+
+def flatten(image: Image.Image) -> Image.Image:
+    """Put the image on the stone background.
+
+    Transparent pixels take the background. A pixel darker than the
+    background is lifted to it, so the black around a slab blends into the
+    page instead of printing a darker square.
+    """
+    rgba = image.convert("RGBA")
+    canvas = Image.new("RGBA", rgba.size, STONE + (255,))
+    flat = Image.alpha_composite(canvas, rgba).convert("RGB")
+    return ImageChops.lighter(flat, Image.new("RGB", flat.size, STONE))
+
+
+def load(relative: str) -> Image.Image:
+    source = Image.open(SOURCE / relative)
+    print(f"{relative} {source.width}x{source.height} {source.mode}")
+    return flatten(source)
 
 
 def write_webp(image: Image.Image, path: Path) -> None:
@@ -40,68 +84,83 @@ def write_webp(image: Image.Image, path: Path) -> None:
     report(path)
 
 
-def icons() -> None:
-    for name in ICONS:
-        source = Image.open(SOURCE / f"{name}.jpg").convert("RGB")
-        print(f"{name}.jpg {source.width}x{source.height}")
-        for size in ICON_SIZES:
-            scaled = source.resize((size, size), Image.LANCZOS)
-            write_webp(scaled, OUT / f"{name}-{size}.webp")
+def slabs() -> dict[str, Image.Image]:
+    images = {}
+    for folder, names in (("rune", RUNES), ("agents", AGENTS)):
+        for name in names:
+            image = load(f"{folder}/{name}.png")
+            images[name] = image
+            for size in SLAB_SIZES:
+                write_webp(image.resize((size, size), LANCZOS), OUT / f"{name}-{size}.webp")
+    return images
 
 
-def hero() -> Image.Image:
-    source = Image.open(SOURCE / "hero.jpg").convert("RGB")
-    print(f"hero.jpg {source.width}x{source.height}")
-    for width in HERO_WIDTHS:
-        height = round(source.height * width / source.width)
-        scaled = source.resize((width, height), Image.LANCZOS)
-        write_webp(scaled, OUT / f"hero-{width}.webp")
-    return source
+def rune_row() -> Image.Image:
+    """Crop the row to the slabs plus a margin, then write the hero widths."""
+    source = load("rune/rune-row.png")
+    gray = source.convert("L")
+    bbox = gray.point(lambda v: 255 if v > 40 else 0).getbbox()
+    left, top, right, bottom = bbox
+    crop = source.crop((
+        max(0, left - ROW_MARGIN),
+        max(0, top - ROW_MARGIN),
+        min(source.width, right + ROW_MARGIN),
+        min(source.height, bottom + ROW_MARGIN),
+    ))
+    print(f"rune row crop {crop.width}x{crop.height}")
+    for width in ROW_WIDTHS:
+        height = round(crop.height * width / crop.width)
+        write_webp(crop.resize((width, height), LANCZOS), OUT / f"rune-row-{width}.webp")
+    return crop
 
 
 def favicons() -> None:
-    source = Image.open(SOURCE / "runedeck.jpg").convert("RGB")
     for size in (32, 180):
-        scaled = source.resize((size, size), Image.LANCZOS)
         path = OUT / f"favicon-{size}.png"
-        scaled.save(path, "PNG", optimize=True)
+        shutil.copyfile(SOURCE / "rune" / f"favicon-{size}.png", path)
         report(path)
+    mark = load("rune/favicon-180.png")
+    write_webp(mark.resize((128, 128), LANCZOS), OUT / "mark-128.webp")
 
 
-def social_card(hero_source: Image.Image) -> None:
-    """Crop the hero to 1200x630 and set the three icons on the stone."""
+def social_card(row: Image.Image, images: dict[str, Image.Image]) -> None:
+    """The rune row above the two agent slabs, on the stone background."""
     width, height = 1200, 630
-    scale = max(width / hero_source.width, height / hero_source.height)
-    scaled = hero_source.resize(
-        (round(hero_source.width * scale), round(hero_source.height * scale)),
-        Image.LANCZOS,
-    )
-    left = (scaled.width - width) // 2
-    top = (scaled.height - height) // 2
-    card = scaled.crop((left, top, left + width, top + height))
-    shade = Image.new("RGBA", card.size, (0, 0, 0, 0))
-    ImageDraw.Draw(shade).rectangle((0, 0, width, height), fill=(8, 10, 12, 150))
-    card = Image.alpha_composite(card.convert("RGBA"), shade)
-    icon = 236
-    gap = 56
-    row = 3 * icon + 2 * gap
-    x = (width - row) // 2
-    y = (height - icon) // 2
-    for name in ICONS:
-        tile = Image.open(SOURCE / f"{name}.jpg").convert("RGBA")
-        tile = tile.resize((icon, icon), Image.LANCZOS)
-        card.alpha_composite(tile, (x, y))
+    card = Image.new("RGB", (width, height), STONE)
+    row_width = 1080
+    row_height = round(row.height * row_width / row.width)
+    icon, gap, space = 196, 72, 44
+    top = (height - (row_height + space + icon)) // 2
+    card.paste(row.resize((row_width, row_height), LANCZOS), ((width - row_width) // 2, top))
+    x = (width - (2 * icon + gap)) // 2
+    y = top + row_height + space
+    for name in AGENTS:
+        card.paste(images[name].resize((icon, icon), LANCZOS), (x, y))
         x += icon + gap
     path = OUT / "og.png"
-    card.convert("RGB").save(path, "PNG", optimize=True)
+    # 256 colours with dithering keeps the card well under the size limit
+    card.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save(
+        path, "PNG", optimize=True
+    )
     report(path)
+    if path.stat().st_size > OG_LIMIT:
+        raise SystemExit(f"{path.relative_to(ROOT)} is over {OG_LIMIT // 1024} KB")
+
+
+def prune() -> None:
+    for path in sorted(OUT.iterdir()):
+        if path.is_file() and path not in written:
+            path.unlink()
+            print(f"removed {path.relative_to(ROOT)}")
 
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
-    icons()
+    images = slabs()
+    row = rune_row()
     favicons()
-    social_card(hero())
+    social_card(row, images)
+    prune()
     return 0
 
 
