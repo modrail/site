@@ -52,24 +52,34 @@
 
 <main id="main">
     <div class="hero">
-        <div class="wrap">
-            <ul class="chips" aria-label="At a glance">
-                <li>claude · codex · gemini · opencode</li>
-                <li>rust</li>
-                <li>EUPL-1.2</li>
-                <li>no telemetry</li>
-            </ul>
-            <h1>Agent instructions,<br> treated as <span class="glow">code</span>.</h1>
-            <p class="lead">rune checks your markdown against schemas and writes the files each harness reads. Each file gets a record of where it came from. The owner signs each release.</p>
-            <p class="cta">
-                <a class="button primary" href="/start/">Try rune →</a>
-                <a class="button" href="/trust/">Evaluate trust</a>
-            </p>
-            <figure class="window install">
-                <figcaption class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></figcaption>
-                <pre tabindex="0" role="region" aria-label="Homebrew install command"><code class="language-sh"><span class="tok-prompt">$ </span><span class="tok-cmd">brew</span> install <span class="tok-path">runedeck/tap/rune</span></code></pre>
+        <div class="wrap hero-split">
+            <div>
+                <ul class="chips" aria-label="At a glance">
+                    <li>claude · codex · gemini · opencode</li>
+                    <li>rust</li>
+                    <li>EUPL-1.2</li>
+                    <li>no telemetry</li>
+                </ul>
+                <h1>Agent instructions,<br> treated as <span class="glow">code</span>.</h1>
+                <p class="lead">rune checks your markdown against schemas and writes the files each harness reads. Each file gets a record of where it came from. The owner signs each release.</p>
+                <p class="cta">
+                    <a class="button primary" href="/start/">Try rune →</a>
+                    <a class="button" href="/trust/">Evaluate trust</a>
+                </p>
+                <p class="alt">or: <code>cargo install --path cli</code> from a clone · <a href="/start/">every step on the start page</a></p>
+            </div>
+            <figure class="window session">
+                <figcaption class="window-bar"><span class="window-title">zsh · the first five minutes</span><span class="window-lang">sh</span></figcaption>
+                <pre tabindex="0" role="region" aria-label="The commands of the start page, in order"><code class="language-sh"><span class="tok-prompt">$ </span><span class="tok-cmd">brew</span> install <span class="tok-path">runedeck/tap/rune</span>
+<span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-sub">setup</span>                       <span class="tok-comment"># find a deck</span>
+<span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-sub">init</span> <span class="tok-placeholder">&lt;owner&gt;</span>/<span class="tok-placeholder">&lt;name&gt;</span> <span class="tok-flag">--brief</span> <span class="tok-string">"Scratch run"</span>
+<span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-sub">target</span> <span class="tok-placeholder">&lt;owner&gt;</span>/<span class="tok-placeholder">&lt;name&gt;</span>
+<span class="tok-prompt">$ </span><span class="tok-cmd">cd</span> <span class="tok-path">~/Agents/&lt;name&gt;</span>
+<span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-sub">add</span> <span class="tok-flag">--cast</span> core             <span class="tok-comment"># stage a cast</span>
+<span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-sub">install</span>                     <span class="tok-comment"># assemble and deploy</span>
+<span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-sub">doctor</span> <span class="tok-flag">--target</span> .           <span class="tok-comment"># read-only check</span>
+<span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-sub">provenance</span> <span class="tok-flag">--target</span> .claude</code></pre>
             </figure>
-            <p class="alt">or: <code>cargo install --path cli</code> from a clone · <a href="/start/">every step on the start page</a></p>
         </div>
         <div class="row-band">
             <img src="/brand/rune-row-1600.webp" srcset="/brand/rune-row-400.webp 400w, /brand/rune-row-800.webp 800w, /brand/rune-row-1600.webp 1600w" sizes="(min-width: 1600px) 1600px, 100vw" width="1600" height="397" alt="Four runes carved into cracked dark stone glow ice blue: ᚱᚢᚾᛖ, rune in Elder Futhark." fetchpriority="high">
@@ -82,14 +92,32 @@
             <h2>One rule, from source to record</h2>
             <p class="intro">A rule is a markdown file in a deck. rune deploys it into a harness directory and writes a record beside it. The record names the source, the builder, and the hash of the deployed file.</p>
             <div class="result">
-                <figure class="window">
-                    <figcaption class="window-bar"><span class="window-title">deck/runes/core/rules/NoEmDash.md</span><span class="window-lang">md</span></figcaption>
-                    <pre tabindex="0" role="region" aria-label="Source file deck/runes/core/rules/NoEmDash.md"><code class="language-md">Write prose without em-dashes. Use a comma,
+                <div class="result-col">
+                    <figure class="window">
+                        <figcaption class="window-bar"><span class="window-title">deck/runes/core/rules/NoEmDash.md</span><span class="window-lang">md</span></figcaption>
+                        <pre tabindex="0" role="region" aria-label="Source file deck/runes/core/rules/NoEmDash.md"><code class="language-md">Write prose without em-dashes. Use a comma,
 a colon, parentheses, or two sentences
 instead. An em-dash reads as machine
 writing and breaks trust with human
 readers.</code></pre>
-                </figure>
+                    </figure>
+                    <figure class="window">
+                        <figcaption class="window-bar"><span class="window-title">zsh · check at any time</span><span class="window-lang">output</span></figcaption>
+                        <pre tabindex="0" role="region" aria-label="Output of rune provenance"><code class="language-output"><span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-sub">provenance</span> <span class="tok-flag">--target</span> <span class="tok-path">.agents/rules/NoEmDash.md</span>
+
+ <span class="tok-punct">┌</span> .agents/rules/NoEmDash.md
+ <span class="tok-punct">│</span>
+ <span class="tok-punct">│</span>  <span class="tok-label">source</span>   core
+ <span class="tok-punct">│</span>  <span class="tok-label">built</span>    2026-09-01T22:48:51.366939+00:00
+ <span class="tok-punct">│</span>  <span class="tok-label">builder</span>  https://github.com/runedeck/cli 0.5.0
+ <span class="tok-punct">│</span>
+ <span class="tok-punct">│</span>  input rules/NoEmDash.md sha256:f1cab17d040c0683
+ <span class="tok-punct">│</span>  output sha256:f1cab17d040c0683
+ <span class="tok-punct">│</span>
+ <span class="tok-punct">│</span>  <span class="tok-ok">✓ hash verified</span>
+ <span class="tok-punct">└</span></code></pre>
+                    </figure>
+                </div>
                 <figure class="window">
                     <figcaption class="window-bar"><span class="window-title">.agents/rules/.provenance/NoEmDash.md.yaml</span><span class="window-lang">yaml</span></figcaption>
                     <pre tabindex="0" role="region" aria-label="Provenance sidecar .agents/rules/.provenance/NoEmDash.md.yaml"><code class="language-yaml"><span class="tok-key">provenance</span><span class="tok-punct">:</span>
@@ -115,22 +143,6 @@ readers.</code></pre>
           <span class="tok-key">rune</span><span class="tok-punct">:</span> <span class="tok-number">0.5.0</span>
       <span class="tok-key">metadata</span><span class="tok-punct">:</span>
         <span class="tok-key">startedOn</span><span class="tok-punct">:</span> <span class="tok-number">2026-09-01T22:48:51.366939+00:00</span></code></pre>
-                </figure>
-                <figure class="window wide">
-                    <figcaption class="window-bar"><span class="window-title">zsh · check at any time</span><span class="window-lang">output</span></figcaption>
-                    <pre tabindex="0" role="region" aria-label="Output of rune provenance"><code class="language-output"><span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-sub">provenance</span> <span class="tok-flag">--target</span> <span class="tok-path">.agents/rules/NoEmDash.md</span>
-
- <span class="tok-punct">┌</span> .agents/rules/NoEmDash.md
- <span class="tok-punct">│</span>
- <span class="tok-punct">│</span>  <span class="tok-label">source</span>   core
- <span class="tok-punct">│</span>  <span class="tok-label">built</span>    2026-09-01T22:48:51.366939+00:00
- <span class="tok-punct">│</span>  <span class="tok-label">builder</span>  https://github.com/runedeck/cli 0.5.0
- <span class="tok-punct">│</span>
- <span class="tok-punct">│</span>  input rules/NoEmDash.md sha256:f1cab17d040c0683
- <span class="tok-punct">│</span>  output sha256:f1cab17d040c0683
- <span class="tok-punct">│</span>
- <span class="tok-punct">│</span>  <span class="tok-ok">✓ hash verified</span>
- <span class="tok-punct">└</span></code></pre>
                 </figure>
             </div>
             <p class="caption">The record and the output above come from a real deployment by rune 0.5.0. Version 0.6.0 writes the same fields for a deployed rule. Digests are shortened for display. The input and output digests match because a rule deploys unchanged. <code>rune provenance</code> hashes the deployed file again and compares it with the record. If you edit the file, the check reports a mismatch.</p>

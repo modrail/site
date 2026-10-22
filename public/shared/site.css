@@ -32,7 +32,7 @@ code, kbd { font-family: var(--mono); }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0 0 28px; }
 
 /* ---------- type ---------- */
-h1 { font-size: clamp(34px, 6.2vw, 68px); font-weight: 700; line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 22px; }
+h1 { font-size: clamp(34px, 5.6vw, 80px); font-weight: 700; line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 22px; }
 h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 700; letter-spacing: -0.02em; margin: 0 0 12px; }
 h3 { font-size: 16px; font-weight: 700; margin: 0 0 8px; }
 .lead { font-size: clamp(18px, 2vw, 21px); line-height: 1.5; color: var(--text-dim); max-width: 48ch; margin: 0 0 30px; }
@@ -51,8 +51,13 @@ h3 { font-size: 16px; font-weight: 700; margin: 0 0 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 28px; padding: 0; }
 .chips li { font: 500 12px/1 var(--mono); color: var(--text-dim); border: 1px solid var(--border); border-radius: 3px; padding: 6px 8px; }
 .chips li:first-child::before { content: "● "; color: var(--ice); }
-.install { max-width: 600px; }
-.alt { font: 13px/1.6 var(--mono); color: var(--muted); margin: 12px 0 0; }
+/* the pitch on the left, the whole first session on the right */
+.hero-split { display: grid; gap: 56px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; }
+/* two lines at full width: "instructions," is the longest word */
+.hero-split h1 { font-size: clamp(34px, 4.6vw, 64px); }
+.hero-split .cta { margin-bottom: 0; }
+.session { box-shadow: 0 30px 80px -40px var(--ice-glow); }
+.alt { font: 13px/1.6 var(--mono); color: var(--muted); margin: 18px 0 0; }
 .alt a { color: var(--text-dim); }
 /* the rune row runs to the page edges and fades into the stone */
 .row-band { margin: 56px auto 0; max-width: 1600px; }
@@ -69,8 +74,10 @@ section { padding: 88px 0; border-top: 1px solid var(--border); }
 .num { display: block; font: 500 13px/1 var(--mono); color: var(--accent); margin: 0 0 14px; }
 
 /* result: the source and the record side by side, the check under them */
-.result { display: grid; gap: 16px; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
-.result .wide { grid-column: 1 / -1; }
+/* result: the short source and the check stacked on the left, the long
+   record on the right */
+.result { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; }
+.result-col { display: grid; gap: 16px; min-width: 0; }
 
 /* pipeline */
 .pipeline { list-style: none; margin: 0; padding: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
@@ -125,7 +132,10 @@ tbody tr:hover td { background: var(--surface2); }
 
 /* next step */
 .next { background: var(--surface); }
-.next .cta { margin: 0; }
+.next .wrap { display: grid; gap: 8px 48px; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+.next .kicker, .next h2 { grid-column: 1 / -1; }
+.next .intro { margin: 0; }
+.next .cta { margin: 0; justify-content: flex-end; }
 
 /* ---------- long pages ---------- */
 .prose > * { max-width: 68ch; }
@@ -152,6 +162,13 @@ tbody tr:hover td { background: var(--surface2); }
 .steps > li::before { content: counter(step, decimal-leading-zero); position: absolute; left: -18px; top: -4px; width: 36px; height: 36px; display: grid; place-items: center; font: 600 13px/1 var(--mono); color: var(--accent); background: var(--bg); border: 1px solid var(--border-strong); border-radius: 50%; }
 .steps h2 { font-size: 20px; margin: 0 0 10px; }
 .steps .window { margin: 12px 0 16px; }
+@media (min-width: 1100px) {
+    .prose > .steps { max-width: none; }
+    .steps > li { display: grid; grid-template-columns: minmax(0, 40ch) minmax(0, 1fr); column-gap: 40px; align-items: start; }
+    .steps > li > :not(.window) { grid-column: 1; }
+    .steps > li > .window { grid-column: 2; grid-row: 1 / span 6; margin-top: 0; }
+    .steps > li > .window ~ .window { grid-row: auto; }
+}
 
 /* trust: source files as a stacked list */
 .files { list-style: none; margin: 0; padding: 0; }
@@ -172,7 +189,8 @@ footer a:hover { color: var(--text); text-decoration: underline; }
 
 /* ---------- narrow screens ---------- */
 @media (max-width: 900px) {
-    .result, .hero-grid { grid-template-columns: minmax(0, 1fr); }
+    .result, .hero-grid, .hero-split, .next .wrap { grid-template-columns: minmax(0, 1fr); }
+    .next .cta { justify-content: flex-start; }
     .ledger > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
 @media (max-width: 640px) {
