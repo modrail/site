@@ -91,7 +91,7 @@ YAML: list[Rule] = [
     ("punct", re.compile(r"---(?=\n|$)"), line_start),
     ("key", re.compile(r"[\w.$@-]+(?=:(?:\s|$))"), yaml_key_start),
     ("string", re.compile(r'"(?:[^"\\\n]|\\.)*"|\'[^\'\n]*\'|https?://[^\s"\']+'), anywhere),
-    ("number", re.compile(r"\b(?:\d[\w.:+-]*|true|false|null)\b"), word_start),
+    ("number", re.compile(r"\b(?:[0-9a-f]{12,}…?|\d[\w.:+-]*|true|false|null)(?=\s|$)"), word_start),
     ("punct", re.compile(r"-(?=\s)"), lambda t, i: line_prefix(t, i).strip() == ""),
     ("punct", re.compile(r":(?=\s|$)|…"), anywhere),
 ]

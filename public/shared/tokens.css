@@ -46,9 +46,10 @@
     --amber-soft: #2e2010;
     --red: #f07a7a;
 
-    /* syntax, on --code-bg: text 14.5, rose 10.1, sage 12.7, red 7.4,
-       muted 6.0. Rose and sage sit far from violet and amber. */
+    /* syntax, on --code-bg: text 14.5, rose 10.1, sage 12.7, blue 10.3,
+       red 7.4, muted 6.0. Rose, sage, and blue sit far from violet and amber. */
     --syn-text: #d9dce1;
+    --syn-blue: #79c0ff;
     --syn-rose: #f0a3bd;
     --syn-sage: #b4d9a6;
 

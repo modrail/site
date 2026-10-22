@@ -14,8 +14,8 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    min-height: 36px;
-    padding: 0 8px 0 12px;
+    min-height: 42px;
+    padding: 0 8px 0 14px;
     background: var(--chrome);
     border-bottom: 1px solid var(--border);
     font: 500 12px/1.2 var(--mono);
@@ -34,7 +34,7 @@
 }
 
 pre {
-    font: 13.5px/1.65 var(--mono);
+    font: 14px/1.65 var(--mono);
     font-variant-ligatures: none;
     color: var(--syn-text);
     tab-size: 4;
@@ -53,7 +53,8 @@ pre code { font: inherit; color: inherit; background: none; border: 0; padding: 
     background: var(--surface2);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius);
-    padding: 5px 9px;
+    padding: 8px 12px;
+    min-height: 30px;
     cursor: pointer;
     transition: color 120ms var(--ease), border-color 120ms var(--ease);
 }
@@ -63,12 +64,14 @@ pre code { font: inherit; color: inherit; background: none; border: 0; padding: 
 .code-wrap > .copy { position: absolute; top: 8px; right: 8px; }
 
 /* syntax: four roles and a muted ground, the same for every language.
-   ice: commands, keys, headings; rose: flags and markup; sage: strings,
-   paths, values; muted: comments, prompts, punctuation */
+   ice: commands, keys, headings; rose: flags and markup; sage: strings
+   and paths; blue: numbers, versions, dates, digests; muted: comments,
+   prompts, punctuation */
 .tok-cmd, .tok-key, .tok-heading { color: var(--ice); }
 .tok-sub { color: var(--text); font-weight: 700; }
 .tok-flag, .tok-placeholder, .tok-strong { color: var(--syn-rose); }
-.tok-string, .tok-path, .tok-number { color: var(--syn-sage); }
+.tok-string, .tok-path { color: var(--syn-sage); }
+.tok-number { color: var(--syn-blue); }
 .tok-comment, .tok-punct, .tok-label { color: var(--muted); }
 .tok-prompt { color: var(--muted); user-select: none; }
 .tok-ok { color: var(--ice); font-weight: 700; }
