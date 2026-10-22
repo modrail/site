@@ -24,14 +24,21 @@
     <link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="/brand/favicon-180.png">
+    <link rel="preload" href="/shared/fonts/jetbrains-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/shared/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/shared/fonts.css">
     <link rel="stylesheet" href="/shared/tokens.css">
+    <link rel="stylesheet" href="/shared/code.css">
+    <link rel="stylesheet" href="/shared/chrome.css">
     <link rel="stylesheet" href="/shared/site.css">
+    <script src="/shared/site.js" defer></script>
 </head>
 <body class="app-runeseer">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
     <div class="wrap">
-        <a class="brand" href="/"><img src="/brand/mark-128.webp" width="28" height="28" alt="">runedeck</a>
+        <a class="brand" href="/"><img src="/brand/mark-128.webp" width="26" height="26" alt="">runedeck</a>
+        <span class="ver">rune 0.6.0</span>
         <nav aria-label="Primary">
             <ul>
                 <li><a href="/guide/">Docs</a></li>

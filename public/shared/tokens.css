@@ -1,9 +1,10 @@
 /* runedeck design tokens, derived from the brand art in runedeck/brand:
    ᚱᚢᚾᛖ on cracked dark stone, each rune glowing ice blue. Ice is runedeck
-   and the rune CLI, violet is runeseer, amber is runewright. Every text and
-   control pair below meets WCAG 2.2 AA (4.5:1) on --bg and on --surface,
+   and the rune CLI, violet is runeseer, amber is runewright. Violet and
+   amber appear only where their app appears, never as a generic accent or
+   a syntax colour. Every text pair below meets WCAG 2.2 AA (4.5:1),
    computed with the WCAG 2.x relative luminance formula. Colour never
-   carries meaning alone: each use sits next to a word or an icon. */
+   carries meaning alone: each use sits next to a word, a glyph, or an icon. */
 :root {
     color-scheme: dark;
 
@@ -11,31 +12,45 @@
     --bg: #0b0d10;
     --surface: #14171c;
     --surface2: #1b1f26;
+    --code-bg: #07090b;
+    --chrome: #101318;
     --border: #2a2f38;
     --border-strong: #3d4450;
+    /* ice at 22% over --bg; decorative, never behind text */
+    --code-border: #273a44;
+    /* ice at 14% over --bg, the inline code ground */
+    --code-inline: #1d2a31;
 
-    /* text ramp: 15.6:1, 9.1:1, 5.9:1 on --bg; 14.4:1, 8.4:1, 5.4:1 on --surface */
+    /* text ramp
+       on --bg      15.6  9.1  5.9
+       on --surface 14.4  8.4  5.4
+       on --code-bg 16.0  9.3  6.0
+       on --chrome  14.9  8.7  5.6
+       on --code-inline: --text 11.8, --text-dim 6.9 (--muted fails, 4.4) */
     --text: #e8e6e1;
     --text-dim: #b3b1ab;
     --muted: #8e8d88;
 
     /* the three runes. --ice is the mean of the brightest glow pixels in
-       rune-row.png (hue 199). --ice-bright is the same hue, lighter, for
-       hover. --ice-soft is the same hue at panel darkness.
-       ice: 12.6:1 on --bg, 11.6:1 on --surface, 10.7:1 on --surface2
-       --bg on ice (button text): 12.6:1; --bg on ice-bright: 14.8:1
-       on --ice-soft: --text 12.4:1, --text-dim 7.2:1, --ice 10.0:1
-       violet: 7.4:1 on --bg, 6.8:1 on --surface; --bg on violet 7.4:1
-       amber: 9.6:1 on --bg, 8.9:1 on --surface; --bg on amber 9.6:1
-       red: 7.2:1 on --bg */
+       the rune row (hue 199); --ice-bright is the same hue, lighter.
+       ice: 12.6 on --bg, 11.6 on --surface, 12.9 on --code-bg, 9.5 on
+       --code-inline; --bg on ice 12.6, on ice-bright 14.8.
+       violet 7.4 on --bg, 6.8 on --surface; amber 9.6 and 8.9. */
     --ice: #8bdafe;
     --ice-bright: #b5e8ff;
     --ice-soft: #0e2732;
+    --ice-glow: rgb(139 218 254 / 0.35);
     --violet: #b48cf2;
     --violet-soft: #241a3a;
     --amber: #f0a84a;
     --amber-soft: #2e2010;
     --red: #f07a7a;
+
+    /* syntax, on --code-bg: text 14.5, rose 10.1, sage 12.7, red 7.4,
+       muted 6.0. Rose and sage sit far from violet and amber. */
+    --syn-text: #d9dce1;
+    --syn-rose: #f0a3bd;
+    --syn-sage: #b4d9a6;
 
     --accent: var(--ice);
     --accent-bright: var(--ice-bright);
@@ -43,10 +58,14 @@
     /* the focus ring is neutral so amber stays runewright's colour */
     --focus: var(--text);
 
-    /* shape and type: system fonts only, no font files are served */
-    --radius: 6px;
-    --mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
-    --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    /* shape and type. Fonts are vendored in fonts.css; the runic face
+       follows each family so a rune glyph never falls back per system. */
+    --radius: 4px;
+    --radius-window: 8px;
+    --mono: "JetBrains Mono", "Noto Sans Runic", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: "IBM Plex Sans", "Noto Sans Runic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --serif: "IBM Plex Serif", "Noto Sans Runic", Georgia, serif;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* each app page takes its own rune colour as the accent; ratios above */

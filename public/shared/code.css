@@ -1,0 +1,79 @@
+/* Code windows and syntax colours, shared by the site and the field guide.
+   Tokens come from tokens.css. scripts/highlight-code.py writes the
+   .tok-* spans; site.js adds the copy button. */
+
+.window {
+    margin: 0;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: var(--radius-window);
+    overflow: hidden;
+    min-width: 0;
+}
+.window-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    padding: 0 8px 0 12px;
+    background: var(--chrome);
+    border-bottom: 1px solid var(--border);
+    font: 500 12px/1.2 var(--mono);
+    color: var(--text-dim);
+}
+.window-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.window-title::before { content: "▸ "; color: var(--muted); }
+.window-lang { margin-left: auto; color: var(--muted); text-transform: lowercase; }
+.window-lang + .copy { margin-left: 8px; }
+.window pre {
+    margin: 0;
+    padding: 16px 18px;
+    background: none;
+    border: 0;
+    border-radius: 0;
+}
+
+pre {
+    font: 13.5px/1.65 var(--mono);
+    font-variant-ligatures: none;
+    color: var(--syn-text);
+    tab-size: 4;
+    /* a record or a transcript never wraps: the block scrolls, the page does not */
+    white-space: pre;
+    overflow-x: auto;
+}
+pre code { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
+
+/* the copy button sits in the window bar, or over a bare block */
+.copy {
+    flex: none;
+    margin-left: auto;
+    font: 500 12px/1 var(--mono);
+    color: var(--text-dim);
+    background: var(--surface2);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 5px 9px;
+    cursor: pointer;
+    transition: color 120ms var(--ease), border-color 120ms var(--ease);
+}
+.copy:hover { color: var(--text); border-color: var(--text-dim); }
+.copy[data-state="copied"] { color: var(--ice); border-color: var(--ice); }
+.code-wrap { position: relative; }
+.code-wrap > .copy { position: absolute; top: 8px; right: 8px; }
+
+/* syntax: four roles and a muted ground, the same for every language.
+   ice: commands, keys, headings; rose: flags and markup; sage: strings,
+   paths, values; muted: comments, prompts, punctuation */
+.tok-cmd, .tok-key, .tok-heading { color: var(--ice); }
+.tok-sub { color: var(--text); font-weight: 700; }
+.tok-flag, .tok-placeholder, .tok-strong { color: var(--syn-rose); }
+.tok-string, .tok-path, .tok-number { color: var(--syn-sage); }
+.tok-comment, .tok-punct, .tok-label { color: var(--muted); }
+.tok-prompt { color: var(--muted); user-select: none; }
+.tok-ok { color: var(--ice); font-weight: 700; }
+.tok-err { color: var(--red); font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+    .copy { transition: none; }
+}

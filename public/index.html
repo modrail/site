@@ -24,14 +24,21 @@
     <link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="/brand/favicon-180.png">
+    <link rel="preload" href="/shared/fonts/jetbrains-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/shared/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/shared/fonts.css">
     <link rel="stylesheet" href="/shared/tokens.css">
+    <link rel="stylesheet" href="/shared/code.css">
+    <link rel="stylesheet" href="/shared/chrome.css">
     <link rel="stylesheet" href="/shared/site.css">
+    <script src="/shared/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
     <div class="wrap">
-        <a class="brand" href="/"><img src="/brand/mark-128.webp" width="28" height="28" alt="">runedeck</a>
+        <a class="brand" href="/"><img src="/brand/mark-128.webp" width="26" height="26" alt="">runedeck</a>
+        <span class="ver">rune 0.6.0</span>
         <nav aria-label="Primary">
             <ul>
                 <li><a href="/guide/">Docs</a></li>
@@ -46,74 +53,85 @@
 <main id="main">
     <div class="hero">
         <div class="wrap">
-            <h1>Agent instructions, treated as code.</h1>
+            <ul class="chips" aria-label="At a glance">
+                <li>claude · codex · gemini · opencode</li>
+                <li>rust</li>
+                <li>EUPL-1.2</li>
+                <li>no telemetry</li>
+            </ul>
+            <h1>Agent instructions,<br> treated as <span class="glow">code</span>.</h1>
             <p class="lead">rune checks your markdown against schemas and writes the files each harness reads. Each file gets a record of where it came from. The owner signs each release.</p>
             <p class="cta">
-                <a class="button primary" href="/start/">Try rune</a>
+                <a class="button primary" href="/start/">Try rune →</a>
                 <a class="button" href="/trust/">Evaluate trust</a>
             </p>
-            <p><code class="install"><span class="c">$</span>brew install runedeck/tap/rune</code></p>
-            <img class="row" src="/brand/rune-row-1600.webp" srcset="/brand/rune-row-400.webp 400w, /brand/rune-row-800.webp 800w, /brand/rune-row-1600.webp 1600w" sizes="(min-width: 1000px) 920px, calc(100vw - 40px)" width="1600" height="397" alt="Four runes carved into cracked dark stone glow ice blue: ᚱᚢᚾᛖ, rune in Elder Futhark." fetchpriority="high">
+            <figure class="window install">
+                <figcaption class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></figcaption>
+                <pre tabindex="0" role="region" aria-label="Homebrew install command"><code class="language-sh"><span class="tok-prompt">$ </span><span class="tok-cmd">brew</span> install <span class="tok-path">runedeck/tap/rune</span></code></pre>
+            </figure>
+            <p class="alt">or: <code>cargo install --path cli</code> from a clone · <a href="/start/">every step on the start page</a></p>
+        </div>
+        <div class="row-band">
+            <img src="/brand/rune-row-1600.webp" srcset="/brand/rune-row-400.webp 400w, /brand/rune-row-800.webp 800w, /brand/rune-row-1600.webp 1600w" sizes="(min-width: 1600px) 1600px, 100vw" width="1600" height="397" alt="Four runes carved into cracked dark stone glow ice blue: ᚱᚢᚾᛖ, rune in Elder Futhark." fetchpriority="high">
         </div>
     </div>
 
     <section id="result">
         <div class="wrap">
+            <p class="kicker" aria-hidden="true">## result <span>// one rule, end to end</span></p>
             <h2>One rule, from source to record</h2>
             <p class="intro">A rule is a markdown file in a deck. rune deploys it into a harness directory and writes a record beside it. The record names the source, the builder, and the hash of the deployed file.</p>
-            <div class="cols">
-                <div class="panel">
-                    <p class="label">Source in the deck</p>
-                    <pre tabindex="0" role="region" aria-label="Source file deck/runes/core/rules/NoEmDash.md"><code><span class="c"># deck/runes/core/rules/NoEmDash.md</span>
-Write prose without em-dashes. Use a comma,
+            <div class="result">
+                <figure class="window">
+                    <figcaption class="window-bar"><span class="window-title">deck/runes/core/rules/NoEmDash.md</span><span class="window-lang">md</span></figcaption>
+                    <pre tabindex="0" role="region" aria-label="Source file deck/runes/core/rules/NoEmDash.md"><code class="language-md">Write prose without em-dashes. Use a comma,
 a colon, parentheses, or two sentences
 instead. An em-dash reads as machine
 writing and breaks trust with human
 readers.</code></pre>
-                </div>
-                <div class="panel">
-                    <p class="label">Record beside the deployed file</p>
-                    <pre tabindex="0" role="region" aria-label="Provenance sidecar .agents/rules/.provenance/NoEmDash.md.yaml"><code><span class="c"># .agents/rules/.provenance/NoEmDash.md.yaml</span>
-provenance:
-  _type: https://in-toto.io/Statement/v1
-  predicateType: https://slsa.dev/provenance/v1
-  subject:
-  - name: agentskills/rules/NoEmDash.md
-    digest:
-      sha256: f1cab17d040c0683…
-  predicate:
-    buildDefinition:
-      buildType: https://github.com/runedeck/cli/assemble/v1
-      externalParameters:
-        source: core
-      resolvedDependencies:
-      - uri: rules/NoEmDash.md
-        digest:
-          sha256: f1cab17d040c0683…
-    runDetails:
-      builder:
-        id: https://github.com/runedeck/cli
-        version:
-          rune: 0.5.0
-      metadata:
-        startedOn: 2026-09-01T22:48:51.366939+00:00</code></pre>
-                </div>
-                <div class="panel">
-                    <p class="label">Check at any time</p>
-                    <pre tabindex="0" role="region" aria-label="Output of rune provenance"><code><span class="c">$</span> rune provenance --target .agents/rules/NoEmDash.md
+                </figure>
+                <figure class="window">
+                    <figcaption class="window-bar"><span class="window-title">.agents/rules/.provenance/NoEmDash.md.yaml</span><span class="window-lang">yaml</span></figcaption>
+                    <pre tabindex="0" role="region" aria-label="Provenance sidecar .agents/rules/.provenance/NoEmDash.md.yaml"><code class="language-yaml"><span class="tok-key">provenance</span><span class="tok-punct">:</span>
+  <span class="tok-key">_type</span><span class="tok-punct">:</span> <span class="tok-string">https://in-toto.io/Statement/v1</span>
+  <span class="tok-key">predicateType</span><span class="tok-punct">:</span> <span class="tok-string">https://slsa.dev/provenance/v1</span>
+  <span class="tok-key">subject</span><span class="tok-punct">:</span>
+  <span class="tok-punct">-</span> <span class="tok-key">name</span><span class="tok-punct">:</span> agentskills/rules/NoEmDash.md
+    <span class="tok-key">digest</span><span class="tok-punct">:</span>
+      <span class="tok-key">sha256</span><span class="tok-punct">:</span> f1cab17d040c0683<span class="tok-punct">…</span>
+  <span class="tok-key">predicate</span><span class="tok-punct">:</span>
+    <span class="tok-key">buildDefinition</span><span class="tok-punct">:</span>
+      <span class="tok-key">buildType</span><span class="tok-punct">:</span> <span class="tok-string">https://github.com/runedeck/cli/assemble/v1</span>
+      <span class="tok-key">externalParameters</span><span class="tok-punct">:</span>
+        <span class="tok-key">source</span><span class="tok-punct">:</span> core
+      <span class="tok-key">resolvedDependencies</span><span class="tok-punct">:</span>
+      <span class="tok-punct">-</span> <span class="tok-key">uri</span><span class="tok-punct">:</span> rules/NoEmDash.md
+        <span class="tok-key">digest</span><span class="tok-punct">:</span>
+          <span class="tok-key">sha256</span><span class="tok-punct">:</span> f1cab17d040c0683<span class="tok-punct">…</span>
+    <span class="tok-key">runDetails</span><span class="tok-punct">:</span>
+      <span class="tok-key">builder</span><span class="tok-punct">:</span>
+        <span class="tok-key">id</span><span class="tok-punct">:</span> <span class="tok-string">https://github.com/runedeck/cli</span>
+        <span class="tok-key">version</span><span class="tok-punct">:</span>
+          <span class="tok-key">rune</span><span class="tok-punct">:</span> <span class="tok-number">0.5.0</span>
+      <span class="tok-key">metadata</span><span class="tok-punct">:</span>
+        <span class="tok-key">startedOn</span><span class="tok-punct">:</span> <span class="tok-number">2026-09-01T22:48:51.366939+00:00</span></code></pre>
+                </figure>
+                <figure class="window wide">
+                    <figcaption class="window-bar"><span class="window-title">zsh · check at any time</span><span class="window-lang">output</span></figcaption>
+                    <pre tabindex="0" role="region" aria-label="Output of rune provenance"><code class="language-output"><span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-sub">provenance</span> <span class="tok-flag">--target</span> <span class="tok-path">.agents/rules/NoEmDash.md</span>
 
- ┌ .agents/rules/NoEmDash.md
- │
- │  source   core
- │  built    2026-09-01T22:48:51.366939+00:00
- │  builder  https://github.com/runedeck/cli 0.5.0
- │
- │  input rules/NoEmDash.md sha256:f1cab17d040c0683
- │  output sha256:f1cab17d040c0683
- │
- │  <span class="ok">✓ hash verified</span>
- └</code></pre>
-                </div>
+ <span class="tok-punct">┌</span> .agents/rules/NoEmDash.md
+ <span class="tok-punct">│</span>
+ <span class="tok-punct">│</span>  <span class="tok-label">source</span>   core
+ <span class="tok-punct">│</span>  <span class="tok-label">built</span>    2026-09-01T22:48:51.366939+00:00
+ <span class="tok-punct">│</span>  <span class="tok-label">builder</span>  https://github.com/runedeck/cli 0.5.0
+ <span class="tok-punct">│</span>
+ <span class="tok-punct">│</span>  input rules/NoEmDash.md sha256:f1cab17d040c0683
+ <span class="tok-punct">│</span>  output sha256:f1cab17d040c0683
+ <span class="tok-punct">│</span>
+ <span class="tok-punct">│</span>  <span class="tok-ok">✓ hash verified</span>
+ <span class="tok-punct">└</span></code></pre>
+                </figure>
             </div>
             <p class="caption">The record and the output above come from a real deployment by rune 0.5.0. Version 0.6.0 writes the same fields for a deployed rule. Digests are shortened for display. The input and output digests match because a rule deploys unchanged. <code>rune provenance</code> hashes the deployed file again and compares it with the record. If you edit the file, the check reports a mismatch.</p>
         </div>
@@ -121,33 +139,38 @@ provenance:
 
     <section id="pipeline">
         <div class="wrap">
+            <p class="kicker" aria-hidden="true">## pipeline <span>// five commands</span></p>
             <h2>Author, validate, assemble, deploy, verify</h2>
             <p class="intro">Each step is one command. The <a href="#machine">machine section</a> below lists every path the commands write.</p>
-            <ol class="pipeline">
+            <ol class="band pipeline">
                 <li>
+                    <span class="num" aria-hidden="true">[01]</span>
                     <h3>Author</h3>
                     <p>Write skills, agents, and rules as markdown in a deck. A deck is a git repository.</p>
                 </li>
                 <li>
+                    <span class="num" aria-hidden="true">[02]</span>
                     <h3>Validate</h3>
                     <p>Check the source files against schemas.</p>
-                    <p><code>rune validate</code></p>
+                    <div class="cmds"><code>rune validate</code></div>
                 </li>
                 <li>
+                    <span class="num" aria-hidden="true">[03]</span>
                     <h3>Assemble</h3>
                     <p>Write one form per harness into <code>build/</code>. Codex gets agents as TOML. Gemini gets remapped tools.</p>
-                    <p><code>rune assemble</code></p>
+                    <div class="cmds"><code>rune assemble</code></div>
                 </li>
                 <li>
+                    <span class="num" aria-hidden="true">[04]</span>
                     <h3>Deploy</h3>
                     <p>Copy <code>build/</code> into each harness directory with a manifest and a record per file.</p>
-                    <p><code>rune install</code></p>
+                    <div class="cmds"><code>rune install</code></div>
                 </li>
                 <li>
+                    <span class="num" aria-hidden="true">[05]</span>
                     <h3>Verify</h3>
                     <p>Read-only checks of the manifest, the hashes, and drift from the source.</p>
-                    <p><code>rune doctor --target .</code></p>
-                    <p><code>rune drift --target .</code></p>
+                    <div class="cmds"><code>rune doctor --target .</code><code>rune drift --target .</code></div>
                 </li>
             </ol>
         </div>
@@ -155,6 +178,7 @@ provenance:
 
     <section id="harnesses">
         <div class="wrap">
+            <p class="kicker" aria-hidden="true">## harnesses <span>// one source, five layouts</span></p>
             <h2>Harness support</h2>
             <p class="intro">One source. The assembler writes the layout each harness reads. The table lists the defaults in rune 0.6.0.</p>
             <div class="scroll" tabindex="0" role="region" aria-label="Harness support table">
@@ -177,21 +201,22 @@ provenance:
 
     <section id="authority">
         <div class="wrap">
+            <p class="kicker" aria-hidden="true">## authority <span>// who may do what</span></p>
             <h2>Who holds authority</h2>
             <p class="intro">Three identities touch a runedeck repository. Only one of them can merge or tag. The names below are the names you see in a pull request.</p>
-            <div class="runes">
-                <div class="rune ice">
-                    <img src="/brand/raidho-256.webp" width="72" height="72" alt="">
+            <div class="band authority">
+                <div class="ice">
+                    <img src="/brand/raidho-256.webp" width="88" height="88" alt="">
                     <h3><span class="glyph" aria-hidden="true">ᚱ</span>The owner</h3>
                     <p>A person with a signing key. The key touches a change three times: open, merge, tag. The owner signs each tag, and a reader checks the signature against the root <code>KEYS</code> file. No app holds this key.</p>
                 </div>
-                <div class="rune violet">
-                    <img src="/brand/runeseer-256.webp" width="72" height="72" alt="">
+                <div class="violet">
+                    <img src="/brand/runeseer-256.webp" width="88" height="88" alt="">
                     <h3><span class="glyph" aria-hidden="true">ᛈ</span>Runeseer reviews</h3>
                     <p>A GitHub App that reads a pull request and posts a verdict. When the verdict is clean, runeseer approves the commit it reviewed. A later push dismisses that approval. <a href="/apps/runeseer/">What runeseer may do</a></p>
                 </div>
-                <div class="rune amber">
-                    <img src="/brand/runewright-256.webp" width="72" height="72" alt="">
+                <div class="amber">
+                    <img src="/brand/runewright-256.webp" width="88" height="88" alt="">
                     <h3><span class="glyph" aria-hidden="true">ᚲ</span>Runewright acts</h3>
                     <p>A GitHub App that opens drafts, labels, comments, and posts patches as suggestions. It never pushes and never approves. The owner's key and runeseer's approval stay out of its hands by design. <a href="/apps/runewright/">What runewright may do</a></p>
                 </div>
@@ -201,52 +226,92 @@ provenance:
 
     <section id="machine">
         <div class="wrap">
+            <p class="kicker" aria-hidden="true">## machine <span>// every write, delete, and network call</span></p>
             <h2>What rune does to your machine</h2>
             <p class="intro">Every path and every network call below comes from the rune source. The <a href="/trust/">trust page</a> links each line to the file that implements it.</p>
-            <dl class="machine">
-                <dt>Writes in a project</dt>
-                <dd><code>rune init</code> writes a new project under <code>~/Agents/</code>. <code>rune add</code> writes <code>.rune</code>. Assemble writes <code>build/</code>. Install writes <code>.claude/</code>, <code>.codex/</code>, <code>.gemini/</code>, <code>.opencode/</code>, plus <code>.agents/</code> for Codex skills. Each provider directory gets a <code>.manifest</code> file and <code>.provenance/</code> sidecars. When <code>.rune</code> names an ontology source, install also writes <code>ontology/</code>. <code>rune proof run</code> writes its transcript under <code>docs/proofs/</code>.</dd>
-                <dt>Writes in your home</dt>
-                <dd><code>rune setup</code> writes <code>~/.config/rune/config.yaml</code> and a <code>config.yaml</code> in the directory you run it from. It offers a shell completion and a harness skill, and writes them only when you say yes. <code>rune target</code> writes <code>~/.config/rune/state.yaml</code>. <code>rune watch</code> writes <code>watchlist.yaml</code> beside it. <code>rune init</code> unpacks the skeleton into the user cache, <code>~/Library/Caches/rune/</code> on macOS and <code>~/.cache/rune/</code> on Linux. Git sources clone into <code>git/</code> under the same cache. A home-scope install also edits <code>~/.config/opencode/opencode.json</code>. <code>rune sign</code> keeps its queue in <code>~/.local/state/rune/</code> and writes <code>icon.png</code> into the cache. A clean <code>rune run</code> of agy copies its output files to <code>~/.local/state/rune/artifacts/</code>.</dd>
-                <dt>Writes in the temp directory</dt>
-                <dd><code>rune run --clean</code> copies your harness login file into a <code>rune-clean-*</code> directory and deletes that directory when the run ends. Validate leaves a <code>rune-schema-*</code> directory behind.</dd>
-                <dt>Overwrites</dt>
-                <dd>Install skips a file you modified unless you pass <code>--force</code>.</dd>
-                <dt>Deletes</dt>
-                <dd>Assemble removes the previous <code>build/</code> before it writes. <code>rune completion install</code> for zsh removes <code>.zcompdump</code> files from your home so the shell rebuilds them. <code>rune draft --drop</code> removes the named draft files. <code>rune spec glossary --write</code> removes the pages of terms that the ontology no longer defines. <code>rune run</code> and <code>rune proof run</code> remove only the temp directories they made. Install moves stale files to <code>&lt;target&gt;/.trash/&lt;UTC timestamp&gt;/</code>, and you can move them back. <code>--dry-run</code> shows the plan. <code>--no-prune</code> skips it. <code>rune doctor</code> is read-only. <code>rune repair</code> restores missing managed files and quarantines orphans to the same <code>.trash/</code>.</dd>
-                <dt>Sends</dt>
-                <dd>No telemetry. Doctor and provenance make no network request. Add, drift, assemble, and install clone a git source the first time they see it, and read the cache after that. Validate runs the checkers it finds on your PATH, such as <code>cargo clippy</code> and <code>npx tsc</code>, and those tools can fetch on their own. The install freshness check reads local git refs and never fetches.</dd>
-                <dt>Fetches, when you ask</dt>
-                <dd>A <code>.rune</code> source that names an HTTPS git repository pinned to a 40-character commit, cloned into the cache. <code>rune update --check</code> reads the latest release from <code>api.github.com</code>, and <code>rune update</code> downloads it from <code>github.com</code>. <code>rune discover</code> searches <code>api.github.com</code> for the <code>runedeck-deck</code> topic. <code>rune import</code> and <code>rune adopt start</code> with an HTTPS URL fetch that URL. <code>rune target --clone</code> runs <code>git clone</code>. <code>rune sign</code> pushes seals and reads checks through <code>git</code> and <code>gh</code>. <code>rune run</code> starts the coding tool you name, and that tool sends your prompt to its model endpoint. <code>rune run --check</code>, <code>rune launch --check</code>, and <code>rune bench</code> call the model endpoints you configured. <code>rune proof run</code> runs the commands that a proof file contains.</dd>
-                <dt>Listens</dt>
-                <dd><code>rune dashboard</code> binds <code>127.0.0.1</code> only and answers only for the hosts <code>127.0.0.1</code>, <code>localhost</code>, <code>rune.localhost</code>, and <code>::1</code>. <code>rune run</code> and <code>rune launch</code> can start a proxy that your profile names, such as pxpipe on <code>127.0.0.1:47821</code>.</dd>
-                <dt>Updates itself</dt>
-                <dd>Never on its own. A Homebrew install prints <code>brew upgrade rune</code>. A direct install replaces the binary after a checksum check, and only when you run <code>rune update</code>.</dd>
+            <dl class="ledger">
+                <div>
+                    <dt>Writes in a project</dt>
+                    <dd><code>rune init</code> writes a new project under <code>~/Agents/</code>. <code>rune add</code> writes <code>.rune</code>. Assemble writes <code>build/</code>. Install writes <code>.claude/</code>, <code>.codex/</code>, <code>.gemini/</code>, <code>.opencode/</code>, plus <code>.agents/</code> for Codex skills. Each provider directory gets a <code>.manifest</code> file and <code>.provenance/</code> sidecars. When <code>.rune</code> names an ontology source, install also writes <code>ontology/</code>. <code>rune proof run</code> writes its transcript under <code>docs/proofs/</code>.</dd>
+                </div>
+                <div>
+                    <dt>Writes in your home</dt>
+                    <dd><code>rune setup</code> writes <code>~/.config/rune/config.yaml</code> and a <code>config.yaml</code> in the directory you run it from. It offers a shell completion and a harness skill, and writes them only when you say yes. <code>rune target</code> writes <code>~/.config/rune/state.yaml</code>. <code>rune watch</code> writes <code>watchlist.yaml</code> beside it. <code>rune init</code> unpacks the skeleton into the user cache, <code>~/Library/Caches/rune/</code> on macOS and <code>~/.cache/rune/</code> on Linux. Git sources clone into <code>git/</code> under the same cache. A home-scope install also edits <code>~/.config/opencode/opencode.json</code>. <code>rune sign</code> keeps its queue in <code>~/.local/state/rune/</code> and writes <code>icon.png</code> into the cache. A clean <code>rune run</code> of agy copies its output files to <code>~/.local/state/rune/artifacts/</code>.</dd>
+                </div>
+                <div>
+                    <dt>Writes in the temp directory</dt>
+                    <dd><code>rune run --clean</code> copies your harness login file into a <code>rune-clean-*</code> directory and deletes that directory when the run ends. Validate leaves a <code>rune-schema-*</code> directory behind.</dd>
+                </div>
+                <div>
+                    <dt>Overwrites</dt>
+                    <dd>Install skips a file you modified unless you pass <code>--force</code>.</dd>
+                </div>
+                <div>
+                    <dt>Deletes</dt>
+                    <dd>Assemble removes the previous <code>build/</code> before it writes. <code>rune completion install</code> for zsh removes <code>.zcompdump</code> files from your home so the shell rebuilds them. <code>rune draft --drop</code> removes the named draft files. <code>rune spec glossary --write</code> removes the pages of terms that the ontology no longer defines. <code>rune run</code> and <code>rune proof run</code> remove only the temp directories they made. Install moves stale files to <code>&lt;target&gt;/.trash/&lt;UTC timestamp&gt;/</code>, and you can move them back. <code>--dry-run</code> shows the plan. <code>--no-prune</code> skips it. <code>rune doctor</code> is read-only. <code>rune repair</code> restores missing managed files and quarantines orphans to the same <code>.trash/</code>.</dd>
+                </div>
+                <div>
+                    <dt>Sends</dt>
+                    <dd>No telemetry. Doctor and provenance make no network request. Add, drift, assemble, and install clone a git source the first time they see it, and read the cache after that. Validate runs the checkers it finds on your PATH, such as <code>cargo clippy</code> and <code>npx tsc</code>, and those tools can fetch on their own. The install freshness check reads local git refs and never fetches.</dd>
+                </div>
+                <div>
+                    <dt>Fetches, when you ask</dt>
+                    <dd>A <code>.rune</code> source that names an HTTPS git repository pinned to a 40-character commit, cloned into the cache. <code>rune update --check</code> reads the latest release from <code>api.github.com</code>, and <code>rune update</code> downloads it from <code>github.com</code>. <code>rune discover</code> searches <code>api.github.com</code> for the <code>runedeck-deck</code> topic. <code>rune import</code> and <code>rune adopt start</code> with an HTTPS URL fetch that URL. <code>rune target --clone</code> runs <code>git clone</code>. <code>rune sign</code> pushes seals and reads checks through <code>git</code> and <code>gh</code>. <code>rune run</code> starts the coding tool you name, and that tool sends your prompt to its model endpoint. <code>rune run --check</code>, <code>rune launch --check</code>, and <code>rune bench</code> call the model endpoints you configured. <code>rune proof run</code> runs the commands that a proof file contains.</dd>
+                </div>
+                <div>
+                    <dt>Listens</dt>
+                    <dd><code>rune dashboard</code> binds <code>127.0.0.1</code> only and answers only for the hosts <code>127.0.0.1</code>, <code>localhost</code>, <code>rune.localhost</code>, and <code>::1</code>. <code>rune run</code> and <code>rune launch</code> can start a proxy that your profile names, such as pxpipe on <code>127.0.0.1:47821</code>.</dd>
+                </div>
+                <div>
+                    <dt>Updates itself</dt>
+                    <dd>Never on its own. A Homebrew install prints <code>brew upgrade rune</code>. A direct install replaces the binary after a checksum check, and only when you run <code>rune update</code>.</dd>
+                </div>
             </dl>
         </div>
     </section>
 
     <section id="evidence">
         <div class="wrap">
+            <p class="kicker" aria-hidden="true">## evidence <span>// read it before you install it</span></p>
             <h2>Evidence</h2>
             <p class="intro">Read the source before you install it. Everything on this page points at a public repository.</p>
-            <ul>
-                <li><a href="https://github.com/runedeck/cli">runedeck/cli</a>: the <code>rune</code> command, Rust, EUPL-1.2, version 0.6.0.</li>
-                <li><a href="https://github.com/runedeck/deck">runedeck/deck</a>: the core deck of skills, agents, and rules, including the rule shown above.</li>
-                <li><a href="https://github.com/runedeck/seer">runedeck/seer</a>: the runeseer and runewright apps, their permissions, and their known gaps.</li>
-                <li><a href="https://github.com/runedeck/skeleton">runedeck/skeleton</a>: the repository template, the release ceremony, and the root <code>KEYS</code> file.</li>
-                <li><a href="https://github.com/runedeck/homebrew-tap">runedeck/homebrew-tap</a>: the formula. It builds from source and needs Rust.</li>
-                <li><a href="https://github.com/runedeck/.github">runedeck/.github</a>: the security policy, the signing key fingerprint, and the report address.</li>
+            <ul class="band repos">
+                <li>
+                    <a href="https://github.com/runedeck/cli">runedeck/cli</a>
+                    <p>The <code>rune</code> command.</p>
+                    <p class="meta">Rust · EUPL-1.2 · 0.6.0</p>
+                </li>
+                <li>
+                    <a href="https://github.com/runedeck/deck">runedeck/deck</a>
+                    <p>The core deck of skills, agents, and rules, including the rule shown above.</p>
+                </li>
+                <li>
+                    <a href="https://github.com/runedeck/seer">runedeck/seer</a>
+                    <p>The runeseer and runewright apps, their permissions, and their known gaps.</p>
+                </li>
+                <li>
+                    <a href="https://github.com/runedeck/skeleton">runedeck/skeleton</a>
+                    <p>The repository template, the release ceremony, and the root <code>KEYS</code> file.</p>
+                </li>
+                <li>
+                    <a href="https://github.com/runedeck/homebrew-tap">runedeck/homebrew-tap</a>
+                    <p>The formula. It builds from source and needs Rust.</p>
+                </li>
+                <li>
+                    <a href="https://github.com/runedeck/.github">runedeck/.github</a>
+                    <p>The security policy, the signing key fingerprint, and the report address.</p>
+                </li>
             </ul>
         </div>
     </section>
 
-    <section id="next">
+    <section id="next" class="next">
         <div class="wrap">
+            <p class="kicker" aria-hidden="true">## next</p>
             <h2>Next step</h2>
             <p class="intro">Install rune, deploy one deck into a scratch project, and read the record it writes. Then read the trust page and decide.</p>
             <p class="cta">
-                <a class="button primary" href="/start/">Try rune</a>
+                <a class="button primary" href="/start/">Try rune →</a>
                 <a class="button" href="/trust/">Evaluate trust</a>
                 <a class="button" href="/guide/">Read the field guide</a>
             </p>

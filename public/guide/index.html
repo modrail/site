@@ -24,24 +24,32 @@
     <link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="/brand/favicon-180.png">
+    <link rel="preload" href="/shared/fonts/jetbrains-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/shared/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/shared/fonts.css">
+    <link rel="stylesheet" href="/shared/tokens.css">
+    <link rel="stylesheet" href="/shared/code.css">
+    <link rel="stylesheet" href="/shared/chrome.css">
     <link rel="stylesheet" href="/guide/guide.css">
+    <script src="/shared/site.js" defer></script>
 </head>
 <body>
 
 <a class="skip" href="#main">Skip to content</a>
-<div class="site-top-bar">
-<header class="site-top">
-    <a class="site-brand" href="/"><img src="/brand/mark-128.webp" width="28" height="28" alt="">runedeck</a>
-    <nav aria-label="Primary">
-        <ul>
-            <li><a href="/guide/" aria-current="page">Docs</a></li>
-            <li><a href="/trust/">Trust</a></li>
-            <li><a href="https://github.com/runedeck">GitHub</a></li>
-            <li><a class="button primary" href="/start/">Try rune</a></li>
-        </ul>
-    </nav>
+<header class="top">
+    <div class="wrap">
+        <a class="brand" href="/"><img src="/brand/mark-128.webp" width="26" height="26" alt="">runedeck</a>
+        <span class="ver">rune 0.6.0</span>
+        <nav aria-label="Primary">
+            <ul>
+                <li><a href="/guide/" aria-current="page">Docs</a></li>
+                <li><a href="/trust/">Trust</a></li>
+                <li><a href="https://github.com/runedeck">GitHub</a></li>
+                <li><a class="button primary" href="/start/">Try rune</a></li>
+            </ul>
+        </nav>
+    </div>
 </header>
-</div>
 
 <div class="page">
 
@@ -361,22 +369,22 @@
                 </div>
             </div>
 
-            <div class="code" tabindex="0" role="region" aria-label="Provenance sidecar example"><pre><code><span class="k">_type</span>: https://in-toto.io/Statement/v1
-<span class="k">subject</span>:
-    - name: claude/rules/AgentTeams.md
-      digest:
-          sha256: def456...
-<span class="k">predicateType</span>: https://slsa.dev/provenance/v1
-<span class="k">predicate</span>:
-    buildDefinition:
-        buildType: https://rune-cli/assemble/v1
-        resolvedDependencies:
-            - uri: rules/AgentTeams.md          <span class="c"># base</span>
-              digest: { sha256: abc123... }
-            - uri: rules/user/AgentTeams.md     <span class="c"># override that won</span>
-              digest: { sha256: 789ghi... }
-    runDetails:
-        builder: { id: rune-cli, version: { rune: 0.1.0 } }</code></pre></div>
+            <div class="window"><div class="window-bar"><span class="window-title">provenance sidecar example</span><span class="window-lang">yaml</span></div><pre tabindex="0" role="region" aria-label="Provenance sidecar example"><code class="language-yaml"><span class="tok-key">_type</span><span class="tok-punct">:</span> <span class="tok-string">https://in-toto.io/Statement/v1</span>
+<span class="tok-key">subject</span><span class="tok-punct">:</span>
+    <span class="tok-punct">-</span> <span class="tok-key">name</span><span class="tok-punct">:</span> claude/rules/AgentTeams.md
+      <span class="tok-key">digest</span><span class="tok-punct">:</span>
+          <span class="tok-key">sha256</span><span class="tok-punct">:</span> def456...
+<span class="tok-key">predicateType</span><span class="tok-punct">:</span> <span class="tok-string">https://slsa.dev/provenance/v1</span>
+<span class="tok-key">predicate</span><span class="tok-punct">:</span>
+    <span class="tok-key">buildDefinition</span><span class="tok-punct">:</span>
+        <span class="tok-key">buildType</span><span class="tok-punct">:</span> <span class="tok-string">https://rune-cli/assemble/v1</span>
+        <span class="tok-key">resolvedDependencies</span><span class="tok-punct">:</span>
+            <span class="tok-punct">-</span> <span class="tok-key">uri</span><span class="tok-punct">:</span> rules/AgentTeams.md          <span class="tok-comment"># base</span>
+              <span class="tok-key">digest</span><span class="tok-punct">:</span> { sha256<span class="tok-punct">:</span> abc123... }
+            <span class="tok-punct">-</span> <span class="tok-key">uri</span><span class="tok-punct">:</span> rules/user/AgentTeams.md     <span class="tok-comment"># override that won</span>
+              <span class="tok-key">digest</span><span class="tok-punct">:</span> { sha256<span class="tok-punct">:</span> <span class="tok-number">789ghi</span>... }
+    <span class="tok-key">runDetails</span><span class="tok-punct">:</span>
+        <span class="tok-key">builder</span><span class="tok-punct">:</span> { id<span class="tok-punct">:</span> rune-cli, version<span class="tok-punct">:</span> { rune<span class="tok-punct">:</span> <span class="tok-number">0.1.0</span> } }</code></pre></div>
             <p class="caption">The sidecar names every input that combined to produce one deployed instruction, including which override applied.</p>
 
             <h3>The commands that read them</h3>
@@ -461,37 +469,37 @@
                 <div>
                     <h3>Consuming a deck</h3>
                     <p>The dominant path. Bind a target, stage what you want, install, then verify.</p>
-                    <div class="code" tabindex="0" role="region" aria-label="Consumer command sequence"><pre><code><span class="c"># once per machine</span>
-brew install runedeck/tap/rune
-rune setup                    <span class="c"># finds decks, persists choice</span>
-rune completion install
-rune skill install            <span class="c"># teach agents to drive rune</span>
+                    <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Consumer command sequence"><code class="language-sh"><span class="tok-comment"># once per machine</span>
+<span class="tok-cmd">brew</span> install <span class="tok-path">runedeck/tap/rune</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">setup</span>                    <span class="tok-comment"># finds decks, persists choice</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">completion</span> install
+<span class="tok-cmd">rune</span> <span class="tok-sub">skill</span> install            <span class="tok-comment"># teach agents to drive rune</span>
 
-<span class="c"># per project</span>
-rune init weather-stats --lang rust --purpose tool
-rune target weather-stats
-rune add --cast core          <span class="c"># or a domain, or an id</span>
-rune skill add deslop
-rune context                  <span class="c"># confirm before writing</span>
-rune install
-rune drift --target .
-rune doctor --target .</code></pre></div>
+<span class="tok-comment"># per project</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">init</span> weather-stats <span class="tok-flag">--lang</span> rust <span class="tok-flag">--purpose</span> tool
+<span class="tok-cmd">rune</span> <span class="tok-sub">target</span> weather-stats
+<span class="tok-cmd">rune</span> <span class="tok-sub">add</span> <span class="tok-flag">--cast</span> core          <span class="tok-comment"># or a domain, or an id</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">skill</span> add deslop
+<span class="tok-cmd">rune</span> <span class="tok-sub">context</span>                  <span class="tok-comment"># confirm before writing</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">install</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">drift</span> <span class="tok-flag">--target</span> .
+<span class="tok-cmd">rune</span> <span class="tok-sub">doctor</span> <span class="tok-flag">--target</span> .</code></pre></div>
                     <p class="caption">Staging from a directory with no .rune asks before acting on the bound target. EOF, a closed stdin, and non-interactive runs all refuse the redirect.</p>
                 </div>
                 <div>
                     <h3>Authoring a deck</h3>
                     <p>Validate constantly, import upstream content with attribution, package per domain.</p>
-                    <div class="code" tabindex="0" role="region" aria-label="Author command sequence"><pre><code>rune status --source &lt;deck&gt;    <span class="c"># one-shot dashboard</span>
-rune validate --source &lt;deck&gt;  <span class="c"># schemas + structure</span>
-rune validate --scan           <span class="c"># + gitleaks, semgrep</span>
+                    <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Author command sequence"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">status</span> <span class="tok-flag">--source</span> <span class="tok-placeholder">&lt;deck&gt;</span>    <span class="tok-comment"># one-shot dashboard</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">validate</span> <span class="tok-flag">--source</span> <span class="tok-placeholder">&lt;deck&gt;</span>  <span class="tok-comment"># schemas + structure</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">validate</span> <span class="tok-flag">--scan</span>           <span class="tok-comment"># + gitleaks, semgrep</span>
 
-rune import &lt;dir&gt; --module &lt;target&gt; \
-    --name &lt;kebab-name&gt; \
-    --source-url &lt;url&gt; --dry-run
+<span class="tok-cmd">rune</span> <span class="tok-sub">import</span> <span class="tok-placeholder">&lt;dir&gt;</span> <span class="tok-flag">--module</span> <span class="tok-placeholder">&lt;target&gt;</span> <span class="tok-punct">\</span>
+    <span class="tok-flag">--name</span> <span class="tok-placeholder">&lt;kebab-name&gt;</span> <span class="tok-punct">\</span>
+    <span class="tok-flag">--source-url</span> <span class="tok-placeholder">&lt;url&gt;</span> <span class="tok-flag">--dry-run</span>
 
-rune provenance --target &lt;project&gt;/.claude
-rune release &lt;domain&gt; --source &lt;deck&gt;
-rune dashboard --source &lt;deck&gt;</code></pre></div>
+<span class="tok-cmd">rune</span> <span class="tok-sub">provenance</span> <span class="tok-flag">--target</span> <span class="tok-placeholder">&lt;project&gt;</span>/.claude
+<span class="tok-cmd">rune</span> <span class="tok-sub">release</span> <span class="tok-placeholder">&lt;domain&gt;</span> <span class="tok-flag">--source</span> <span class="tok-placeholder">&lt;deck&gt;</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">dashboard</span> <span class="tok-flag">--source</span> <span class="tok-placeholder">&lt;deck&gt;</span></code></pre></div>
                     <p class="caption">Tree import aligns SKILL.md to the target name, copies every companion byte-for-byte (scripts, binary assets, worker prompts), and regenerates a sidecar per file.</p>
                 </div>
             </div>
@@ -517,14 +525,14 @@ rune dashboard --source &lt;deck&gt;</code></pre></div>
                 </table>
             </div>
 
-            <div class="code" tabindex="0" role="region" aria-label="Spec lifecycle commands"><pre><code>rune spec propose improve-discovery --capability discovery
-rune spec list                  <span class="c"># active changes; --specs for capabilities</span>
-rune spec show improve-discovery
-rune spec context improve-discovery   <span class="c"># agent-ready work order</span>
-rune spec doctor                <span class="c"># relationship health, exit 1 on broken</span>
-rune validate
-rune spec archive improve-discovery   <span class="c"># merges delta into current truth</span>
-rune spec archive improve-discovery --abandon</code></pre></div>
+            <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Spec lifecycle commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">spec</span> propose improve-discovery <span class="tok-flag">--capability</span> discovery
+<span class="tok-cmd">rune</span> <span class="tok-sub">spec</span> list                  <span class="tok-comment"># active changes; --specs for capabilities</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">spec</span> show improve-discovery
+<span class="tok-cmd">rune</span> <span class="tok-sub">spec</span> context improve-discovery   <span class="tok-comment"># agent-ready work order</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">spec</span> doctor                <span class="tok-comment"># relationship health, exit 1 on broken</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">validate</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">spec</span> archive improve-discovery   <span class="tok-comment"># merges delta into current truth</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">spec</span> archive improve-discovery <span class="tok-flag">--abandon</span></code></pre></div>
 
             <p><code>rune spec context</code> is the entry point for an agent: it concatenates proposal, deltas, and checklist into one markdown work order with unchecked tasks highlighted, or structured JSON with <code>id</code>, <code>proposal</code>, <code>deltas</code>, and <code>tasks</code>. Archive refuses to run while tasks remain unchecked; <code>-y</code> overrides with a warning. Work that will not ship must still end explicitly, and abandoning stamps <code>status: abandoned</code> without merging anything.</p>
 
@@ -625,9 +633,9 @@ rune spec archive improve-discovery --abandon</code></pre></div>
             <h3>What the CLI does today</h3>
             <p>A scaffold is three layers applied in order, each a hard requirement: <code>base</code>, then <code>lang/&lt;lang&gt;</code>, then <code>purpose/&lt;purpose&gt;</code>. A missing layer directory is an error rather than a skip.</p>
 
-            <div class="code" tabindex="0" role="region" aria-label="rune init examples"><pre><code>rune init weather-stats --lang rust --purpose tool --brief "Warns the crew"
-rune init ./existing-dir --lang shell     <span class="c"># scaffold in place</span>
-rune init weather-stats --dry-run         <span class="c"># print the plan, write nothing</span></code></pre></div>
+            <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="rune init examples"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">init</span> weather-stats <span class="tok-flag">--lang</span> rust <span class="tok-flag">--purpose</span> tool <span class="tok-flag">--brief</span> <span class="tok-string">"Warns the crew"</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">init</span> <span class="tok-path">./existing-dir</span> <span class="tok-flag">--lang</span> shell     <span class="tok-comment"># scaffold in place</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">init</span> weather-stats <span class="tok-flag">--dry-run</span>         <span class="tok-comment"># print the plan, write nothing</span></code></pre></div>
 
             <p><code>--lang</code> accepts <code>rust</code>, <code>python</code>, or <code>shell</code>; <code>--purpose</code> accepts <code>tool</code>, <code>module</code>, or <code>spine</code>. The skeleton root resolves as <code>--skeleton</code>, then <code>RUNE_SKELETON</code> or the <code>skeleton</code> config key (default <code>~/Developer/N4M3Z/skeleton</code>), and if that directory does not exist, an <strong>embedded skeleton</strong> is materialized into a version-keyed cache. That fallback is why <code>rune init</code> works on a fresh machine with nothing checked out.</p>
 
@@ -668,7 +676,7 @@ rune init weather-stats --dry-run         <span class="c"># print the plan, writ
 
             <h3>Attribution</h3>
             <p>Every commit must answer who wrote it, and which model, from the commit object alone. The orchestrating model goes in the author field; every other contributor, agent or human, gets a <code>Co-Authored-By</code> trailer in the same format: a display name ending in a parenthesized model id, plus a per-model non-routable address. A model working alone commits under its own identity with no trailer.</p>
-            <div class="code" tabindex="0" role="region" aria-label="Commit message example"><pre><code>feat: resolve provider targets from module manifest
+            <div class="window"><div class="window-bar"><span class="window-title">commit message example</span><span class="window-lang">text</span></div><pre tabindex="0" role="region" aria-label="Commit message example"><code class="language-text">feat: resolve provider targets from module manifest
 
 Co-Authored-By: Claude Fable 5 (claude-fable-5) &lt;…&gt;
 Co-Authored-By: Codex (gpt-5.5) &lt;…&gt;</code></pre></div>
@@ -754,37 +762,37 @@ Co-Authored-By: Codex (gpt-5.5) &lt;…&gt;</code></pre></div>
                 <ol class="steps">
                     <li><div class="step-body">
                         <p>Install. The formula compiles from source, so a Rust toolchain is pulled in as a build dependency and the first install is slow.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Install commands"><pre><code>brew install runedeck/tap/rune
-rune --version    <span class="c"># version, build commit, build time</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Install commands"><code class="language-sh"><span class="tok-cmd">brew</span> install <span class="tok-path">runedeck/tap/rune</span>
+<span class="tok-cmd">rune</span> <span class="tok-flag">--version</span>    <span class="tok-comment"># version, build commit, build time</span></code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Run guided setup. It discovers decks under your development directory and persists the choice. <code>--defaults</code> accepts everything without prompting, which is what CI wants.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Setup command"><pre><code>rune setup</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Setup command"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">setup</span></code></pre></div>
                         <p class="expect"><b>Expect</b> A report of the deck it found, your target binding, and follow-up steps. Setup does not overwrite a choice you already made.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Inspect and adjust the resolved configuration. <code>get</code> prints one raw value and exits non-zero when unset, which makes it safe in a shell conditional.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Config commands"><pre><code>rune config             <span class="c"># every key, with where each value came from</span>
-rune config path        <span class="c"># ~/.config/rune/config.yaml</span>
-rune config get deck
-rune config set deck ~/Developer/runedeck/deck
-rune config get targets <span class="c"># where `rune init &lt;slug&gt;` creates projects, default ~/Agents</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Config commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">config</span>             <span class="tok-comment"># every key, with where each value came from</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">config</span> path        <span class="tok-comment"># ~/.config/rune/config.yaml</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">config</span> get deck
+<span class="tok-cmd">rune</span> <span class="tok-sub">config</span> set deck <span class="tok-path">~/Developer/runedeck/deck</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">config</span> get targets <span class="tok-comment"># where `rune init &lt;slug&gt;` creates projects, default ~/Agents</span></code></pre></div>
                         <p class="expect"><b>Expect</b> Resolution order is environment variable, then config file, then built-in default. <code>RUNE_DECK</code> overrides the configured deck for one command without editing anything.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Install completions. The installer writes to the shell's standard location and detects the shell from <code>$SHELL</code> when you omit it. It also clears the zsh compinit dump, so a stale cache cannot shadow the fresh script.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Completion commands"><pre><code>rune completion install           <span class="c"># bash | zsh | fish | powershell | nushell</span>
-rune completion print zsh &gt; /tmp/_rune   <span class="c"># or generate it yourself</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Completion commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">completion</span> install           <span class="tok-comment"># bash | zsh | fish | powershell | nushell</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">completion</span> print zsh <span class="tok-punct">&gt;</span> <span class="tok-path">/tmp/_rune</span>   <span class="tok-comment"># or generate it yourself</span></code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Install the agent skill. This writes a <code>SKILL.md</code> that teaches an AI coding CLI how to drive <code>rune</code>: which command to run first, which flags are safe to script, and which actions need a human.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Skill install commands"><pre><code>rune skill show                  <span class="c"># read it before installing</span>
-rune skill install               <span class="c"># default ~/.claude/skills</span>
-rune skill install --dir ./my-project   <span class="c"># project scope</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Skill install commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">skill</span> show                  <span class="tok-comment"># read it before installing</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">skill</span> install               <span class="tok-comment"># default ~/.claude/skills</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">skill</span> install <span class="tok-flag">--dir</span> <span class="tok-path">./my-project</span>   <span class="tok-comment"># project scope</span></code></pre></div>
                         <p class="expect"><b>Expect</b> With <code>--dir</code>, the argument is treated as a project root and the skill lands under <code>&lt;dir&gt;/.claude/skills/rune/</code>.</p>
                     </div></li>
                 </ol>
@@ -800,59 +808,59 @@ rune skill install --dir ./my-project   <span class="c"># project scope</span></
                 <ol class="steps">
                     <li><div class="step-body">
                         <p>Scaffold. A bare slug creates the project under your configured targets root; an existing directory is scaffolded in place. Preview first: <code>--dry-run</code> prints the full plan including side-effect steps.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Scaffold commands"><pre><code>rune init weather-stats --lang rust --purpose tool \
-    --brief "Warns the crew" --dry-run
-rune init weather-stats --lang rust --purpose tool --brief "Warns the crew" --bind</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Scaffold commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">init</span> weather-stats <span class="tok-flag">--lang</span> rust <span class="tok-flag">--purpose</span> tool <span class="tok-punct">\</span>
+    <span class="tok-flag">--brief</span> <span class="tok-string">"Warns the crew"</span> <span class="tok-flag">--dry-run</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">init</span> weather-stats <span class="tok-flag">--lang</span> rust <span class="tok-flag">--purpose</span> tool <span class="tok-flag">--brief</span> <span class="tok-string">"Warns the crew"</span> <span class="tok-flag">--bind</span></code></pre></div>
                         <p class="expect"><b>Expect</b> <code>~/Agents/weather-stats</code> with hooks, CI, Makefile, licence, and agent briefs, git initialized. <code>--bind</code> makes it the active target in the same step.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Bind the target if you did not use <code>--bind</code>. Binding is what lets you run staging commands from anywhere.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Target commands"><pre><code>rune target weather-stats     <span class="c"># slug, path, or &lt;owner&gt;/&lt;name&gt;</span>
-rune target --list            <span class="c"># recent targets, active one marked</span>
-rune target -                 <span class="c"># jump back to the previous target</span>
-rune target                   <span class="c"># show the current binding</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Target commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">target</span> weather-stats     <span class="tok-comment"># slug, path, or &lt;owner&gt;/&lt;name&gt;</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">target</span> <span class="tok-flag">--list</span>            <span class="tok-comment"># recent targets, active one marked</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">target</span> -                 <span class="tok-comment"># jump back to the previous target</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">target</span>                   <span class="tok-comment"># show the current binding</span></code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Stage what you want. Three granularities, all writing into the same <code>.rune</code> manifest. Staging does not install.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Staging commands"><pre><code>rune add --cast core                     <span class="c"># a named selection</span>
-rune add meta                            <span class="c"># a whole domain</span>
-rune add meta/skills/rune                <span class="c"># one fully qualified id</span>
-rune skill add deslop,version-control    <span class="c"># by bare name, comma-separated</span>
-rune agent add TheOpponent
-rune rule add Deslop</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Staging commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">add</span> <span class="tok-flag">--cast</span> core                     <span class="tok-comment"># a named selection</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">add</span> meta                            <span class="tok-comment"># a whole domain</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">add</span> <span class="tok-path">meta/skills/rune</span>                <span class="tok-comment"># one fully qualified id</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">skill</span> add deslop,version-control    <span class="tok-comment"># by bare name, comma-separated</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">agent</span> add TheOpponent
+<span class="tok-cmd">rune</span> <span class="tok-sub">rule</span> add Deslop</code></pre></div>
                         <p class="expect"><b>Expect</b> An ambiguous bare name fails loudly and lists every candidate; retry as <code>&lt;domain&gt;/&lt;name&gt;</code>. Adds are idempotent and rewrite <code>.rune</code> atomically.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Browse before committing to a selection. A bare kind noun lists that collection with staged markers.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Browse commands"><pre><code>rune skill        <span class="c"># every skill the deck offers, staged ones marked</span>
-rune rule
-rune provider     <span class="c"># providers with enabled state, target, plugin</span>
-rune find review  <span class="c"># relevance search across local and watched sources</span>
-rune find review --kind skill</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Browse commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">skill</span>        <span class="tok-comment"># every skill the deck offers, staged ones marked</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">rule</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">provider</span>     <span class="tok-comment"># providers with enabled state, target, plugin</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">find</span> review  <span class="tok-comment"># relevance search across local and watched sources</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">find</span> review <span class="tok-flag">--kind</span> skill</code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Confirm where you are before writing anything. This is the command an agent should run first, and the one that saves you from deploying into the wrong repo.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Context commands"><pre><code>rune context
-rune context --json</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Context commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">context</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">context</span> <span class="tok-flag">--json</span></code></pre></div>
                         <p class="expect"><b>Expect</b> The acting root and role (consumer, deck, module, or plain), the target binding, the manifest selection, per-provider deploy state, active spec changes, and a suggested <code>next:</code> step.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Install. In consumer mode the target defaults to the source, so from inside the project this needs no flags. Preview the pruning first.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Install commands"><pre><code>cd ~/Agents/weather-stats
-rune install --dry-run     <span class="c"># what would be pruned, nothing written</span>
-rune install</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Install commands"><code class="language-sh"><span class="tok-cmd">cd</span> <span class="tok-path">~/Agents/weather-stats</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">install</span> <span class="tok-flag">--dry-run</span>     <span class="tok-comment"># what would be pruned, nothing written</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">install</span></code></pre></div>
                         <p class="expect"><b>Expect</b> <code>.claude/</code>, <code>.codex/</code>, <code>.gemini/</code>, and <code>.opencode/</code> appear, each with a <code>.manifest</code>. Claude skills land flat as <code>.claude/skills/&lt;name&gt;/SKILL.md</code> and load by name.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Verify, then make it a habit. These two are the whole maintenance story.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Verify commands"><pre><code>rune drift --target .     <span class="c"># deployed content still matches source?</span>
-rune doctor --target .    <span class="c"># ok / modified / missing / orphan per file</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Verify commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">drift</span> <span class="tok-flag">--target</span> .     <span class="tok-comment"># deployed content still matches source?</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">doctor</span> <span class="tok-flag">--target</span> .    <span class="tok-comment"># ok / modified / missing / orphan per file</span></code></pre></div>
                     </div></li>
                 </ol>
             </div>
@@ -867,47 +875,47 @@ rune doctor --target .    <span class="c"># ok / modified / missing / orphan per
                 <ol class="steps">
                     <li><div class="step-body">
                         <p>Read your own manifest. This is the committed, reviewable statement of what the project draws.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Manifest example"><pre><code><span class="c"># .rune</span>
-<span class="k">version</span>: 2
-<span class="k">sources</span>:
-    deck:
-        local: ../runedeck/deck
-        <span class="c"># path: runes/science   # optional: scope to one domain</span>
-<span class="k">runes</span>:
-    deck:
-        casts: [core]
-        skills: [meta/skills/rune]
-        agents: []
-        exclude: [meta/skills/noisy-thing]
-<span class="k">dirs</span>:                         <span class="c"># schema 2 only</span>
-    - path: wiki
-      role: wiki
-      required: true</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">manifest example</span><span class="window-lang">yaml</span></div><pre tabindex="0" role="region" aria-label="Manifest example"><code class="language-yaml"><span class="tok-comment"># .rune</span>
+<span class="tok-key">version</span><span class="tok-punct">:</span> <span class="tok-number">2</span>
+<span class="tok-key">sources</span><span class="tok-punct">:</span>
+    <span class="tok-key">deck</span><span class="tok-punct">:</span>
+        <span class="tok-key">local</span><span class="tok-punct">:</span> ../runedeck/deck
+        <span class="tok-comment"># path: runes/science   # optional: scope to one domain</span>
+<span class="tok-key">runes</span><span class="tok-punct">:</span>
+    <span class="tok-key">deck</span><span class="tok-punct">:</span>
+        <span class="tok-key">casts</span><span class="tok-punct">:</span> [core]
+        <span class="tok-key">skills</span><span class="tok-punct">:</span> [meta/skills/rune]
+        <span class="tok-key">agents</span><span class="tok-punct">:</span> []
+        <span class="tok-key">exclude</span><span class="tok-punct">:</span> [meta/skills/noisy-thing]
+<span class="tok-key">dirs</span><span class="tok-punct">:</span>                         <span class="tok-comment"># schema 2 only</span>
+    <span class="tok-punct">-</span> <span class="tok-key">path</span><span class="tok-punct">:</span> wiki
+      <span class="tok-key">role</span><span class="tok-punct">:</span> wiki
+      <span class="tok-key">required</span><span class="tok-punct">:</span> <span class="tok-number">true</span></code></pre></div>
                         <p class="expect"><b>Expect</b> Unknown keys are rejected outright. <code>dirs:</code> requires <code>version: 2</code>, and its paths must be relative; machine-specific absolute paths belong in a gitignored <code>.rune.local</code>.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Look at what was deployed, and at rune's record of it. The manifest is per provider directory.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Deployed tree commands"><pre><code>ls -a .claude
-cat .claude/.manifest
-ls .claude/skills/
-ls .claude/rules/.provenance/</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Deployed tree commands"><code class="language-sh"><span class="tok-cmd">ls</span> <span class="tok-flag">-a</span> .claude
+<span class="tok-cmd">cat</span> <span class="tok-path">.claude/.manifest</span>
+<span class="tok-cmd">ls</span> <span class="tok-path">.claude/skills/</span>
+<span class="tok-cmd">ls</span> <span class="tok-path">.claude/rules/.provenance/</span></code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Trace one file back to its sources. The sidecar names every input that combined to produce it, including which override won.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Provenance commands"><pre><code>rune provenance --target .claude/rules/UseRTK.md
-rune provenance --target .claude                    <span class="c"># scan, grouped by source rune</span>
-rune provenance --target .claude --show-orphans     <span class="c"># files with no record</span>
-rune provenance --target .claude --source-uri https://github.com/someone/skill</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Provenance commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">provenance</span> <span class="tok-flag">--target</span> <span class="tok-path">.claude/rules/UseRTK.md</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">provenance</span> <span class="tok-flag">--target</span> .claude                    <span class="tok-comment"># scan, grouped by source rune</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">provenance</span> <span class="tok-flag">--target</span> .claude <span class="tok-flag">--show-orphans</span>     <span class="tok-comment"># files with no record</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">provenance</span> <span class="tok-flag">--target</span> .claude <span class="tok-flag">--source-uri</span> <span class="tok-string">https://github.com/someone/skill</span></code></pre></div>
                         <p class="expect"><b>Expect</b> Orphans are files rune did not put there. In a shared directory that is normal; in a rune-managed one it means something else is writing.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Get the same information as data. Every inspection command takes <code>--json</code>, which is how an agent or a CI job should read state.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="JSON inspection commands"><pre><code>rune doctor --target . --json
-rune status --json
-rune drift --target . --json</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="JSON inspection commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">doctor</span> <span class="tok-flag">--target</span> . <span class="tok-flag">--json</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">status</span> <span class="tok-flag">--json</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">drift</span> <span class="tok-flag">--target</span> . <span class="tok-flag">--json</span></code></pre></div>
                     </div></li>
                 </ol>
             </div>
@@ -922,37 +930,37 @@ rune drift --target . --json</code></pre></div>
                 <ol class="steps">
                     <li><div class="step-body">
                         <p>Resolve a commit to pin to. Nothing else is accepted: no branches, no tags, no shorthand, no userinfo in the URL, HTTPS only. A fetch or checkout failure is a hard error rather than a fallback.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Resolve commit command"><pre><code>git ls-remote https://github.com/runedeck/deck main</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Resolve commit command"><code class="language-sh"><span class="tok-cmd">git</span> ls-remote <span class="tok-string">https://github.com/runedeck/deck</span> main</code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Stage against the pinned source. The <code>--ref</code> flag takes the full 40-character lowercase hex SHA.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Pinned staging command"><pre><code>rune add meta/skills/rune \
-    --source https://github.com/runedeck/deck \
-    --ref 0123456789abcdef0123456789abcdef01234567</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Pinned staging command"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">add</span> <span class="tok-path">meta/skills/rune</span> <span class="tok-punct">\</span>
+    <span class="tok-flag">--source</span> <span class="tok-string">https://github.com/runedeck/deck</span> <span class="tok-punct">\</span>
+    <span class="tok-flag">--ref</span> 0123456789abcdef0123456789abcdef01234567</code></pre></div>
                         <p class="expect"><b>Expect</b> For a git source, unknown ids and ambiguous names are checked at install rather than at add, and rune prints a note saying so. Local sources resolve eagerly and fail immediately.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Install. The pinned tree is cloned into a content-addressed cache and materialized into a per-SHA worktree, so repeat installs and other projects on the same pin cost nothing.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Install and cache commands"><pre><code>rune install
-ls ~/Library/Caches/rune/git/  <span class="c"># macOS; Linux: ~/.cache/rune/git/; RUNE_GIT_CACHE_DIR overrides both</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Install and cache commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">install</span>
+<span class="tok-cmd">ls</span> <span class="tok-path">~/Library/Caches/rune/git/</span>  <span class="tok-comment"># macOS; Linux: ~/.cache/rune/git/; RUNE_GIT_CACHE_DIR overrides both</span></code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Upgrade deliberately. There is no autoupdate by design: bumping the pin is an edit to a committed file, so it shows up in review like any other change.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Upgrade commands"><pre><code><span class="c"># edit the `ref:` in .rune, then</span>
-rune install --dry-run
-rune install
-git diff .rune</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Upgrade commands"><code class="language-sh"><span class="tok-comment"># edit the `ref:` in .rune, then</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">install</span> <span class="tok-flag">--dry-run</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">install</span>
+<span class="tok-cmd">git</span> diff .rune</code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Keep an eye on sources you do not pin. The watchlist monitors locations so <code>rune find</code> can search them and you can see when something moved.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Watch commands"><pre><code>rune watch add ~/Developer/runedeck/deck
-rune watch git https://github.com/runedeck/deck --ref 0123456789abcdef0123456789abcdef01234567
-rune watch list
-rune watch remove ~/Developer/runedeck/deck</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Watch commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">watch</span> add <span class="tok-path">~/Developer/runedeck/deck</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">watch</span> git <span class="tok-string">https://github.com/runedeck/deck</span> <span class="tok-flag">--ref</span> 0123456789abcdef0123456789abcdef01234567
+<span class="tok-cmd">rune</span> <span class="tok-sub">watch</span> list
+<span class="tok-cmd">rune</span> <span class="tok-sub">watch</span> remove <span class="tok-path">~/Developer/runedeck/deck</span></code></pre></div>
                     </div></li>
                 </ol>
             </div>
@@ -967,47 +975,47 @@ rune watch remove ~/Developer/runedeck/deck</code></pre></div>
                 <ol class="steps">
                     <li><div class="step-body">
                         <p><strong>The rule: never edit a deployed file.</strong> Provider directories are build output. Edit the deck source and reinstall, or add a <code>user/</code> override. Everything below is a demonstration of what the tool does when you break that rule.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Override commands"><pre><code><span class="c"># in the DECK, not the target</span>
-mkdir -p rules/user
-cp rules/UseRTK.md rules/user/UseRTK.md
-$EDITOR rules/user/UseRTK.md</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Override commands"><code class="language-sh"><span class="tok-comment"># in the DECK, not the target</span>
+<span class="tok-cmd">mkdir</span> <span class="tok-flag">-p</span> <span class="tok-path">rules/user</span>
+<span class="tok-cmd">cp</span> <span class="tok-path">rules/UseRTK.md</span> <span class="tok-path">rules/user/UseRTK.md</span>
+$EDITOR <span class="tok-path">rules/user/UseRTK.md</span></code></pre></div>
                         <p class="expect"><b>Expect</b> <code>user/</code> is git-ignored and wins over the base file at assembly. A file that exists <em>only</em> in <code>user/</code> still deploys, flat, alongside the rest.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Reinstall and confirm the override took, by reading the provenance rather than trusting the output.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Reinstall and provenance commands"><pre><code>rune install
-rune provenance --target .claude/rules/UseRTK.md</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Reinstall and provenance commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">install</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">provenance</span> <span class="tok-flag">--target</span> <span class="tok-path">.claude/rules/UseRTK.md</span></code></pre></div>
                         <p class="expect"><b>Expect</b> <code>resolvedDependencies</code> lists both the base file and the <code>user/</code> file, so the sidecar records not just the result but the resolution.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Now damage the deployment three ways and see each state reported distinctly.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Damage commands"><pre><code>echo "hand edit" &gt;&gt; .claude/rules/UseRTK.md   <span class="c"># → modified</span>
-rm .claude/rules/SomeOther.md                 <span class="c"># → missing</span>
-touch .claude/rules/StrayFile.md              <span class="c"># → orphan</span>
-rune doctor --target .</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Damage commands"><code class="language-sh"><span class="tok-cmd">echo</span> <span class="tok-string">"hand edit"</span> <span class="tok-punct">&gt;</span><span class="tok-punct">&gt;</span> <span class="tok-path">.claude/rules/UseRTK.md</span>   <span class="tok-comment"># → modified</span>
+<span class="tok-cmd">rm</span> <span class="tok-path">.claude/rules/SomeOther.md</span>                 <span class="tok-comment"># → missing</span>
+<span class="tok-cmd">touch</span> <span class="tok-path">.claude/rules/StrayFile.md</span>              <span class="tok-comment"># → orphan</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">doctor</span> <span class="tok-flag">--target</span> .</code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Repair conservatively. This restores what is missing and quarantines what is unaccounted for, and it will not touch your hand edit.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Repair commands"><pre><code>rune doctor --target . --repair
-rune doctor --target . --verify    <span class="c"># exits non-zero if anything is broken: use in CI</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Repair commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">doctor</span> <span class="tok-flag">--target</span> . <span class="tok-flag">--repair</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">doctor</span> <span class="tok-flag">--target</span> . <span class="tok-flag">--verify</span>    <span class="tok-comment"># exits non-zero if anything is broken: use in CI</span></code></pre></div>
                         <p class="expect"><b>Expect</b> The missing file returns, the stray is quarantined, and the modified file stays modified. Overwriting a human edit takes a separate deliberate command.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Decide what to do about the edit. Either promote it into the source as a <code>user/</code> override, or discard it.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Force install command"><pre><code>rune install --force        <span class="c"># overwrite user-modified files</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Force install command"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">install</span> <span class="tok-flag">--force</span>        <span class="tok-comment"># overwrite user-modified files</span></code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Understand pruning and recovery. Removing a rune from your selection and reinstalling prunes it, but pruned files are quarantined rather than deleted.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Prune and clean commands"><pre><code>rune install --dry-run      <span class="c"># see the prune list first</span>
-rune install
-ls .trash/                  <span class="c"># quarantined by UTC timestamp</span>
-rune install --no-prune     <span class="c"># leave stale files alone</span>
-rune clean                  <span class="c"># remove files from previous installs</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Prune and clean commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">install</span> <span class="tok-flag">--dry-run</span>      <span class="tok-comment"># see the prune list first</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">install</span>
+<span class="tok-cmd">ls</span> <span class="tok-path">.trash/</span>                  <span class="tok-comment"># quarantined by UTC timestamp</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">install</span> <span class="tok-flag">--no-prune</span>     <span class="tok-comment"># leave stale files alone</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">clean</span>                  <span class="tok-comment"># remove files from previous installs</span></code></pre></div>
                         <p class="expect"><b>Expect</b> <code>--only &lt;prefix&gt;</code> deploys a subset and implies <code>--no-prune</code>, because a partial deploy has no business deciding what is stale.</p>
                     </div></li>
                 </ol>
@@ -1028,22 +1036,22 @@ rune clean                  <span class="c"># remove files from previous install
                 <ol class="steps">
                     <li><div class="step-body">
                         <p>Scaffold a module. This is a different scaffold from the project one, reached through <code>--module</code>, and it conflicts with the language and purpose flags.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Module scaffold commands"><pre><code>rune init --module ~/Developer/my-deck-domain
-cd ~/Developer/my-deck-domain
-cat module.yaml</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Module scaffold commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">init</span> <span class="tok-flag">--module</span> <span class="tok-path">~/Developer/my-deck-domain</span>
+<span class="tok-cmd">cd</span> <span class="tok-path">~/Developer/my-deck-domain</span>
+<span class="tok-cmd">cat</span> module.yaml</code></pre></div>
                         <p class="expect"><b>Expect</b> <code>module.yaml</code>, <code>defaults.yaml</code>, and the kind directories. Inside a full deck, a domain is just a directory under <code>runes/</code> with a <code>module.yaml</code> whose <code>name</code> equals the directory name. There is no registry to edit.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Write a skill. The name must be kebab-case and must equal its directory, matching what the loader enforces at runtime.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Skill file example"><pre><code><span class="c"># skills/weather-lookup/SKILL.md</span>
----
-<span class="k">name</span>: weather-lookup
-<span class="k">description</span>: "Fetch and summarize station observations. USE WHEN weather, forecast, station data."
-<span class="k">version</span>: 0.1.0
----
+                        <div class="window"><div class="window-bar"><span class="window-title">skill file example</span><span class="window-lang">md</span></div><pre tabindex="0" role="region" aria-label="Skill file example"><code class="language-md"><span class="tok-heading"># skills/weather-lookup/SKILL.md</span>
+<span class="tok-punct">---</span>
+<span class="tok-key">name</span>: weather-lookup
+<span class="tok-key">description</span>: "Fetch and summarize station observations. USE WHEN weather, forecast, station data."
+<span class="tok-key">version</span>: 0.1.0
+<span class="tok-punct">---</span>
 
-<span class="c"># weather-lookup</span>
+<span class="tok-heading"># weather-lookup</span>
 
 Body long enough to actually instruct the model...</code></pre></div>
                         <p class="expect"><b>Expect</b> Validation rejects a PascalCase skill name at author time rather than letting it fail at load. Warnings also cover a name over 64 characters, a description over 1024, reserved words in names, angle brackets in frontmatter, a description with no trigger phrase, and a body too short to instruct.</p>
@@ -1051,23 +1059,23 @@ Body long enough to actually instruct the model...</code></pre></div>
 
                     <li><div class="step-body">
                         <p>Validate constantly. The default run is in-process and fast; the scanning run is slow and belongs in hooks.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Validate commands"><pre><code>rune validate                    <span class="c"># schemas, structure, mdschema, manifest drift</span>
-rune validate --scan             <span class="c"># + gitleaks and semgrep, for commit and push hooks</span>
-rune validate --source ../deck   <span class="c"># whole deck: every domain, one aggregate report</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Validate commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">validate</span>                    <span class="tok-comment"># schemas, structure, mdschema, manifest drift</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">validate</span> <span class="tok-flag">--scan</span>             <span class="tok-comment"># + gitleaks and semgrep, for commit and push hooks</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">validate</span> <span class="tok-flag">--source</span> <span class="tok-path">../deck</span>   <span class="tok-comment"># whole deck: every domain, one aggregate report</span></code></pre></div>
                         <p class="expect"><b>Expect</b> Validate refuses a root carrying neither <code>deck.yaml</code> nor <code>module.yaml</code> unless you pass <code>--force</code>, so a stray run cannot walk an unrelated directory. At deck level it also fails on cross-domain deploy-path collisions.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Survey the whole deck at a glance, in the terminal or the browser. The dashboard is read-only and loopback-bound by design.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Survey commands"><pre><code>rune status --source ~/Developer/runedeck/deck
-rune tui --source ~/Developer/runedeck/deck
-rune dashboard --source ~/Developer/runedeck/deck   <span class="c"># port 40000, falls back to 40001</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Survey commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">status</span> <span class="tok-flag">--source</span> <span class="tok-path">~/Developer/runedeck/deck</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">tui</span> <span class="tok-flag">--source</span> <span class="tok-path">~/Developer/runedeck/deck</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">dashboard</span> <span class="tok-flag">--source</span> <span class="tok-path">~/Developer/runedeck/deck</span>   <span class="tok-comment"># port 40000, falls back to 40001</span></code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Package a domain for distribution. Against a deck root the domain argument is required, because a deck holds many.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Release commands"><pre><code>rune release my-domain --source ~/Developer/runedeck/deck
-rune release --format cowork      <span class="c"># the assembled claude plugin tree as an upload zip</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Release commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">release</span> my-domain <span class="tok-flag">--source</span> <span class="tok-path">~/Developer/runedeck/deck</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">release</span> <span class="tok-flag">--format</span> cowork      <span class="tok-comment"># the assembled claude plugin tree as an upload zip</span></code></pre></div>
                         <p class="expect"><b>Expect</b> Tarballs include <code>.provenance/</code> and <code>.manifest</code>, so an extracted tarball can be verified without re-running assembly.</p>
                     </div></li>
                 </ol>
@@ -1083,31 +1091,31 @@ rune release --format cowork      <span class="c"># the assembled claude plugin 
                 <ol class="steps">
                     <li><div class="step-body">
                         <p>Plan the import before writing anything. Always start here: it prints the fetch, the placement, and the sidecar without touching disk.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Import preview command"><pre><code>rune import https://example.com/some/SKILL.md \
-    --module . --name WeatherLookup --dry-run</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Import preview command"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">import</span> <span class="tok-string">https://example.com/some/SKILL.md</span> <span class="tok-punct">\</span>
+    <span class="tok-flag">--module</span> . <span class="tok-flag">--name</span> WeatherLookup <span class="tok-flag">--dry-run</span></code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Import a single file, or a whole local tree. Tree import aligns <code>SKILL.md</code> to the target name and copies every companion byte-for-byte: markdown references, worker prompts, scripts, binary assets.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Import commands"><pre><code>rune import https://example.com/some/SKILL.md --module . --name WeatherLookup
-rune import ~/Downloads/some-skill-dir --module . --name WeatherLookup \
-    --source-url https://github.com/someone/their-repo</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Import commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">import</span> <span class="tok-string">https://example.com/some/SKILL.md</span> <span class="tok-flag">--module</span> . <span class="tok-flag">--name</span> WeatherLookup
+<span class="tok-cmd">rune</span> <span class="tok-sub">import</span> <span class="tok-path">~/Downloads/some-skill-dir</span> <span class="tok-flag">--module</span> . <span class="tok-flag">--name</span> WeatherLookup <span class="tok-punct">\</span>
+    <span class="tok-flag">--source-url</span> <span class="tok-string">https://github.com/someone/their-repo</span></code></pre></div>
                         <p class="expect"><b>Expect</b> Every imported file gets its own regenerated sidecar. The upstream's own <code>.provenance/</code> directories are ignored rather than copied. <code>--source-url</code> is how a local checkout still records where it came from.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Import a companion file rather than a skill, or a different kind entirely.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Companion import commands"><pre><code>rune import https://example.com/reference.md --module . \
-    --name WeatherLookup --companion Reference.md
-rune import https://example.com/agent.md --module . --kind agent</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Companion import commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">import</span> <span class="tok-string">https://example.com/reference.md</span> <span class="tok-flag">--module</span> . <span class="tok-punct">\</span>
+    <span class="tok-flag">--name</span> WeatherLookup <span class="tok-flag">--companion</span> Reference.md
+<span class="tok-cmd">rune</span> <span class="tok-sub">import</span> <span class="tok-string">https://example.com/agent.md</span> <span class="tok-flag">--module</span> . <span class="tok-flag">--kind</span> agent</code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Compare against upstream later. Drift separates frontmatter from body and reports which keys changed, so expected per-project differences can be suppressed instead of drowning the signal.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Upstream drift commands"><pre><code>rune drift --upstream ../their-checkout
-rune drift --upstream ../their-checkout --ignore project,author
-rune drift --upstream ../their-checkout --ignore body   <span class="c"># frontmatter only</span>
-rune drift --upstream ../their-checkout --all           <span class="c"># show unchanged too</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Upstream drift commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">drift</span> <span class="tok-flag">--upstream</span> <span class="tok-path">../their-checkout</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">drift</span> <span class="tok-flag">--upstream</span> <span class="tok-path">../their-checkout</span> <span class="tok-flag">--ignore</span> project,author
+<span class="tok-cmd">rune</span> <span class="tok-sub">drift</span> <span class="tok-flag">--upstream</span> <span class="tok-path">../their-checkout</span> <span class="tok-flag">--ignore</span> body   <span class="tok-comment"># frontmatter only</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">drift</span> <span class="tok-flag">--upstream</span> <span class="tok-path">../their-checkout</span> <span class="tok-flag">--all</span>           <span class="tok-comment"># show unchanged too</span></code></pre></div>
                         <p class="expect"><b>Expect</b> By default only drifted entries are listed, with identical ones counted. Deliberately ignored drift still shows, marked as expected, so suppression never becomes invisible.</p>
                     </div></li>
                 </ol>
@@ -1123,48 +1131,48 @@ rune drift --upstream ../their-checkout --all           <span class="c"># show u
                 <ol class="steps">
                     <li><div class="step-body">
                         <p>Lay out the qualifiers. Subdirectories are organizational and flatten at assembly, most specific winning.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Qualifier layout example"><pre><code>rules/UseRTK.md                       <span class="c"># base, lowest precedence</span>
-rules/gemini/UseRTK.md                <span class="c"># provider variant</span>
-rules/claude/claude-opus-4/UseRTK.md  <span class="c"># provider + model variant</span>
-rules/user/UseRTK.md                  <span class="c"># yours, highest precedence</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">qualifier layout example</span><span class="window-lang">text</span></div><pre tabindex="0" role="region" aria-label="Qualifier layout example"><code class="language-text">rules/UseRTK.md                       # base, lowest precedence
+rules/gemini/UseRTK.md                # provider variant
+rules/claude/claude-opus-4/UseRTK.md  # provider + model variant
+rules/user/UseRTK.md                  # yours, highest precedence</code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Assemble without deploying, then read the build tree. This is the fastest way to understand what a transform actually does.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Assemble commands"><pre><code>rune assemble
-find build -type f | head -40
-diff rules/UseRTK.md build/claude/rules/UseRTK.md    <span class="c"># frontmatter and ref links gone</span>
-cat build/codex/agents/*.toml                        <span class="c"># markdown agent converted</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Assemble commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">assemble</span>
+<span class="tok-cmd">find</span> build <span class="tok-flag">-type</span> f <span class="tok-punct">|</span> <span class="tok-cmd">head</span> -40
+<span class="tok-cmd">diff</span> <span class="tok-path">rules/UseRTK.md</span> <span class="tok-path">build/claude/rules/UseRTK.md</span>    <span class="tok-comment"># frontmatter and ref links gone</span>
+<span class="tok-cmd">cat</span> <span class="tok-path">build/codex/agents/*.toml</span>                        <span class="tok-comment"># markdown agent converted</span></code></pre></div>
                         <p class="expect"><b>Expect</b> <code>build/</code> is transient and wiped on every assemble. Never put anything there you want to keep.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Select a model variant explicitly, overriding each provider's configured default.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Model variant commands"><pre><code>rune assemble --model claude-opus-4
-rune install --model claude-opus-4</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Model variant commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">assemble</span> <span class="tok-flag">--model</span> claude-opus-4
+<span class="tok-cmd">rune</span> <span class="tok-sub">install</span> <span class="tok-flag">--model</span> claude-opus-4</code></pre></div>
                         <p class="expect"><b>Expect</b> The id must match <code>config/models.yaml</code> exactly, and it is ignored for providers that have no such variant.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Narrow the deployment. Provider selection is repeatable, and the target is a base directory that each provider extends.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Provider selection commands"><pre><code>rune install --target ~/project --provider opencode
-rune install --target ~/project --provider claude --provider codex
-rune install --target ~ --only rules/          <span class="c"># subset; implies --no-prune</span>
-rune deploy --target ~/project                 <span class="c"># from an existing build/, no reassembly</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Provider selection commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">install</span> <span class="tok-flag">--target</span> <span class="tok-path">~/project</span> <span class="tok-flag">--provider</span> opencode
+<span class="tok-cmd">rune</span> <span class="tok-sub">install</span> <span class="tok-flag">--target</span> <span class="tok-path">~/project</span> <span class="tok-flag">--provider</span> claude <span class="tok-flag">--provider</span> codex
+<span class="tok-cmd">rune</span> <span class="tok-sub">install</span> <span class="tok-flag">--target</span> ~ <span class="tok-flag">--only</span> <span class="tok-path">rules/</span>          <span class="tok-comment"># subset; implies --no-prune</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">deploy</span> <span class="tok-flag">--target</span> <span class="tok-path">~/project</span>                 <span class="tok-comment"># from an existing build/, no reassembly</span></code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Change the default provider set for a source. This writes into the local gitignored config rather than the committed defaults.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Provider commands"><pre><code>rune provider                       <span class="c"># name, enabled, target, plugin</span>
-rune provider enable agentskills    <span class="c"># opt-in .agents layout</span>
-rune provider disable gemini</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Provider commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">provider</span>                       <span class="tok-comment"># name, enabled, target, plugin</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">provider</span> enable agentskills    <span class="tok-comment"># opt-in .agents layout</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">provider</span> disable gemini</code></pre></div>
                         <p class="expect"><b>Expect</b> A disabled provider is still reachable with an explicit <code>--provider</code>, so disabling changes the default set rather than removing the capability.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>When you want files placed with no transformation at all, use copy. It has no manifest tracking, which means no drift detection and no pruning: a deliberate trade.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Copy commands"><pre><code>rune copy --source ./my-domain --target ~/somewhere
-rune copy --source ./my-domain --target ~/somewhere --skip-provenance</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Copy commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">copy</span> <span class="tok-flag">--source</span> <span class="tok-path">./my-domain</span> <span class="tok-flag">--target</span> <span class="tok-path">~/somewhere</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">copy</span> <span class="tok-flag">--source</span> <span class="tok-path">./my-domain</span> <span class="tok-flag">--target</span> <span class="tok-path">~/somewhere</span> <span class="tok-flag">--skip-provenance</span></code></pre></div>
                     </div></li>
                 </ol>
             </div>
@@ -1188,57 +1196,57 @@ rune copy --source ./my-domain --target ~/somewhere --skip-provenance</code></pr
 
                     <li><div class="step-body">
                         <p>Propose. The change id is stable and kebab-case; capabilities are repeatable and default to the change id.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Propose commands"><pre><code>rune spec propose improve-discovery --capability discovery
-rune spec propose wide-change --capability discovery --capability search --design</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Propose commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">spec</span> propose improve-discovery <span class="tok-flag">--capability</span> discovery
+<span class="tok-cmd">rune</span> <span class="tok-sub">spec</span> propose wide-change <span class="tok-flag">--capability</span> discovery <span class="tok-flag">--capability</span> search <span class="tok-flag">--design</span></code></pre></div>
                         <p class="expect"><b>Expect</b> <code>docs/changes/improve-discovery/</code> with <code>proposal.md</code>, a delta spec per capability under <code>specs/</code>, and <code>tasks.md</code>. <code>--design</code> adds <code>design.md</code>, which later shows up in both <code>show</code> and <code>context</code>.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Fill in the delta. Requirements are normative, scenarios are executable-shaped, and the change spec uses explicit operation headings.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Delta spec example"><pre><code><span class="c">## ADDED Requirements</span>
+                        <div class="window"><div class="window-bar"><span class="window-title">delta spec example</span><span class="window-lang">md</span></div><pre tabindex="0" role="region" aria-label="Delta spec example"><code class="language-md"><span class="tok-heading">## ADDED Requirements</span>
 
-<span class="c">### Requirement: Ranked Discovery</span>
+<span class="tok-heading">### Requirement: Ranked Discovery</span>
 
 The system SHALL rank discovery results by name, then trigger text,
 then description.
 
-<span class="c">#### Scenario: Exact name match</span>
+<span class="tok-heading">#### Scenario: Exact name match</span>
 
-- **WHEN** a query exactly matches a rune name
-- **THEN** that rune sorts first</code></pre></div>
+<span class="tok-punct">-</span> <span class="tok-strong">**WHEN**</span> a query exactly matches a rune name
+<span class="tok-punct">-</span> <span class="tok-strong">**THEN**</span> that rune sorts first</code></pre></div>
                         <p class="expect"><b>Expect</b> Link the relevant ADR from <code>proposal.md</code>. ADRs stay canonical for <em>why</em>; a design cites one rather than repeating it. Where a scenario is already enforced by an executable check, cite the check instead of restating it in prose.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Survey the tree, then hand the work to an agent. <code>context</code> is the apply entry point: a single work order with unchecked tasks highlighted.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Spec survey commands"><pre><code>rune spec list                      <span class="c"># active changes and task completion</span>
-rune spec list --sort progress      <span class="c"># least complete first</span>
-rune spec list --specs              <span class="c"># canonical specs with requirement counts</span>
-rune spec show improve-discovery
-rune spec context improve-discovery
-rune spec context improve-discovery --json</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Spec survey commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">spec</span> list                      <span class="tok-comment"># active changes and task completion</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">spec</span> list <span class="tok-flag">--sort</span> progress      <span class="tok-comment"># least complete first</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">spec</span> list <span class="tok-flag">--specs</span>              <span class="tok-comment"># canonical specs with requirement counts</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">spec</span> show improve-discovery
+<span class="tok-cmd">rune</span> <span class="tok-sub">spec</span> context improve-discovery
+<span class="tok-cmd">rune</span> <span class="tok-sub">spec</span> context improve-discovery <span class="tok-flag">--json</span></code></pre></div>
                         <p class="expect"><b>Expect</b> If a name is both a change and a capability, <code>show</code> disambiguates by listing both forms.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Check the tree's health as work proceeds. This exits non-zero on a broken change, so it belongs in CI.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Spec doctor command"><pre><code>rune spec doctor</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Spec doctor command"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">spec</span> doctor</code></pre></div>
                         <p class="expect"><b>Expect</b> A change missing its proposal or delta is an error. An empty checklist, or a complete-but-unarchived change, is a warning. Otherwise it reports the tree healthy.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Archive. Normal archive merges the delta into current truth and refuses to run while tasks remain unchecked. Work that will not ship must still end explicitly.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Archive commands"><pre><code>rune validate
-rune spec archive improve-discovery
-rune spec archive improve-discovery -y          <span class="c"># override unchecked tasks, with a warning</span>
-rune spec archive dead-end --abandon            <span class="c"># no merge; stamps status: abandoned</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Archive commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">validate</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">spec</span> archive improve-discovery
+<span class="tok-cmd">rune</span> <span class="tok-sub">spec</span> archive improve-discovery <span class="tok-flag">-y</span>          <span class="tok-comment"># override unchecked tasks, with a warning</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">spec</span> archive dead-end <span class="tok-flag">--abandon</span>            <span class="tok-comment"># no merge; stamps status: abandoned</span></code></pre></div>
                         <p class="expect"><b>Expect</b> Both paths move the change into the dated archive. Abandoning performs no spec merge at all.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Interoperate with OpenSpec tooling if you need to. Conversion moves the layout without rewriting artifact bodies.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="OpenSpec interop commands"><pre><code>rune spec export --openspec     <span class="c"># write openspec/ from the native docs root</span>
-rune spec import --openspec     <span class="c"># bring an openspec/ tree back in</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="OpenSpec interop commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">spec</span> export <span class="tok-flag">--openspec</span>     <span class="tok-comment"># write openspec/ from the native docs root</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">spec</span> import <span class="tok-flag">--openspec</span>     <span class="tok-comment"># bring an openspec/ tree back in</span></code></pre></div>
                     </div></li>
                 </ol>
             </div>
@@ -1253,38 +1261,38 @@ rune spec import --openspec     <span class="c"># bring an openspec/ tree back i
                 <ol class="steps">
                     <li><div class="step-body">
                         <p>Write a decision record. Numbering is per prefix and drawn from a configured set, so <code>CLI-</code> and <code>ARCH-</code> keep independent sequences.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Decision record commands"><pre><code>rune adr new "Launch Profile Composition" --prefix CLI
-rune adr list      <span class="c"># every record with status</span>
-rune adr index     <span class="c"># regenerate the decisions index table</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Decision record commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">adr</span> new <span class="tok-string">"Launch Profile Composition"</span> <span class="tok-flag">--prefix</span> CLI
+<span class="tok-cmd">rune</span> <span class="tok-sub">adr</span> list      <span class="tok-comment"># every record with status</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">adr</span> index     <span class="tok-comment"># regenerate the decisions index table</span></code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Retire a decision properly. Superseding flips the old record's status and cross-links the replacement in both directions, which is what makes the trail followable years later.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Supersede command"><pre><code>rune adr supersede CLI-0018 CLI-0021</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Supersede command"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">adr</span> supersede CLI-0018 CLI-0021</code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Check the docs tree. This catches broken internal links, unresolved wikilinks, and orphan pages, and it knows to exempt the trees other commands manage.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Docs check commands"><pre><code>rune docs check
-rune docs dev      <span class="c"># local preview, shells out to `mint dev` when docs.json exists</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Docs check commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">docs</span> check
+<span class="tok-cmd">rune</span> <span class="tok-sub">docs</span> dev      <span class="tok-comment"># local preview, shells out to `mint dev` when docs.json exists</span></code></pre></div>
                         <p class="expect"><b>Expect</b> <code>changes/</code> and <code>specs/</code> belong to <code>rune spec</code>, <code>decisions/</code> to <code>rune adr</code>. Their members are reached through tooling, not page links, so they are not reported as orphans.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Track tasks in plain todo.txt syntax at the repo root, with priorities, projects, contexts, and due dates.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Todo commands"><pre><code>rune todo add "(A) fix the discovery ranking +rune @cli due:2026-08-01"
-rune todo ls
-rune todo ls +rune        <span class="c"># by project</span>
-rune todo ls @cli         <span class="c"># by context</span>
-rune todo ls "(A)"        <span class="c"># by priority</span>
-rune todo do 3            <span class="c"># complete by 1-based list position</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Todo commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">todo</span> add <span class="tok-string">"(A) fix the discovery ranking +rune @cli due:2026-08-01"</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">todo</span> ls
+<span class="tok-cmd">rune</span> <span class="tok-sub">todo</span> ls +rune        <span class="tok-comment"># by project</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">todo</span> ls @cli         <span class="tok-comment"># by context</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">todo</span> ls <span class="tok-string">"(A)"</span>        <span class="tok-comment"># by priority</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">todo</span> do 3            <span class="tok-comment"># complete by 1-based list position</span></code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Move tasks between the repo and a notes vault. The transform runs both directions through one item model that preserves unknown extensions.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Todo transfer commands"><pre><code>rune todo obsidian &gt; ~/vault/Inbox/rune.md   <span class="c"># emit Obsidian Tasks markdown</span>
-rune todo import ~/vault/Inbox/rune.md       <span class="c"># pull `- [ ]` lines back in</span>
-rune todo --all                              <span class="c"># aggregate across `dirs:` members</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Todo transfer commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">todo</span> obsidian <span class="tok-punct">&gt;</span> <span class="tok-path">~/vault/Inbox/rune.md</span>   <span class="tok-comment"># emit Obsidian Tasks markdown</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">todo</span> import <span class="tok-path">~/vault/Inbox/rune.md</span>       <span class="tok-comment"># pull `- [ ]` lines back in</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">todo</span> <span class="tok-flag">--all</span>                              <span class="tok-comment"># aggregate across `dirs:` members</span></code></pre></div>
                         <p class="expect"><b>Expect</b> <code>--all</code> needs a schema 2 <code>.rune</code> with a <code>dirs:</code> section. A missing required member is an error; a missing optional one is noted and skipped.</p>
                     </div></li>
                 </ol>
@@ -1300,14 +1308,14 @@ rune todo --all                              <span class="c"># aggregate across 
                 <ol class="steps">
                     <li><div class="step-body">
                         <p>Open it. From a target it shows your deployment; with an explicit source it shows the deck. <code>?</code> opens the keymap, which is the real documentation.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="TUI launch commands"><pre><code>rune tui
-rune tui --source ~/Developer/runedeck/deck
-rune tui --edit     <span class="c"># straight into the consumer checkbox editor</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="TUI launch commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">tui</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">tui</span> <span class="tok-flag">--source</span> <span class="tok-path">~/Developer/runedeck/deck</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">tui</span> <span class="tok-flag">--edit</span>     <span class="tok-comment"># straight into the consumer checkbox editor</span></code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Navigate. Miller columns move deck, then kind, then rune; the code view is vim-shaped.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Navigation keys"><pre><code>/          filter within the current pane
+                        <div class="window"><div class="window-bar"><span class="window-title">navigation keys</span><span class="window-lang">text</span></div><pre tabindex="0" role="region" aria-label="Navigation keys"><code class="language-text">/          filter within the current pane
 !          show problems only
 j k        move; 12j jumps twelve (Esc cancels a count)
 gg G zz    top, bottom, center
@@ -1318,7 +1326,7 @@ V          visual selection</code></pre></div>
 
                     <li><div class="step-body">
                         <p>Comment and edit. Comments persist to <code>.rune-comments.yaml</code> at the target root as local working state, which new scaffolds already ignore.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Comment and edit keys"><pre><code>c          open the comment box (Enter saves, Tab cycles the kind)
+                        <div class="window"><div class="window-bar"><span class="window-title">comment and edit keys</span><span class="window-lang">text</span></div><pre tabindex="0" role="region" aria-label="Comment and edit keys"><code class="language-text">c          open the comment box (Enter saves, Tab cycles the kind)
 e          edit in the built-in editor
 E          hand off to $EDITOR
 o          create a user/ override for this rune
@@ -1327,16 +1335,16 @@ y          copy the rendered review to the clipboard</code></pre></div>
 
                     <li><div class="step-body">
                         <p>Export what you wrote. Markdown is the agent-ready form and carries the source lines each comment refers to.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Review export commands"><pre><code>rune review list
-rune review export --format markdown
-rune review export --target ~/Agents/weather-stats</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Review export commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">review</span> list
+<span class="tok-cmd">rune</span> <span class="tok-sub">review</span> export <span class="tok-flag">--format</span> markdown
+<span class="tok-cmd">rune</span> <span class="tok-sub">review</span> export <span class="tok-flag">--target</span> <span class="tok-path">~/Agents/weather-stats</span></code></pre></div>
                         <p class="expect"><b>Expect</b> Without <code>--target</code>, both commands check the current directory first and fall back to the bound target.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Inspect the TUI headlessly, which is how you script it or debug a layout without a terminal.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Snapshot commands"><pre><code>rune tui --snapshot --width 120 --height 40
-rune tui --snapshot --keys "j j &lt;Enter&gt;" --drill 2 --tab provenance</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Snapshot commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">tui</span> <span class="tok-flag">--snapshot</span> <span class="tok-flag">--width</span> 120 <span class="tok-flag">--height</span> 40
+<span class="tok-cmd">rune</span> <span class="tok-sub">tui</span> <span class="tok-flag">--snapshot</span> <span class="tok-flag">--keys</span> <span class="tok-string">"j j &lt;Enter&gt;"</span> <span class="tok-flag">--drill</span> 2 <span class="tok-flag">--tab</span> provenance</code></pre></div>
                     </div></li>
                 </ol>
             </div>
@@ -1351,47 +1359,47 @@ rune tui --snapshot --keys "j j &lt;Enter&gt;" --drill 2 --tab provenance</code>
                 <ol class="steps">
                     <li><div class="step-body">
                         <p>See what is available. A bare invocation lists known tools with their install state and any profiles you have defined.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Launch list command"><pre><code>rune launch</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Launch list command"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">launch</span></code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Define a profile in the user config. Secrets are references, never values: an unset reference is a hard error rather than a silent empty string.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Launch profile example"><pre><code><span class="c"># ~/.config/rune/config.yaml</span>
-<span class="k">launch</span>:
-    profiles:
-        claude:
-            sol:
-                env:
-                    ANTHROPIC_BASE_URL: http://localhost:4000
-                    ANTHROPIC_MODEL: gpt-5.6-sol
-                    ANTHROPIC_API_KEY: { from_env: LITELLM_MASTER_KEY }
-                args: []
-                with: []
-        codex:
-            deep:
-                args: ["-m", "gpt-5.6-sol", "-c", "model_reasoning_effort=xhigh"]</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">launch profile example</span><span class="window-lang">yaml</span></div><pre tabindex="0" role="region" aria-label="Launch profile example"><code class="language-yaml"><span class="tok-comment"># ~/.config/rune/config.yaml</span>
+<span class="tok-key">launch</span><span class="tok-punct">:</span>
+    <span class="tok-key">profiles</span><span class="tok-punct">:</span>
+        <span class="tok-key">claude</span><span class="tok-punct">:</span>
+            <span class="tok-key">sol</span><span class="tok-punct">:</span>
+                <span class="tok-key">env</span><span class="tok-punct">:</span>
+                    <span class="tok-key">ANTHROPIC_BASE_URL</span><span class="tok-punct">:</span> <span class="tok-string">http://localhost:4000</span>
+                    <span class="tok-key">ANTHROPIC_MODEL</span><span class="tok-punct">:</span> gpt-5.6-sol
+                    <span class="tok-key">ANTHROPIC_API_KEY</span><span class="tok-punct">:</span> { from_env<span class="tok-punct">:</span> LITELLM_MASTER_KEY }
+                <span class="tok-key">args</span><span class="tok-punct">:</span> []
+                <span class="tok-key">with</span><span class="tok-punct">:</span> []
+        <span class="tok-key">codex</span><span class="tok-punct">:</span>
+            <span class="tok-key">deep</span><span class="tok-punct">:</span>
+                <span class="tok-key">args</span><span class="tok-punct">:</span> [<span class="tok-string">"-m"</span>, <span class="tok-string">"gpt-5.6-sol"</span>, <span class="tok-string">"-c"</span>, <span class="tok-string">"model_reasoning_effort=xhigh"</span>]</code></pre></div>
                         <p class="expect"><b>Expect</b> Profiles resolve from the user config only. Repo-level definitions are deliberately excluded so an untrusted repository cannot redirect your credentials.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Always dry-run first. This prints the resolved plan and the final argv, with sensitive values redacted, and spawns nothing.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Launch preview commands"><pre><code>rune launch claude@sol --dry-run
-rune launch claude@sol --dry-run --json</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Launch preview commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">launch</span> claude@sol <span class="tok-flag">--dry-run</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">launch</span> claude@sol <span class="tok-flag">--dry-run</span> <span class="tok-flag">--json</span></code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Compose middleware. Order is explicit and deterministic; a conflicting key warns and the later value wins. <code>--tmux</code> is appended last so it encloses everything before it.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Middleware commands"><pre><code>rune launch claude --with otel,presidio
-rune launch claude --with docker --tmux=work
-rune launch claude --direct                  <span class="c"># clear the configured chain</span>
-rune launch claude -- --resume               <span class="c"># args after -- go to the tool</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Middleware commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">launch</span> claude <span class="tok-flag">--with</span> otel,presidio
+<span class="tok-cmd">rune</span> <span class="tok-sub">launch</span> claude <span class="tok-flag">--with</span> docker <span class="tok-flag">--tmux</span>=work
+<span class="tok-cmd">rune</span> <span class="tok-sub">launch</span> claude <span class="tok-flag">--direct</span>                  <span class="tok-comment"># clear the configured chain</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">launch</span> claude -- <span class="tok-flag">--resume</span>               <span class="tok-comment"># args after -- go to the tool</span></code></pre></div>
                         <p class="expect"><b>Expect</b> Built-ins cover <code>pxpipe</code>, <code>otel</code>, <code>presidio</code>, <code>squid</code>, <code>docker</code>, and <code>tmux</code>. An unknown name <code>foo</code> resolves to an executable <code>rune-launch-mw-foo</code>, which receives the plan as JSON on stdin and returns a JSON patch on stdout.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Two conveniences worth knowing: for ollama, a profile name with no matching profile is treated as a model, and any unrecognized verb falls through to an external executable, git-style.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Launch fallback commands"><pre><code>rune launch ollama@llama3     <span class="c"># dispatches `ollama run llama3`</span>
-rune mycommand --flag         <span class="c"># runs rune-mycommand if it is on PATH</span></code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Launch fallback commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">launch</span> ollama@llama3     <span class="tok-comment"># dispatches `ollama run llama3`</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">mycommand</span> <span class="tok-flag">--flag</span>         <span class="tok-comment"># runs rune-mycommand if it is on PATH</span></code></pre></div>
                     </div></li>
                 </ol>
             </div>
@@ -1406,20 +1414,20 @@ rune mycommand --flag         <span class="c"># runs rune-mycommand if it is on 
                 <ol class="steps">
                     <li><div class="step-body">
                         <p>Declare the script in the skill's frontmatter, next to <code>SKILL.md</code>.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Exec frontmatter example"><pre><code><span class="c"># skills/weather-lookup/SKILL.md</span>
----
-<span class="k">name</span>: weather-lookup
-<span class="k">description</span>: "Fetch station observations. USE WHEN weather, station data."
-<span class="k">exec</span>:
+                        <div class="window"><div class="window-bar"><span class="window-title">exec frontmatter example</span><span class="window-lang">md</span></div><pre tabindex="0" role="region" aria-label="Exec frontmatter example"><code class="language-md"><span class="tok-heading"># skills/weather-lookup/SKILL.md</span>
+<span class="tok-punct">---</span>
+<span class="tok-key">name</span>: weather-lookup
+<span class="tok-key">description</span>: "Fetch station observations. USE WHEN weather, station data."
+exec:
     script: fetch.py
     outputSchema: output.schema.json
----</code></pre></div>
+<span class="tok-punct">---</span></code></pre></div>
                         <p class="expect"><b>Expect</b> Without an <code>exec:</code> block and without <code>--script</code>, the run exits with code 3 and tells you to declare one.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Write the script. Rune invokes it through an interpreter chosen by extension, so it needs no executable bit and you pick nothing.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Runtime mapping"><pre><code>.py          → uv run
+                        <div class="window"><div class="window-bar"><span class="window-title">runtime mapping</span><span class="window-lang">text</span></div><pre tabindex="0" role="region" aria-label="Runtime mapping"><code class="language-text">.py          → uv run
 .sh .bash    → bash
 .ts          → deno run
 .js .mjs     → node</code></pre></div>
@@ -1427,20 +1435,20 @@ rune mycommand --flag         <span class="c"># runs rune-mycommand if it is on 
 
                     <li><div class="step-body">
                         <p>Preview the resolved command and the environment that will be injected.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Exec preview command"><pre><code>rune exec weather-lookup --dry-run</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Exec preview command"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">exec</span> weather-lookup <span class="tok-flag">--dry-run</span></code></pre></div>
                         <p class="expect"><b>Expect</b> The child receives <code>RUNE_ROOT</code>, <code>RUNE_SKILL_DIR</code>, the resolved <code>RUNE_*</code> ontology, and <code>CI=1</code>.</p>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Run it. A JSON input object arrives on stdin and is also flattened into <code>INPUT_*</code> environment variables, so a shell script can read it without a parser.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Exec commands"><pre><code>rune exec weather-lookup -- --station LKPR
-rune exec weather-lookup --json '{"station":"LKPR","hours":24}'
-rune exec weather-lookup --script alternate.sh -- --verbose</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Exec commands"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">exec</span> weather-lookup -- <span class="tok-flag">--station</span> LKPR
+<span class="tok-cmd">rune</span> <span class="tok-sub">exec</span> weather-lookup <span class="tok-flag">--json</span> <span class="tok-string">'{"station":"LKPR","hours":24}'</span>
+<span class="tok-cmd">rune</span> <span class="tok-sub">exec</span> weather-lookup <span class="tok-flag">--script</span> alternate.sh -- <span class="tok-flag">--verbose</span></code></pre></div>
                     </div></li>
 
                     <li><div class="step-body">
                         <p>Consume the result programmatically. In JSON mode the child's output is wrapped in a stable envelope that preserves the raw streams alongside the parsed value.</p>
-                        <div class="code" tabindex="0" role="region" aria-label="Exec output command"><pre><code>rune exec weather-lookup --json '{"station":"LKPR"}' | jq .structured</code></pre></div>
+                        <div class="window"><div class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></div><pre tabindex="0" role="region" aria-label="Exec output command"><code class="language-sh"><span class="tok-cmd">rune</span> <span class="tok-sub">exec</span> weather-lookup <span class="tok-flag">--json</span> <span class="tok-string">'{"station":"LKPR"}'</span> <span class="tok-punct">|</span> <span class="tok-cmd">jq</span> .structured</code></pre></div>
                         <p class="expect"><b>Expect</b> The envelope is <code>{ ok, exit_code, structured, stdout, stderr }</code>. When <code>outputSchema</code> is declared, stdout must parse as JSON and validate against the schema file, resolved relative to the skill directory. Rune never creates a virtual environment or installs a package on your behalf.</p>
                     </div></li>
                 </ol>

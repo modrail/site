@@ -24,14 +24,21 @@
     <link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/brand/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="/brand/favicon-180.png">
+    <link rel="preload" href="/shared/fonts/jetbrains-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/shared/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/shared/fonts.css">
     <link rel="stylesheet" href="/shared/tokens.css">
+    <link rel="stylesheet" href="/shared/code.css">
+    <link rel="stylesheet" href="/shared/chrome.css">
     <link rel="stylesheet" href="/shared/site.css">
+    <script src="/shared/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
     <div class="wrap">
-        <a class="brand" href="/"><img src="/brand/mark-128.webp" width="28" height="28" alt="">runedeck</a>
+        <a class="brand" href="/"><img src="/brand/mark-128.webp" width="26" height="26" alt="">runedeck</a>
+        <span class="ver">rune 0.6.0</span>
         <nav aria-label="Primary">
             <ul>
                 <li><a href="/guide/">Docs</a></li>
@@ -46,7 +53,7 @@
 <main id="main">
     <div class="hero">
         <div class="wrap prose">
-            <p class="eyebrow">Five minutes after installation</p>
+            <p class="kicker" aria-hidden="true">## start <span>// five minutes after installation</span></p>
             <h1>Try rune</h1>
             <p class="lead">Install the command, deploy one deck into a scratch project, and read the record it writes. Nothing here touches a project you care about.</p>
             <div class="note">
@@ -61,45 +68,66 @@
                 <li>
                     <h2>Install</h2>
                     <p>With Homebrew:</p>
-                    <pre tabindex="0" role="region" aria-label="Homebrew install command"><code>brew install runedeck/tap/rune
-rune --version</code></pre>
+                    <figure class="window">
+                        <figcaption class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></figcaption>
+                        <pre tabindex="0" role="region" aria-label="Homebrew install command"><code class="language-sh"><span class="tok-prompt">$ </span><span class="tok-cmd">brew</span> install <span class="tok-path">runedeck/tap/rune</span>
+<span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-flag">--version</span></code></pre>
+                    </figure>
                     <p>Or with cargo, from the source repository:</p>
-                    <pre tabindex="0" role="region" aria-label="Cargo install command"><code>git clone https://github.com/runedeck/cli.git
-cargo install --path cli</code></pre>
+                    <figure class="window">
+                        <figcaption class="window-bar"><span class="window-title">zsh · from source</span><span class="window-lang">sh</span></figcaption>
+                        <pre tabindex="0" role="region" aria-label="Cargo install command"><code class="language-sh"><span class="tok-prompt">$ </span><span class="tok-cmd">git</span> clone <span class="tok-string">https://github.com/runedeck/cli.git</span>
+<span class="tok-prompt">$ </span><span class="tok-cmd">cargo</span> install <span class="tok-flag">--path</span> cli</code></pre>
+                    </figure>
                 </li>
                 <li>
                     <h2>Point rune at a deck</h2>
                     <p>Clone the core deck from <a href="https://github.com/runedeck/deck">github.com/runedeck/deck</a> if you have no deck. Setup is a guided prompt. It scans two levels under <code>~/Developer</code> for decks and writes your choice to <code>~/.config/rune/config.yaml</code>. It also writes a <code>config.yaml</code> in the directory you run it from, so run it inside the clone. If the deck lives elsewhere, point rune at it with <code>rune config set deck</code>.</p>
-                    <pre tabindex="0" role="region" aria-label="Setup commands"><code>git clone https://github.com/runedeck/deck.git ~/Developer/deck
-cd ~/Developer/deck
-rune setup
-rune config set deck ~/Developer/deck   <span class="c"># only if setup did not find it</span>
-rune config</code></pre>
+                    <figure class="window">
+                        <figcaption class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></figcaption>
+                        <pre tabindex="0" role="region" aria-label="Setup commands"><code class="language-sh"><span class="tok-prompt">$ </span><span class="tok-cmd">git</span> clone <span class="tok-string">https://github.com/runedeck/deck.git</span> <span class="tok-path">~/Developer/deck</span>
+<span class="tok-prompt">$ </span><span class="tok-cmd">cd</span> <span class="tok-path">~/Developer/deck</span>
+<span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-sub">setup</span>
+<span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-sub">config</span> set deck <span class="tok-path">~/Developer/deck</span>   <span class="tok-comment"># only if setup did not find it</span>
+<span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-sub">config</span></code></pre>
+                    </figure>
                 </li>
                 <li>
                     <h2>Make a scratch project</h2>
                     <p>The first command writes a project from the skeleton archetypes into <code>~/Agents/&lt;name&gt;</code>. The second binds <code>rune add</code> to it. The other commands act on the current directory, so the third moves you into the project.</p>
-                    <pre tabindex="0" role="region" aria-label="Init and target commands"><code>rune init &lt;owner&gt;/&lt;name&gt; --brief "Scratch run"
-rune target &lt;owner&gt;/&lt;name&gt;
-cd ~/Agents/&lt;name&gt;</code></pre>
+                    <figure class="window">
+                        <figcaption class="window-bar"><span class="window-title">zsh</span><span class="window-lang">sh</span></figcaption>
+                        <pre tabindex="0" role="region" aria-label="Init and target commands"><code class="language-sh"><span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-sub">init</span> <span class="tok-placeholder">&lt;owner&gt;</span>/<span class="tok-placeholder">&lt;name&gt;</span> <span class="tok-flag">--brief</span> <span class="tok-string">"Scratch run"</span>
+<span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-sub">target</span> <span class="tok-placeholder">&lt;owner&gt;</span>/<span class="tok-placeholder">&lt;name&gt;</span>
+<span class="tok-prompt">$ </span><span class="tok-cmd">cd</span> <span class="tok-path">~/Agents/&lt;name&gt;</span></code></pre>
+                    </figure>
                 </li>
                 <li>
                     <h2>Stage a cast and look around</h2>
                     <p>A cast is a named set of runes in the deck. The core deck ships <code>core</code>, <code>authoring</code>, <code>delivery</code>, <code>prose</code>, <code>scanners</code>, and <code>all</code>. Staging writes the selection to the project's <code>.rune</code> file. <code>rune context</code> prints where you are, what is staged, and what comes next.</p>
-                    <pre tabindex="0" role="region" aria-label="Add and context commands"><code>rune add --cast core
-rune context</code></pre>
+                    <figure class="window">
+                        <figcaption class="window-bar"><span class="window-title">zsh · ~/Agents/&lt;name&gt;</span><span class="window-lang">sh</span></figcaption>
+                        <pre tabindex="0" role="region" aria-label="Add and context commands"><code class="language-sh"><span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-sub">add</span> <span class="tok-flag">--cast</span> core
+<span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-sub">context</span></code></pre>
+                    </figure>
                 </li>
                 <li>
                     <h2>Install into the harness directories</h2>
                     <p>One command assembles and deploys to every enabled provider: <code>.claude/</code>, <code>.codex/</code>, <code>.gemini/</code>, and <code>.opencode/</code> under the project, plus <code>.agents/</code> for Codex skills. Pass <code>--provider claude</code> to limit it to one.</p>
-                    <pre tabindex="0" role="region" aria-label="Install command"><code>rune install</code></pre>
+                    <figure class="window">
+                        <figcaption class="window-bar"><span class="window-title">zsh · ~/Agents/&lt;name&gt;</span><span class="window-lang">sh</span></figcaption>
+                        <pre tabindex="0" role="region" aria-label="Install command"><code class="language-sh"><span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-sub">install</span></code></pre>
+                    </figure>
                 </li>
                 <li>
                     <h2>Verify</h2>
                     <p>Drift compares the deployed files with the source. Doctor reports each managed file as ok, modified, missing, or orphan, and writes nothing. Provenance prints the record for a file or a whole provider directory.</p>
-                    <pre tabindex="0" role="region" aria-label="Verification commands"><code>rune drift --target .
-rune doctor --target .
-rune provenance --target .claude</code></pre>
+                    <figure class="window">
+                        <figcaption class="window-bar"><span class="window-title">zsh · ~/Agents/&lt;name&gt;</span><span class="window-lang">sh</span></figcaption>
+                        <pre tabindex="0" role="region" aria-label="Verification commands"><code class="language-sh"><span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-sub">drift</span> <span class="tok-flag">--target</span> .
+<span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-sub">doctor</span> <span class="tok-flag">--target</span> .
+<span class="tok-prompt">$ </span><span class="tok-cmd">rune</span> <span class="tok-sub">provenance</span> <span class="tok-flag">--target</span> .claude</code></pre>
+                    </figure>
                     <p>Then open any file under a <code>.provenance/</code> directory. It is YAML: an in-toto statement with a SLSA provenance predicate, the source URI, the builder, and the SHA-256 of the deployed file.</p>
                 </li>
                 <li>
@@ -119,6 +147,7 @@ rune provenance --target .claude</code></pre>
 
     <section>
         <div class="wrap prose">
+            <p class="kicker" aria-hidden="true">## next</p>
             <h2>After the five minutes</h2>
             <ul>
                 <li><a href="/guide/">The field guide</a> covers decks, casts, variants per model, specs, and the review ceremony.</li>

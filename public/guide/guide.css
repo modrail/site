@@ -1,13 +1,13 @@
-/* runedeck field guide. This page carries its own tokens and does not load
-   shared/site.css or shared/tokens.css. */
+/* runedeck field guide. The page loads the shared fonts, tokens, code
+   windows, and header from /shared/, and keeps its own layout tokens here. */
 
 /* The guide shares the site's dark stone palette by default. The light
    values stay available under [data-theme="light"] below.
    Dark: --accent (ice, from the glow of the rune row in runedeck/brand)
    is 12.6:1 on --ground and 11.6:1 on --surface; --ground on --accent
-   (button text) 12.6:1; --sigil (amber) 9.6:1 on --ground.
+   (button text) 12.6:1; --sigil (ice, as --accent) 12.6:1 on --ground.
    Light: --accent is the same hue darkened to 6.3:1 on --ground and
-   6.8:1 on --surface; --ground on --accent 6.3:1; --sigil 5.2:1 and
+   6.8:1 on --surface; --ground on --accent 6.3:1; --sigil 6.3:1 and
    --muted 5.3:1 on --ground. WCAG 2.x relative luminance formula. */
 :root {
     color-scheme: dark;
@@ -21,12 +21,12 @@
     --rule-soft: #1f242b;
     --accent: #8bdafe;
     --accent-soft: #0e2732;
-    --sigil: #f0a84a;
-    --sigil-soft: #2e2010;
+    --sigil: #8bdafe;
+    --sigil-soft: #0e2732;
 
-    --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-    --body: Optima, "Optima nova", Candara, "Gill Sans MT", "Gill Sans", "Segoe UI", system-ui, sans-serif;
-    --data: "SF Mono", "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    --display: var(--serif);
+    --body: var(--sans);
+    --data: var(--mono);
 
     --step: 0.75rem;
 }
@@ -43,8 +43,8 @@
         --rule-soft: #1f242b;
         --accent: #8bdafe;
         --accent-soft: #0e2732;
-        --sigil: #f0a84a;
-        --sigil-soft: #2e2010;
+        --sigil: #8bdafe;
+        --sigil-soft: #0e2732;
     }
 }
 
@@ -59,8 +59,8 @@
     --rule-soft: #1f242b;
     --accent: #8bdafe;
     --accent-soft: #0e2732;
-    --sigil: #f0a84a;
-    --sigil-soft: #2e2010;
+    --sigil: #8bdafe;
+    --sigil-soft: #0e2732;
 }
 
 :root[data-theme="light"] {
@@ -75,8 +75,8 @@
     --rule-soft: #dad8d0;
     --accent: #0b5e85;
     --accent-soft: #d9edf7;
-    --sigil: #8a5a0a;
-    --sigil-soft: #f3e6d1;
+    --sigil: #0b5e85;
+    --sigil-soft: #d9edf7;
 }
 
 * { box-sizing: border-box; }
@@ -92,111 +92,15 @@ body {
 }
 
 :focus-visible {
-    outline: 2px solid var(--sigil);
+    outline: 2px solid var(--ink);
     outline-offset: 3px;
 }
 
-/* ---------- site navigation ---------- */
-
-.skip {
-    position: absolute;
-    left: -999px;
-    top: 8px;
-    z-index: 10;
-    background: var(--surface);
-    color: var(--ink);
-    padding: 0.5rem 0.75rem;
-    border: 1px solid var(--rule);
-}
-
-.skip:focus { left: 12px; }
-
-/* same 12px vertical padding and 20px gutter as .top in shared/site.css;
-   the column matches .page below so the header is never narrower than
-   the content it sits above */
-.site-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 20px;
-    max-width: 74rem;
-    margin: 0 auto;
-    padding: 12px 1.25rem;
-    font-size: 1rem;
-}
-
-.site-top-bar { border-bottom: 1px solid var(--rule); }
-
-.site-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    color: var(--ink);
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.site-brand img {
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
-}
-
-.site-top nav { margin-left: auto; }
-
-.site-top nav ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1.1rem;
-}
-
-.site-top nav a {
-    color: var(--ink-soft);
-    text-decoration: none;
-    padding: 0.35rem 0;
-}
-
-.site-top nav a:hover {
-    color: var(--ink);
-    text-decoration: underline;
-}
-
-.site-top nav a[aria-current="page"] {
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 0.35em;
-}
-
-.button {
-    display: inline-block;
-    padding: 0.4rem 0.8rem;
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    color: var(--ink);
-    text-decoration: none;
-    font-weight: 600;
-}
-
-/* outranks `.site-top nav a`, which would otherwise zero the side padding */
-.site-top nav a.button { padding: 6px 12px; }
-
-.button.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--ground);
-}
-
-.site-top nav a.button.primary,
-.site-top nav a.button.primary:hover {
-    color: var(--ground);
-    text-decoration: none;
-}
-
 /* ---------- page grid ---------- */
+
+/* the shared header takes the guide's wider column, so its edges line up
+   with the rail and the text below */
+.top .wrap { max-width: 74rem; padding-left: 1.25rem; padding-right: 1.25rem; }
 
 .page {
     max-width: 74rem;
@@ -208,6 +112,7 @@ body {
 }
 
 @media (min-width: 62rem) {
+    .top .wrap { padding-left: 2rem; padding-right: 2rem; }
     .page {
         grid-template-columns: 12.5rem minmax(0, 1fr);
         gap: 4rem;
@@ -308,7 +213,7 @@ body {
 @media (min-width: 62rem) {
     .rail {
         position: sticky;
-        top: 3.5rem;
+        top: 84px;
         align-self: start;
         max-height: calc(100vh - 7rem);
         overflow-y: auto;
@@ -373,7 +278,7 @@ section {
     display: flex;
     flex-direction: column;
     gap: 1.15rem;
-    scroll-margin-top: 2.5rem;
+    scroll-margin-top: 80px;
 }
 
 .sect-head {
@@ -395,18 +300,16 @@ section {
 h2 {
     font-family: var(--display);
     font-size: clamp(1.4rem, 2.6vw, 1.85rem);
-    font-weight: 600;
+    font-weight: 300;
     margin: 0;
     letter-spacing: 0.005em;
     text-wrap: balance;
 }
 
 h3 {
-    font-family: var(--body);
+    font-family: var(--data);
     font-size: 0.8125rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.11em;
     color: var(--accent);
     margin: 1rem 0 -0.35rem;
 }
@@ -444,30 +347,8 @@ ul.plain::marker { color: var(--muted); }
 
 /* ---------- code blocks ---------- */
 
-.code {
-    background: var(--surface);
-    border: 1px solid var(--rule-soft);
-    border-left: 2px solid var(--accent);
-    overflow-x: auto;
-}
-
-.code pre {
-    margin: 0;
-    padding: 0.95rem 1.1rem;
-    font-family: var(--data);
-    font-size: 0.8125rem;
-    line-height: 1.62;
-    color: var(--ink);
-}
-
-.code pre code {
-    background: none;
-    padding: 0;
-    font-size: inherit;
-}
-
-.code .c { color: var(--muted); }
-.code .k { color: var(--sigil); }
+/* the windows come from shared/code.css */
+.window pre { font-size: 0.8125rem; }
 
 .caption {
     font-family: var(--data);
@@ -694,7 +575,7 @@ footer .links {
     display: flex;
     flex-direction: column;
     gap: 0.9rem;
-    scroll-margin-top: 2.5rem;
+    scroll-margin-top: 80px;
 }
 
 .tut-head { display: flex; flex-direction: column; gap: 0.4rem; }
